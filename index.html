@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shuwaikh Leasing Plan</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#eceff3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d141b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Leasing">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+:root{
+  /* Layout: summary tiles, then the floor plan (drawn as in the PDF: Street 35 left, Street 20 bottom) beside a unit list; tapping either opens one editor. */
+  --paper:#eceff3;
+  --sheet:#ffffff;
+  --ink:#14273a;
+  --muted:#5b6b7b;
+  --rule:#d0d8e0;
+  --accent:#1c5db6;
+  --free-fill:#ffffff;
+  --int-fill:#fae3b4;
+  --int-ink:#7f5000;
+  --int-hatch:#e2a237;
+  --lease-fill:#cde7d8;
+  --lease-ink:#1b6340;
+  --service:#e3e8ee;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d141b;--sheet:#152029;--ink:#dbe4ec;--muted:#8d9fb0;--rule:#2a3946;--accent:#74abf3;
+    --free-fill:#152029;--int-fill:#47360f;--int-ink:#f2c46c;--int-hatch:#a97a22;--lease-fill:#163a29;--lease-ink:#78d6a6;--service:#1e2b37;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d141b;--sheet:#152029;--ink:#dbe4ec;--muted:#8d9fb0;--rule:#2a3946;--accent:#74abf3;
+  --free-fill:#152029;--int-fill:#47360f;--int-ink:#f2c46c;--int-hatch:#a97a22;--lease-fill:#163a29;--lease-ink:#78d6a6;--service:#1e2b37;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 56px;display:grid;gap:18px}
+.top{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.eyebrow{margin:0;font-family:var(--display);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--accent)}
+h1{margin:2px 0 4px;font-family:var(--display);font-weight:700;font-size:clamp(28px,6vw,40px);line-height:1.02;text-wrap:balance}
+.meta{margin:0;color:var(--muted);font-size:13.5px;max-width:62ch}
+.btn{font-weight:600;font-size:14px;border-radius:10px;padding:10px 14px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.chip:focus-visible,.linkbtn:focus-visible,.x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.banner{background:var(--int-fill);color:var(--int-ink);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:500}
+.banner[hidden]{display:none}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:760px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--sheet);border:1px solid var(--rule);border-top:4px solid var(--k,var(--rule));border-radius:12px;padding:11px 14px 13px;display:grid;gap:2px;align-content:start}
+.k-l{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600}
+.k-v{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.08;font-variant-numeric:tabular-nums}
+.k-v small{font-family:var(--body);font-weight:500;font-size:13px;color:var(--muted)}
+.k-s{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.layout{display:grid;gap:18px}
+@media (min-width:900px){
+  .layout{grid-template-columns:minmax(340px,480px) minmax(0,1fr);align-items:start}
+  .plan-col{position:sticky;top:12px}
+}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:4px;gap:4px}
+.tab{border:0;background:transparent;color:var(--muted);border-radius:9px;padding:7px 10px;cursor:pointer;display:grid;text-align:center}
+.tab b{font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:.01em}
+.tab span{font-size:12px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--sheet)}
+.plan-card{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:8px 4px 4px;margin-top:10px}
+.plan-scroll svg{display:block;width:100%;height:auto;max-height:78vh}
+.plan-card.zoom .plan-scroll{overflow:auto;max-height:72vh}
+.plan-card.zoom .plan-scroll svg{width:210%;max-height:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--muted);margin-top:10px;padding:0 4px}
+.legend .linkbtn{margin-left:auto}
+.linkbtn{border:0;background:none;color:var(--accent);font-weight:600;font-size:13px;cursor:pointer;padding:4px 2px}
+.tip{margin:6px 4px 0;font-size:12.5px;color:var(--muted)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:6px;flex:none}
+.sw.free{background:var(--free-fill)}
+.sw.interest{background:repeating-linear-gradient(45deg,var(--int-hatch) 0 2px,var(--int-fill) 2px 6px)}
+.sw.leased{background:var(--lease-fill)}
+
+/* plan drawing */
+.plot-bg{fill:var(--sheet)}
+.plot-line{fill:none;stroke:var(--ink);stroke-width:2.6;vector-effect:non-scaling-stroke;pointer-events:none}
+.u{cursor:pointer;outline:none}
+.u .base{fill:var(--free-fill);stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke;transition:fill .15s}
+.u.interest .base{fill:var(--int-fill)}
+.u.leased .base{fill:var(--lease-fill)}
+.u .hatch{fill:url(#hatch);pointer-events:none}
+.u:hover .base{fill-opacity:.82}
+.u:focus-visible .base{stroke:var(--accent);stroke-width:3.5}
+.u.dim{opacity:.22}
+.sel-line{fill:none;stroke:var(--accent);stroke-width:3.5;vector-effect:non-scaling-stroke;pointer-events:none}
+.court{fill:url(#dots)}
+.svc{fill:var(--service);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+.svc.stair{fill:url(#stairs)}
+.svc-x{stroke:var(--muted);stroke-width:1;vector-effect:non-scaling-stroke}
+.zone{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:6 5;vector-effect:non-scaling-stroke;pointer-events:none}
+.hatch-line{fill:var(--int-hatch)}
+.stair-bg{fill:var(--service)}
+.stair-line{fill:var(--muted);opacity:.55}
+.dot{fill:var(--muted);opacity:.35}
+.scale line{stroke:var(--muted);stroke-width:1.4;vector-effect:non-scaling-stroke}
+svg text{pointer-events:none}
+.t-id{font-family:var(--display);font-weight:700;fill:var(--ink)}
+.t-nm{font-family:var(--body);font-weight:600;fill:var(--ink)}
+.t-rt{font-family:var(--body);font-weight:500;fill:var(--muted);font-variant-numeric:tabular-nums}
+.leased .t-rt{fill:var(--lease-ink)}
+.interest .t-rt{fill:var(--int-ink)}
+.lab text{paint-order:stroke;stroke:var(--free-fill);stroke-width:18px;stroke-linejoin:round}
+.interest .lab text{stroke:var(--int-fill)}
+.leased .lab text{stroke:var(--lease-fill)}
+.lab.card-lab text{stroke:var(--sheet)}
+.card{fill:var(--sheet);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
+.t-st{font-family:var(--display);font-weight:600;letter-spacing:12px;fill:var(--muted)}
+.t-nb{opacity:.75}
+.t-svc{font-family:var(--display);font-weight:600;letter-spacing:4px;fill:var(--muted);paint-order:stroke;stroke:var(--sheet);stroke-width:14px;stroke-linejoin:round}
+.t-zone{font-family:var(--display);font-weight:600;letter-spacing:8px;fill:var(--muted)}
+
+/* list */
+.list-col{display:grid;gap:12px;align-content:start}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:13.5px;font-weight:600;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.list{display:grid;gap:12px}
+.group{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.group h2{margin:0;padding:11px 14px 9px;font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:.01em;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--rule)}
+.group h2{flex-wrap:wrap}
+.group h2 b{font-weight:700;white-space:nowrap}
+.group h2 span{font-family:var(--body);font-size:12.5px;font-weight:500;color:var(--muted)}
+.row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:4px 44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:10px 14px 10px 0;cursor:pointer;border-top:1px solid var(--rule)}
+.group h2 + .row{border-top:0}
+.row:hover{background:var(--paper)}
+.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.stripe{align-self:stretch;background:var(--rule);border-radius:0 2px 2px 0}
+.stripe.interest{background:var(--int-hatch)}
+.stripe.leased{background:var(--lease-ink)}
+.rid{font-family:var(--display);font-weight:700;font-size:18px}
+.rmain{display:grid;min-width:0}
+.rname{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.rname.none{color:var(--muted);font-weight:500}
+.rsub{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rright{display:grid;justify-items:end;gap:3px}
+.pill{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--rule);color:var(--muted);white-space:nowrap}
+.pill.interest{background:var(--int-fill);color:var(--int-ink);border-color:transparent}
+.pill.leased{background:var(--lease-fill);color:var(--lease-ink);border-color:transparent}
+.rrent{font-variant-numeric:tabular-nums;font-weight:600;font-size:14px;white-space:nowrap}
+.rrent.none{color:var(--muted);font-weight:500}
+.empty-note{margin:0;padding:14px;color:var(--muted);font-size:14px}
+
+/* editor */
+.scrim{position:fixed;inset:0;background:rgba(8,16,26,.5);display:flex;align-items:flex-end;justify-content:center;z-index:40;padding-top:28px}
+.scrim[hidden]{display:none}
+.sheet{background:var(--sheet);color:var(--ink);width:100%;max-width:480px;max-height:100%;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px 22px;display:grid;gap:14px;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+@media (min-width:700px){.scrim{align-items:center;padding:24px}.sheet{border-radius:16px}}
+.sheet-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.sheet-head h2{margin:0;font-family:var(--display);font-size:30px;font-weight:700;line-height:1;outline:none}
+.sheet-head p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.x{border:1px solid var(--rule);background:var(--sheet);color:var(--ink);width:36px;height:36px;border-radius:10px;font-size:20px;line-height:1;cursor:pointer;flex:none}
+.field{display:grid;gap:5px;min-width:0}
+.field label,.lbl{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.field input,.field textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
+.field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.field textarea{min-height:64px;resize:vertical}
+.field[hidden]{display:none}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.calc{margin:-6px 0 0;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:1.2em}
+.hint{margin:0;font-size:12px;color:var(--muted)}
+.hint[hidden],.err[hidden]{display:none}
+.err{margin:0;font-size:13px;color:#b42318;font-weight:600}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-radius:11px;padding:3px;gap:3px;background:var(--paper)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.seg label{display:flex;align-items:center;justify-content:center;gap:0;padding:9px 6px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);border:1px solid transparent}
+.seg input:focus-visible + label{outline:2px solid var(--accent);outline-offset:1px}
+#st-free:checked + label{background:var(--sheet);border-color:var(--ink)}
+#st-interest:checked + label{background:var(--int-fill);color:var(--int-ink);border-color:var(--int-hatch)}
+#st-leased:checked + label{background:var(--lease-fill);color:var(--lease-ink);border-color:var(--lease-ink)}
+.sheet-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.actions{display:flex;gap:10px;margin-left:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--sheet);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:500;z-index:60;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+.toast[hidden]{display:none}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+/* ---- meshari.app additions: safe areas, header actions, boot screen, settings sheet, footer ---- */
+:root{--danger:#b42318}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--danger:#f97066}}
+:root[data-theme="dark"]{--danger:#f97066}
+.wrap{padding-top:max(20px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn.danger{color:var(--danger);border-color:var(--danger)}
+.sheet{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+.sheet-sub{margin:0;font-size:14px;color:var(--muted)}
+.set-sec{display:grid;gap:10px;border-top:1px solid var(--rule);padding-top:14px}
+.set-sec h3{margin:0;font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:.01em}
+.set-row{display:flex;gap:10px;flex-wrap:wrap}
+.foot{display:grid;gap:4px;border-top:1px solid var(--rule);padding-top:14px;font-size:13px;color:var(--muted)}
+.foot p{margin:0}
+.foot .ver{font-size:12px}
+.boot{position:fixed;inset:0;z-index:50;background:var(--paper);display:grid;place-items:center;padding:24px;text-align:center}
+.boot[hidden]{display:none}
+.boot>div{display:grid;gap:12px;justify-items:center;max-width:420px}
+.boot img{width:72px;height:72px;border-radius:22%}
+.boot h2{margin:0;font-family:var(--display);font-size:26px;font-weight:700}
+.boot p{margin:0;color:var(--muted)}
+.boot .btn[hidden]{display:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="boot" id="boot" role="status">
+  <div>
+    <img src="icon.svg" alt="">
+    <h2 id="boot-h">Loading the plan…</h2>
+    <p id="boot-p"></p>
+    <button class="btn primary" type="button" id="retry" hidden>Try again</button>
+  </div>
+</div>
+<script src="meshari-auth.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var VERSION = "1.0.0", TBL = "leasing_records", KIND = "units", TZ = "Asia/Kuwait";
+
+  /* ---------- Geometry, in cm, oriented as the PDF: Street 35 on the left, Street 20 at the bottom ---------- */
+  function R(x0, y0, x1, y1) { return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; }
+  var PLOT = [[0, 0], [2500, 0], [2500, 4000], [500, 4000], [0, 3500]];
+  var COURT = [[1980, 260], [1980, 2280], [2145, 2280], [2145, 3530], [2500, 3530], [2500, 4000], [1790, 4000], [1790, 3000], [1590, 3000], [1590, 0], [1910, 0], [1910, 260]];
+  var S35 = "Street 35 frontage", S20 = "Street 20 frontage", INNER = "Inner row, opens to the courtyard", BACK = "Back row, opens to the courtyard";
+  var GEO = {
+    G01: { floor: "ground", where: S35, pts: R(0, 0, 1010, 500), area: 50 },
+    G02: { floor: "ground", where: S35, pts: R(0, 500, 1010, 1000), area: 50 },
+    G03: { floor: "ground", where: S35, pts: R(0, 1000, 1010, 1500), area: 50 },
+    G04: { floor: "ground", where: S35, pts: R(0, 1500, 1010, 2000), area: 50 },
+    G05: { floor: "ground", where: S35, pts: R(0, 2000, 1010, 2500), area: 50 },
+    G06: { floor: "ground", where: S35, pts: R(0, 2500, 1010, 3000), area: 50 },
+    G07: { floor: "ground", where: "Corner of Street 35 and Street 20", pts: [[0, 3000], [730, 3000], [730, 4000], [500, 4000], [0, 3500]], lc: [395, 3440], lw: 560, area: 50 },
+    G08: { floor: "ground", where: S20, pts: R(730, 3000, 1255, 4000), area: 50 },
+    G09: { floor: "ground", where: S20, pts: R(1255, 3000, 1790, 4000), area: 50 },
+    G10: { floor: "ground", where: INNER, pts: R(1010, 0, 1590, 890), area: 50 },
+    G11: { floor: "ground", where: INNER, pts: R(1010, 890, 1590, 1780), area: 50 },
+    G12: { floor: "ground", where: INNER, pts: R(1010, 1780, 1590, 2690), area: 50 },
+    G13: { floor: "ground", where: BACK, pts: R(1980, 260, 2500, 1270), area: 50 },
+    G14: { floor: "ground", where: BACK, pts: R(1980, 1270, 2500, 2280), area: 50 },
+    B01: { floor: "basement", where: "Whole basement, single tenant", pts: PLOT, area: 987.5, card: [945, 1470, 860],
+      areaHint: "Default area is the gross footprint from the drawing: 40 × 25 m less the 5 × 5 m corner." }
+  };
+  var ORDER = Object.keys(GEO);
+  var SERVICE = {
+    ground: [
+      { k: "stair", pts: R(1010, 2690, 1590, 3000), t: "STAIR", fs: 58 },
+      { k: "stair", pts: R(1910, 0, 2500, 260) },
+      { k: "room", pts: R(2145, 2280, 2500, 2500), t: "ELEC.", fs: 52 },
+      { k: "room", pts: R(2145, 2500, 2500, 2870), t: "GUARD", fs: 52, tc: [2300, 2625] },
+      { k: "room", pts: R(2290, 2730, 2500, 2870), t: "WC", fs: 46 },
+      { k: "stair", pts: R(2145, 2870, 2500, 3130) },
+      { k: "shaft", pts: R(2145, 3130, 2500, 3530) }
+    ],
+    basement: [
+      { k: "stair", pts: R(1030, 2680, 1590, 3005), t: "STAIR", fs: 58 },
+      { k: "stair", pts: R(1510, 0, 2500, 260) },
+      { k: "stair", pts: R(2160, 2870, 2500, 3130) },
+      { k: "shaft", pts: R(2160, 3130, 2500, 3530) }
+    ]
+  };
+  var ZONES = [
+    R(1030, 410, 2300, 1390), R(1030, 1560, 2300, 2535),
+    [[1590, 2685], [2010, 2685], [2010, 3820], [1200, 3820], [1200, 3000], [1590, 3000]],
+    R(170, 150, 850, 1385), R(180, 1550, 860, 2525),
+    [[180, 2660], [860, 2660], [860, 3820], [550, 3820], [180, 3450]]
+  ];
+  var ZONE_LABEL = [[1665, 900], [1665, 2047], [1605, 3330], [510, 768], [520, 2037], [520, 3150]];
+  var STATUS = { free: "Free", interest: "Interest", leased: "Leased" };
+  var FLOOR = { ground: "Ground floor", basement: "Basement" };
+
+  /* ---------- State: Supabase only (table leasing_records, kind "units", one row per space) ---------- */
+  function num(v) { if (v === "" || v === null || v === undefined) return null; var n = Number(v); return isFinite(n) && n >= 0 ? n : null; }
+  function normUnit(id, u) {
+    u = u || {};
+    return {
+      label: (u.label || id).toString(),
+      status: (u.status === "interest" || u.status === "leased") ? u.status : "free",
+      name: (u.name || "").toString(),
+      rent: u.rent === undefined ? null : num(u.rent),
+      area: (u.area === undefined) ? GEO[id].area : num(u.area),
+      notes: (u.notes || "").toString(),
+      updated: u.updated || null
+    };
+  }
+  var state = { units: {} };
+  ORDER.forEach(function (id) { state.units[id] = normUnit(id, null); });
+  var S = { sb: null, uid: null };
+
+  /* View settings only (floor and filter); no plan data is kept on the device. */
+  var ui = { floor: "ground", filter: "all", sel: null, zoom: false };
+  try {
+    var saved = JSON.parse(localStorage.getItem("leasing-ui") || "{}");
+    if (saved.floor === "basement") ui.floor = "basement";
+    if (STATUS[saved.filter]) ui.filter = saved.filter;
+  } catch (e) { /* storage unavailable */ }
+  function saveUi() { try { localStorage.setItem("leasing-ui", JSON.stringify({ floor: ui.floor, filter: ui.filter })); } catch (e) { /* ignore */ } }
+
+  /* ---------- Helpers ---------- */
+  var NF = new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 });
+  var NF3 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  function kd(n) { return "KD " + NF3.format(n); }        /* money everywhere: 3 decimals (fils) */
+  function kdPlan(n) { return "KD " + NF.format(n); }     /* labels drawn inside the plan's cells: short form so they fit */
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function $(sel) { return document.querySelector(sel); }
+  function pts(a) { return a.map(function (p) { return p[0] + "," + p[1]; }).join(" "); }
+  function bbox(a) {
+    var xs = a.map(function (p) { return p[0]; }), ys = a.map(function (p) { return p[1]; });
+    return { x0: Math.min.apply(null, xs), y0: Math.min.apply(null, ys), x1: Math.max.apply(null, xs), y1: Math.max.apply(null, ys) };
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function isRtl(s) { return /[\u0590-\u08FF]/.test(s); }
+  function fmtDate(iso) {
+    try { return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: TZ }); } catch (e) { return ""; }
+  }
+  function kuwaitDay(iso) {
+    try {
+      var p = {};
+      new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(iso))
+        .forEach(function (x) { p[x.type] = x.value; });
+      return p.year + "-" + p.month + "-" + p.day;
+    } catch (e) { return ""; }
+  }
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+  function lastChange() {
+    var m = null;
+    ORDER.forEach(function (id) { var u = state.units[id].updated; if (u && (!m || u > m)) m = u; });
+    return m;
+  }
+  function txt(t, x, y, size, cls, rot) {
+    return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" text-anchor="middle" class="' + cls + '"' +
+      (rot ? ' transform="rotate(' + rot + " " + x + " " + y + ')"' : "") + (isRtl(t) ? ' direction="rtl"' : "") + ">" + esc(t) + "</text>";
+  }
+  function wrapText(s, maxc, maxLines) {
+    s = s.trim();
+    if (s.length <= maxc) return [s];
+    var words = s.split(/\s+/), lines = [], cur = "";
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      var next = cur ? cur + " " + w : w;
+      if (next.length <= maxc) { cur = next; continue; }
+      if (cur) lines.push(cur);
+      cur = w;
+      if (lines.length === maxLines) break;
+    }
+    if (lines.length < maxLines && cur) lines.push(cur);
+    lines = lines.slice(0, maxLines);
+    var used = lines.join(" ").length;
+    for (var j = 0; j < lines.length; j++) {
+      if (lines[j].length > maxc) lines[j] = lines[j].slice(0, maxc - 1).trim() + "…";
+    }
+    if (used < s.length) {
+      var last = lines[lines.length - 1];
+      if (last.slice(-1) !== "…") lines[lines.length - 1] = (last.length >= maxc ? last.slice(0, maxc - 1).trim() : last) + "…";
+    }
+    return lines;
+  }
+
+  /* ---------- Stats ---------- */
+  function stats() {
+    var s = { total: { n: 0, area: 0 }, free: { n: 0, rent: 0, priced: 0, area: 0 }, interest: { n: 0, rent: 0, priced: 0, area: 0 }, leased: { n: 0, rent: 0, priced: 0, area: 0 } };
+    ORDER.forEach(function (id) {
+      var u = state.units[id], b = s[u.status];
+      s.total.n++; s.total.area += u.area || 0;
+      b.n++; b.area += u.area || 0;
+      if (u.rent != null) { b.rent += u.rent; b.priced++; }
+    });
+    return s;
+  }
+
+  /* ---------- Shell ---------- */
+  var app = document.getElementById("app");
+  app.innerHTML =
+    '<div class="wrap">' +
+      '<header class="top"><div>' +
+        '<p class="eyebrow">Shuwaikh Industrial</p>' +
+        '<h1>Shops and basement leasing plan</h1>' +
+        '<p class="meta" id="meta"></p>' +
+      '</div><div class="top-actions"><button class="btn" id="copy" type="button">Copy table</button>' +
+        '<button class="btn" id="settings" type="button">Settings</button></div></header>' +
+      '<div class="banner" id="banner" hidden></div>' +
+      '<section class="kpis" id="kpis" aria-label="Summary"></section>' +
+      '<div class="layout">' +
+        '<section class="plan-col" aria-label="Floor plan">' +
+          '<div class="tabs" role="tablist" id="tabs" aria-label="Floor"></div>' +
+          '<div class="plan-card" id="plan-card"><div class="plan-scroll" id="plan"></div></div>' +
+          '<div class="legend"><span><i class="sw free"></i>Free</span><span><i class="sw interest"></i>Interest</span><span><i class="sw leased"></i>Leased</span>' +
+          '<button class="linkbtn" id="zoom" type="button" aria-pressed="false">Enlarge plan</button></div>' +
+          '<p class="tip">Tap a unit on the plan or in the list to update it.</p>' +
+        '</section>' +
+        '<section class="list-col" aria-label="Units">' +
+          '<div class="chips" id="chips" role="group" aria-label="Filter by availability"></div>' +
+          '<div class="list" id="list"></div>' +
+        '</section>' +
+      '</div>' +
+      '<footer class="foot"><p id="status"></p><p class="ver" id="ver"></p></footer>' +
+    '</div>' +
+    '<div class="scrim" id="scrim" hidden>' +
+      '<form class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="ed-title" novalidate>' +
+        '<div class="sheet-head"><div><h2 id="ed-title" tabindex="-1"></h2><p id="ed-where"></p></div>' +
+          '<button type="button" class="x" id="ed-close" aria-label="Close">×</button></div>' +
+        '<div class="field"><span class="lbl" id="st-lbl">Availability</span>' +
+          '<div class="seg" role="radiogroup" aria-labelledby="st-lbl">' +
+            '<input type="radio" name="status" id="st-free" value="free"><label for="st-free">Free</label>' +
+            '<input type="radio" name="status" id="st-interest" value="interest"><label for="st-interest">Interest</label>' +
+            '<input type="radio" name="status" id="st-leased" value="leased"><label for="st-leased">Leased</label>' +
+          '</div></div>' +
+        '<div class="field" id="name-field"><label for="f-name" id="f-name-lbl">Tenant</label>' +
+          '<input id="f-name" type="text" dir="auto" autocomplete="off"></div>' +
+        '<div class="two">' +
+          '<div class="field"><label for="f-rent" id="f-rent-lbl">Rent, KD per month</label>' +
+            '<input id="f-rent" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 450.000"></div>' +
+          '<div class="field"><label for="f-area">Area, m²</label>' +
+            '<input id="f-area" type="text" inputmode="decimal" autocomplete="off"></div>' +
+        '</div>' +
+        '<p class="calc" id="calc"></p>' +
+        '<p class="hint" id="area-hint" hidden></p>' +
+        '<p class="err" id="err" role="alert" hidden></p>' +
+        '<div class="field"><label for="f-notes">Notes</label>' +
+          '<textarea id="f-notes" dir="auto" rows="2" placeholder="Phone, lease dates, terms"></textarea></div>' +
+        '<div class="field"><label for="f-label">Unit label on the plan</label>' +
+          '<input id="f-label" type="text" autocomplete="off" maxlength="12"></div>' +
+        '<div class="sheet-foot"><p class="hint" id="ed-changed"></p><div class="actions">' +
+          '<button type="button" class="btn" id="ed-cancel">Cancel</button>' +
+          '<button type="submit" class="btn primary" id="ed-save">Save</button></div></div>' +
+      '</form>' +
+    '</div>' +
+    '<div class="scrim" id="set-scrim" hidden>' +
+      '<div class="sheet" id="set-sheet" role="dialog" aria-modal="true" aria-labelledby="set-title">' +
+        '<div class="sheet-head"><div><h2 id="set-title" tabindex="-1">Settings</h2></div>' +
+          '<button type="button" class="x" id="set-close" aria-label="Close">×</button></div>' +
+        '<div class="set-sec"><h3>This device</h3>' +
+          '<p class="sheet-sub">A new device asks for your email and password once. After that it opens without a password.</p>' +
+          '<div class="set-row"><button type="button" class="btn" id="set-devs">Devices</button>' +
+          '<button type="button" class="btn danger" id="set-out">Sign out this device</button></div></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>';
+
+  /* ---------- Render: summary ---------- */
+  function renderMeta() {
+    var lc = lastChange();
+    $("#meta").textContent = "14 shops on the ground floor, the basement to a single tenant. " +
+      (lc ? "Last change " + fmtDate(lc) + "." : "No changes saved yet.");
+  }
+  function renderKpis() {
+    var s = stats();
+    var pctArea = s.total.area ? Math.round(s.leased.area / s.total.area * 100) : 0;
+    var tiles = [
+      { k: "var(--lease-ink)", l: "Leased", v: s.leased.n + ' <small>of ' + s.total.n + ' spaces</small>', s: pctArea + "% of lettable area" },
+      { k: "var(--accent)", l: "Contract rent", v: "<small>KD</small> " + NF3.format(s.leased.rent), s: "per month \u00b7 " + kd(s.leased.rent * 12) + " a year" },
+      { k: "var(--int-hatch)", l: "Interest", v: s.interest.n + ' <small>' + (s.interest.n === 1 ? "space" : "spaces") + '</small>',
+        s: s.interest.priced ? kd(s.interest.rent) + " / month proposed" : "No proposed rent yet" },
+      { k: "var(--rule)", l: "Free", v: s.free.n + ' <small>' + (s.free.n === 1 ? "space" : "spaces") + '</small>',
+        s: s.free.priced ? kd(s.free.rent) + " / month asking" + (s.free.priced < s.free.n ? " (" + s.free.priced + " priced)" : "") : "No asking rent set" }
+    ];
+    $("#kpis").innerHTML = tiles.map(function (t) {
+      return '<div class="kpi" style="--k:' + t.k + '"><span class="k-l">' + t.l + '</span><span class="k-v">' + t.v + '</span><span class="k-s">' + esc(t.s) + "</span></div>";
+    }).join("");
+  }
+  function renderTabs() {
+    var c = { ground: 0, basement: 0 };
+    ORDER.forEach(function (id) { if (state.units[id].status === "leased") c[GEO[id].floor]++; });
+    $("#tabs").innerHTML =
+      '<button class="tab" role="tab" type="button" data-floor="ground" aria-selected="' + (ui.floor === "ground") + '"><b>Ground floor</b><span>14 shops · ' + c.ground + " leased</span></button>" +
+      '<button class="tab" role="tab" type="button" data-floor="basement" aria-selected="' + (ui.floor === "basement") + '"><b>Basement</b><span>Single tenant · ' + (c.basement ? "leased" : STATUS[state.units.B01.status].toLowerCase()) + "</span></button>";
+  }
+  function renderChips() {
+    var s = stats();
+    var defs = [["all", "All", s.total.n], ["free", "Free", s.free.n], ["interest", "Interest", s.interest.n], ["leased", "Leased", s.leased.n]];
+    $("#chips").innerHTML = defs.map(function (d) {
+      return '<button class="chip" type="button" data-filter="' + d[0] + '" aria-pressed="' + (ui.filter === d[0]) + '">' + d[1] + " " + d[2] + "</button>";
+    }).join("");
+  }
+
+  /* ---------- Render: plan ---------- */
+  var DEFS = '<defs>' +
+    '<pattern id="hatch" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hatch-line" x="0" y="0" width="11" height="64"/></pattern>' +
+    '<pattern id="stairs" width="44" height="44" patternUnits="userSpaceOnUse"><rect class="stair-bg" width="44" height="44"/><rect class="stair-line" x="0" y="0" width="5" height="44"/></pattern>' +
+    '<pattern id="dots" width="80" height="80" patternUnits="userSpaceOnUse"><circle class="dot" cx="40" cy="40" r="7"/></pattern>' +
+    '</defs>';
+
+  function labelLines(id, w, fi, fs, allowWrap) {
+    var u = state.units[id], lines = [{ cls: "t-id", size: fi, text: u.label }];
+    var maxc = Math.max(4, Math.floor(w / (fs * 0.56)));
+    if (u.status !== "free" && u.name) {
+      wrapText(u.name, maxc, allowWrap ? 2 : 1).forEach(function (t) { lines.push({ cls: "t-nm", size: fs, text: t }); });
+    }
+    if (u.status === "free") lines.push({ cls: "t-rt", size: fs, text: u.rent != null ? "Ask " + kdPlan(u.rent) : "Free" });
+    else if (u.rent != null) lines.push({ cls: "t-rt", size: fs, text: kdPlan(u.rent) });
+    return lines;
+  }
+  function stackText(lines, cx, cy) {
+    var total = 0;
+    lines.forEach(function (l) { l.lh = l.size * (l.cls === "t-id" ? 1.08 : 1.24); total += l.lh; });
+    var y = cy - total / 2, out = "";
+    lines.forEach(function (l) { out += txt(l.text, cx, Math.round(y + l.lh * 0.8), Math.round(l.size), l.cls); y += l.lh; });
+    return { svg: out, h: total };
+  }
+  function unitLabel(id) {
+    var g = GEO[id], b = bbox(g.pts);
+    var w = g.lw || (b.x1 - b.x0 - 70), h = b.y1 - b.y0;
+    var c = g.lc || [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2];
+    var fi = clamp(w * 0.21, 100, 140), fs = clamp(w * 0.15, 80, 96);
+    return '<g class="lab">' + stackText(labelLines(id, w, fi, fs, h > 700), c[0], c[1]).svg + "</g>";
+  }
+  function cardLabel(id) {
+    var g = GEO[id], u = state.units[id], cx = g.card[0], cy = g.card[1], w = g.card[2];
+    var st = stackText(labelLines(id, w - 80, 150, 96, false), cx, cy);
+    var h = st.h + 70;
+    return '<g class="lab card-lab ' + u.status + '"><rect class="card" x="' + (cx - w / 2) + '" y="' + Math.round(cy - h / 2) + '" width="' + w + '" height="' + Math.round(h) + '" rx="36"/>' + st.svg + "</g>";
+  }
+  function unitSvg(id) {
+    var g = GEO[id], u = state.units[id], p = pts(g.pts);
+    var dim = ui.filter !== "all" && u.status !== ui.filter;
+    var aria = u.label + ", " + STATUS[u.status] + (u.name && u.status !== "free" ? ", " + u.name : "") + (u.rent != null ? ", " + kd(u.rent) + " per month" : "");
+    return '<g class="u ' + u.status + (dim ? " dim" : "") + '" data-id="' + id + '" tabindex="0" role="button" aria-label="' + esc(aria) + '">' +
+      '<polygon class="base" points="' + p + '"/>' +
+      (u.status === "interest" ? '<polygon class="hatch" points="' + p + '"/>' : "") +
+      (g.card ? "" : unitLabel(id)) + "</g>";
+  }
+  function svcSvg(s) {
+    var b = bbox(s.pts), out = '<polygon class="svc ' + s.k + '" points="' + pts(s.pts) + '"/>';
+    if (s.k === "shaft") out += '<line class="svc-x" x1="' + b.x0 + '" y1="' + b.y0 + '" x2="' + b.x1 + '" y2="' + b.y1 + '"/>';
+    if (s.t) {
+      var c = s.tc || [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2];
+      out += txt(s.t, c[0], Math.round(c[1] + s.fs * 0.35), s.fs, "t-svc");
+    }
+    return out;
+  }
+  function renderPlan() {
+    var f = ui.floor, o = [];
+    o.push('<svg viewBox="-140 -120 2780 4290" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="' + FLOOR[f] + ' plan">');
+    o.push(DEFS);
+    o.push('<polygon class="plot-bg" points="' + pts(PLOT) + '"/>');
+    if (f === "ground") o.push('<polygon class="court" points="' + pts(COURT) + '"/>');
+    ORDER.forEach(function (id) { if (GEO[id].floor === f) o.push(unitSvg(id)); });
+    if (f === "ground") {
+      o.push(txt("OPEN TO SKY", 1808, 1150, 60, "t-svc", -90));
+      o.push(txt("OPEN TO SKY", 2150, 3800, 52, "t-svc"));
+    } else {
+      ZONES.forEach(function (z, i) {
+        o.push('<polygon class="zone" points="' + pts(z) + '"/>');
+        o.push(txt("STORAGE", ZONE_LABEL[i][0], ZONE_LABEL[i][1], 58, "t-zone"));
+      });
+      o.push(txt("ESCAPE CORRIDOR", 958, 700, 44, "t-zone", -90));
+      o.push(txt("ESCAPE CORRIDOR", 520, 2608, 44, "t-zone"));
+    }
+    SERVICE[f].forEach(function (s) { o.push(svcSvg(s)); });
+    if (f === "basement") o.push(cardLabel("B01"));
+    if (ui.sel && GEO[ui.sel].floor === f) o.push('<polygon class="sel-line" points="' + pts(GEO[ui.sel].pts) + '"/>');
+    o.push('<polygon class="plot-line" points="' + pts(PLOT) + '"/>');
+    o.push(txt("STREET 35.00 M", -52, 1750, 70, "t-st", -90));
+    o.push(txt("STREET 20.00 M", 1500, 4112, 70, "t-st"));
+    o.push(txt("7.07 M", 172, 3828, 56, "t-st", 45));
+    o.push(txt("NEIGHBOUR 25.00 M", 1250, -44, 52, "t-st t-nb"));
+    o.push(txt("NEIGHBOUR 40.00 M", 2556, 2000, 52, "t-st t-nb", 90));
+    o.push('<g class="scale"><line x1="1960" y1="4086" x2="2460" y2="4086"/><line x1="1960" y1="4062" x2="1960" y2="4110"/><line x1="2210" y1="4072" x2="2210" y2="4100"/><line x1="2460" y1="4062" x2="2460" y2="4110"/></g>');
+    o.push(txt("5 m", 2210, 4160, 44, "t-st"));
+    o.push("</svg>");
+    $("#plan").innerHTML = o.join("");
+  }
+
+  /* ---------- Render: list ---------- */
+  function rowHtml(id) {
+    var u = state.units[id], g = GEO[id];
+    var nm = u.status === "free" ? "Available" : (u.name || (u.status === "interest" ? "Prospect not named" : "Tenant not named"));
+    var rent = u.rent != null ? kd(u.rent) + (u.status === "free" ? " ask" : "") : "No rent set";
+    return '<button class="row" type="button" data-id="' + id + '">' +
+      '<span class="stripe ' + u.status + '"></span>' +
+      '<span class="rid">' + esc(u.label) + "</span>" +
+      '<span class="rmain"><span class="rname' + (u.status === "free" || !u.name ? " none" : "") + '" dir="auto">' + esc(nm) + "</span>" +
+      '<span class="rsub">' + esc(g.where) + (u.area != null ? " · " + NF.format(u.area) + " m²" : "") + "</span></span>" +
+      '<span class="rright"><span class="pill ' + u.status + '">' + STATUS[u.status] + '</span><span class="rrent' + (u.rent == null ? " none" : "") + '">' + rent + "</span></span>" +
+      "</button>";
+  }
+  function renderList() {
+    var html = "";
+    ["ground", "basement"].forEach(function (f) {
+      var ids = ORDER.filter(function (id) { return GEO[id].floor === f && (ui.filter === "all" || state.units[id].status === ui.filter); });
+      var all = ORDER.filter(function (id) { return GEO[id].floor === f; });
+      var rent = 0;
+      all.forEach(function (id) { var u = state.units[id]; if (u.status === "leased" && u.rent != null) rent += u.rent; });
+      html += '<div class="group"><h2><b>' + FLOOR[f] + "</b><span>" + (f === "ground" ? plural(all.length, "shop", "shops") : "Single tenant") + " · " + kd(rent) + " / month leased</span></h2>";
+      html += ids.length ? ids.map(rowHtml).join("") : '<p class="empty-note">No ' + STATUS[ui.filter].toLowerCase() + " units on this floor.</p>";
+      html += "</div>";
+    });
+    $("#list").innerHTML = html;
+  }
+
+  function renderAll() { renderMeta(); renderKpis(); renderTabs(); renderPlan(); renderChips(); renderList(); }
+
+  /* ---------- Messages ---------- */
+  var toastTimer = null;
+  function toast(msg, ms) {
+    var t = $("#toast");
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    if (ms !== 0) toastTimer = setTimeout(function () { t.hidden = true; }, ms || 3200);
+  }
+  function banner(msg) { var b = $("#banner"); b.textContent = msg; b.hidden = !msg; }
+
+  /* ---------- Editor ---------- */
+  var current = null, openedAt = null, lastFocus = null, saving = false;
+  function statusVal() { var r = document.querySelector('input[name="status"]:checked'); return r ? r.value : "free"; }
+  function toLatinDigits(v) {
+    return v.replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/\u066B/g, ".");
+  }
+  function parseAmount(v) {
+    v = toLatinDigits(String(v)).replace(/kd|k\.d\.|د\.ك|,|\u066C|\s/gi, "");
+    if (!v) return { ok: true, val: null };
+    if (!/^\d+(\.\d+)?$/.test(v) && !/^\.\d+$/.test(v)) return { ok: false };
+    return { ok: true, val: Number(v) };
+  }
+  function syncEditor() {
+    var st = statusVal();
+    $("#name-field").hidden = st === "free";
+    $("#f-name-lbl").textContent = st === "interest" ? "Prospect tenant" : "Tenant";
+    $("#f-name").placeholder = st === "interest" ? "Who is interested" : "Tenant name";
+    $("#f-rent-lbl").textContent = (st === "free" ? "Asking rent" : st === "interest" ? "Proposed rent" : "Contract rent") + ", KD / month";
+    var r = parseAmount($("#f-rent").value), a = parseAmount($("#f-area").value), out = "";
+    if (r.ok && r.val != null) {
+      out = kd(r.val * 12) + " a year";
+      if (a.ok && a.val) out = "KD " + NF3.format(r.val / a.val) + " per m² · " + out;
+    }
+    $("#calc").textContent = out;
+  }
+  function changedLine(u) { return u.updated ? "Last changed " + fmtDate(u.updated) : "Not changed yet"; }
+  function openEditor(id) {
+    current = id;
+    lastFocus = document.activeElement;
+    var u = state.units[id], g = GEO[id];
+    openedAt = u.updated;
+    ui.sel = id;
+    if (g.floor !== ui.floor) { ui.floor = g.floor; saveUi(); renderTabs(); }
+    renderPlan();
+    $("#ed-title").textContent = u.label;
+    $("#ed-where").textContent = FLOOR[g.floor] + " · " + g.where;
+    document.getElementById("st-" + u.status).checked = true;
+    $("#f-name").value = u.name;
+    $("#f-rent").value = u.rent == null ? "" : String(u.rent);
+    $("#f-area").value = u.area == null ? "" : String(u.area);
+    $("#f-notes").value = u.notes;
+    $("#f-label").value = u.label;
+    $("#area-hint").hidden = !g.areaHint;
+    $("#area-hint").textContent = g.areaHint || "";
+    $("#err").hidden = true;
+    $("#ed-changed").textContent = changedLine(u);
+    setSaving(false);
+    syncEditor();
+    $("#scrim").hidden = false;
+    $("#ed-title").focus();
+  }
+  function closeEditor() {
+    if (saving) return;
+    $("#scrim").hidden = true;
+    current = null;
+    openedAt = null;
+    ui.sel = null;
+    renderPlan();
+    if (lastFocus && document.contains(lastFocus)) { try { lastFocus.focus(); } catch (e) { /* ignore */ } }
+  }
+  function setSaving(on) {
+    saving = on;
+    var b = $("#ed-save");
+    b.disabled = on;
+    b.textContent = on ? "Saving…" : "Save";
+    $("#ed-cancel").disabled = on;
+  }
+  function showErr(msg) { $("#err").textContent = msg; $("#err").hidden = !msg; }
+  /* A change to the open unit arrived from another device. */
+  function remoteTouched(id) {
+    if (current !== id || state.units[id].updated === openedAt) return;
+    $("#ed-changed").textContent = "Changed on another device just now. Saving will replace that change.";
+  }
+  function saveEditor() {
+    if (!current || saving) return;
+    var id = current, u = state.units[id];
+    var r = parseAmount($("#f-rent").value), a = parseAmount($("#f-area").value);
+    if (!r.ok || !a.ok) {
+      showErr(!r.ok ? "Enter the rent as a number, for example 450.000." : "Enter the area as a number, for example 50.");
+      return;
+    }
+    var st = statusVal();
+    var next = {
+      label: $("#f-label").value.trim() || id,
+      status: st,
+      name: st === "free" ? "" : $("#f-name").value.trim(),
+      rent: r.val == null ? null : Math.round(r.val * 1000) / 1000,
+      area: a.val,
+      notes: $("#f-notes").value.trim(),
+      updated: u.updated
+    };
+    if (JSON.stringify(next) === JSON.stringify(u)) { closeEditor(); return; }
+    next.updated = new Date().toISOString();
+    showErr("");
+    setSaving(true);
+    S.sb.from(TBL).upsert({ user_id: S.uid, kind: KIND, id: id, data: next, updated_at: next.updated })
+      .then(function (res) {
+        if (res && res.error) throw res.error;
+        setSaving(false);
+        state.units[id] = normUnit(id, next);
+        closeEditor();
+        renderAll();
+        toast("Saved");
+      })
+      .catch(function (err) {
+        console.error(err);
+        setSaving(false);
+        showErr(navigator.onLine === false ? "No internet connection. Nothing was saved." : "Couldn't save. Check your connection and try again.");
+        $("#ed-save").focus();
+      });
+  }
+
+  /* ---------- Settings ---------- */
+  var setFocus = null;
+  function openSettings() {
+    setFocus = document.activeElement;
+    armOut(false);
+    $("#set-scrim").hidden = false;
+    $("#set-title").focus();
+  }
+  function closeSettings() {
+    $("#set-scrim").hidden = true;
+    if (setFocus && document.contains(setFocus)) { try { setFocus.focus(); } catch (e) { /* ignore */ } }
+  }
+  var outTimer = null;
+  function armOut(on) {
+    var b = $("#set-out");
+    b.dataset.armed = on ? "1" : "";
+    b.textContent = on ? "Tap again to sign out" : "Sign out this device";
+    clearTimeout(outTimer);
+    if (on) outTimer = setTimeout(function () { armOut(false); }, 4000);
+  }
+
+  /* ---------- Copy table ---------- */
+  function tableText() {
+    var rows = [["Floor", "Unit", "Location", "Availability", "Tenant / prospect", "Rent (KD/month)", "Area (m2)", "KD per m2", "Notes", "Last changed"]];
+    ORDER.forEach(function (id) {
+      var u = state.units[id], g = GEO[id];
+      rows.push([FLOOR[g.floor], u.label, g.where, STATUS[u.status], u.name, u.rent == null ? "" : u.rent.toFixed(3), u.area == null ? "" : u.area,
+        (u.rent != null && u.area) ? (u.rent / u.area).toFixed(3) : "", u.notes.replace(/\s+/g, " "), u.updated ? kuwaitDay(u.updated) : ""]);
+    });
+    return rows.map(function (r) { return r.map(function (c) { return String(c).replace(/\t/g, " "); }).join("\t"); }).join("\n");
+  }
+  function copyFallback(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  /* ---------- Events ---------- */
+  app.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t === $("#set-scrim") || t.closest("#set-close")) { closeSettings(); return; }
+    if (t.closest("#set-devs")) { closeSettings(); MeshariAuth.openDevices(); return; }
+    if (t.closest("#set-out")) {
+      var b = $("#set-out");
+      if (!b.dataset.armed) { armOut(true); return; }
+      clearTimeout(outTimer);
+      b.disabled = true;
+      MeshariAuth.signOut();
+      return;
+    }
+    if (t.closest("#settings")) { openSettings(); return; }
+    var unit = t.closest && t.closest("g.u");
+    if (unit) { openEditor(unit.getAttribute("data-id")); return; }
+    var row = t.closest(".row");
+    if (row) { openEditor(row.getAttribute("data-id")); return; }
+    var tab = t.closest(".tab");
+    if (tab) { ui.floor = tab.getAttribute("data-floor"); saveUi(); renderTabs(); renderPlan(); return; }
+    var chip = t.closest(".chip");
+    if (chip) { ui.filter = chip.getAttribute("data-filter"); saveUi(); renderChips(); renderPlan(); renderList(); return; }
+    if (t.closest("#zoom")) {
+      ui.zoom = !ui.zoom;
+      $("#plan-card").classList.toggle("zoom", ui.zoom);
+      $("#zoom").textContent = ui.zoom ? "Fit plan" : "Enlarge plan";
+      $("#zoom").setAttribute("aria-pressed", String(ui.zoom));
+      return;
+    }
+    if (t.closest("#copy")) {
+      var text = tableText();
+      var done = function () { toast("Table copied. Paste it into Excel or Sheets."); };
+      var fail = function () { if (copyFallback(text)) done(); else toast("Copy isn't allowed here. Use the list on the page instead.", 4000); };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
+        else fail();
+      } catch (err) { fail(); }
+      return;
+    }
+    if (t === $("#scrim") || t.closest("#ed-close") || t.closest("#ed-cancel")) { closeEditor(); return; }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !$("#set-scrim").hidden) { e.preventDefault(); closeSettings(); return; }
+    if (e.key === "Escape" && current) { e.preventDefault(); closeEditor(); return; }
+    var unit = e.target.closest && e.target.closest("g.u");
+    if (unit && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openEditor(unit.getAttribute("data-id")); }
+  });
+  app.addEventListener("change", function (e) { if (e.target.name === "status") syncEditor(); });
+  app.addEventListener("input", function (e) {
+    if (e.target.id === "f-rent" || e.target.id === "f-area") { $("#err").hidden = true; syncEditor(); }
+  });
+  $("#sheet").addEventListener("submit", function (e) { e.preventDefault(); saveEditor(); });
+  $("#retry").addEventListener("click", function () { location.reload(); });
+  $("#ver").textContent = "Shuwaikh Leasing Plan " + VERSION + " · leasing.meshari.app";
+
+  /* ---------- Data: read all rows (pages of 1,000), live changes from other devices ---------- */
+  function applyRow(id, data) {
+    if (!GEO[id]) return;
+    state.units[id] = normUnit(id, data);
+    remoteTouched(id);
+  }
+  function loadAll() {
+    var rows = [];
+    function page(from) {
+      return S.sb.from(TBL).select("id,data").eq("kind", KIND).order("id").range(from, from + 999).then(function (res) {
+        if (res.error) throw res.error;
+        rows = rows.concat(res.data || []);
+        if ((res.data || []).length === 1000) return page(from + 1000);
+      });
+    }
+    return page(0).then(function () {
+      var fresh = {};
+      ORDER.forEach(function (id) { fresh[id] = normUnit(id, null); });
+      rows.forEach(function (r) { if (GEO[r.id]) fresh[r.id] = normUnit(r.id, r.data); });
+      state.units = fresh;
+      if (current) remoteTouched(current);
+      renderAll();
+    });
+  }
+  function subscribe() {
+    var up = function (p) { var n = p.new || {}; if (n.user_id === S.uid && n.kind === KIND && n.id) { applyRow(n.id, n.data); renderAll(); } };
+    var del = function (p) { var o = p.old || {}; if ((!o.user_id || o.user_id === S.uid) && o.kind === KIND && o.id) { applyRow(o.id, null); renderAll(); } };
+    S.sb.channel("leasing-" + S.uid)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: TBL, filter: "user_id=eq." + S.uid }, up)
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: TBL, filter: "user_id=eq." + S.uid }, up)
+      .on("postgres_changes", { event: "DELETE", schema: "public", table: TBL }, del)
+      .subscribe();
+    var hiddenAt = 0;
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") { hiddenAt = Date.now(); return; }
+      if (hiddenAt && Date.now() - hiddenAt > 30000) {
+        loadAll().then(function () { banner(""); }).catch(function () {
+          banner("Couldn't refresh the plan from the server. What you see may not include the latest changes from your other devices.");
+        });
+      }
+    });
+  }
+
+  MeshariAuth.start({ app: "Shuwaikh Leasing", accent: "#1c5db6" })
+    .then(function (r) {
+      S.sb = r.sb; S.uid = r.user.id;
+      return loadAll();
+    })
+    .then(function () {
+      $("#boot").hidden = true;
+      $("#status").textContent = "Saved in your private database and synced across your devices. Only your account can open it, on a signed-in device.";
+      subscribe();
+    })
+    .catch(function (e) {
+      console.error(e);
+      $("#boot-h").textContent = "Can't reach your data";
+      $("#boot-p").textContent = "Check your internet connection and try again. Nothing is kept on this device.";
+      $("#retry").hidden = false;
+    });
+})();
+</script>
+</body>
+</html>
