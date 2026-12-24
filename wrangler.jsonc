@@ -1,0 +1,12 @@
+{
+	// Cloudflare hosting for leasing.meshari.app (static files only, no server code).
+	"name": "meshari-leasing",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		// The app's files sit in the repository root; .assetsignore lists what is not served.
+		"directory": "."
+	},
+	// The workers.dev address is only for checking the copy before the address switch.
+	"workers_dev": true,
+	"preview_urls": false
+}
