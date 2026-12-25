@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-FSXud3LVfnNS30vaUBcdLNEtD+mqZhvICMx7GHyFbz8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://owrcahkigdriklkgvqha.supabase.co wss://owrcahkigdriklkgvqha.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shuwaikh Leasing Plan</title>
 <meta name="robots" content="noindex, nofollow">
@@ -233,7 +234,7 @@ svg text{pointer-events:none}
 (function () {
   "use strict";
 
-  var VERSION = "1.0.0", TBL = "leasing_records", KIND = "units", TZ = "Asia/Kuwait";
+  var VERSION = "1.0.1", TBL = "leasing_records", KIND = "units", TZ = "Asia/Kuwait";
 
   /* ---------- Geometry, in cm, oriented as the PDF: Street 35 on the left, Street 20 at the bottom ---------- */
   function R(x0, y0, x1, y1) { return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; }
