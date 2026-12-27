@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rtY4IyQTOqtrzLo8IuoQHVugz26PFlarRv5KsBMF1G8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://owrcahkigdriklkgvqha.supabase.co wss://owrcahkigdriklkgvqha.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DzeZ2AiuD7Zm+5pv1SKJCZs7XOSaz3K64zXxbfjOxnQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://owrcahkigdriklkgvqha.supabase.co wss://owrcahkigdriklkgvqha.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shuwaikh Leasing Plan</title>
 <meta name="robots" content="noindex, nofollow">
@@ -193,6 +193,7 @@ svg text{pointer-events:none}
 .sheet-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .actions{display:flex;gap:10px;margin-left:auto}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--sheet);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:500;z-index:60;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+.toast.up{bottom:auto;top:calc(14px + env(safe-area-inset-top))}
 .toast[hidden]{display:none}
 @media (prefers-reduced-motion: reduce){*{transition:none !important}}
 /* ---- meshari.app additions: safe areas, header actions, boot screen, settings sheet, footer ---- */
@@ -217,6 +218,57 @@ svg text{pointer-events:none}
 .boot h2{margin:0;font-family:var(--display);font-size:26px;font-weight:700}
 .boot p{margin:0;color:var(--muted)}
 .boot .btn[hidden]{display:none}
+/* ---- tenant details (1.1.0): row in the unit sheet, Arabic form and saved view ---- */
+.chip.warn:not([aria-pressed="true"]){color:var(--int-ink)}
+.rdet{font-size:12.5px;font-weight:600;color:var(--int-ink)}
+.rdet.ok{color:var(--lease-ink)}
+.td-box{display:grid;gap:10px}
+.td-box[hidden],.td-row[hidden],.td-past[hidden],.sheet [hidden]{display:none}
+.td-row{all:unset;box-sizing:border-box;width:100%;display:grid;gap:9px;border:1.5px solid var(--accent);border-radius:12px;padding:13px 14px;cursor:pointer}
+.td-row:hover{background:var(--paper)}
+.td-row:focus-visible,.past-row:focus-visible,.tick:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.td-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:16px}
+.td-top svg{color:var(--accent);flex:none}
+.td-who{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.td-sub{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.td-sub b{flex:none;font-weight:600;color:var(--int-ink)}
+.td-sub b.ok{color:var(--lease-ink)}
+.bar{display:block;height:6px;border-radius:3px;background:var(--service);overflow:hidden}
+.bar i{display:block;height:6px;border-radius:3px;background:var(--lease-ink)}
+.past-row{all:unset;box-sizing:border-box;width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 2px;border-top:1px solid var(--rule);cursor:pointer;font-size:14px}
+.past-row span:first-child{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.past-row span:last-child{color:var(--muted);font-size:12.5px;white-space:nowrap}
+#tn-scrim,#tv-scrim{z-index:42}
+.ar{font-family:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;gap:18px;text-align:right}
+.ar .sheet-head h2{font-family:inherit;font-size:24px;line-height:1.25}
+.ar h3{margin:0;font-size:17px;font-weight:700}
+.ar .field label,.ar .lbl{letter-spacing:0;font-size:13px}
+.ar .field input{min-height:46px}
+.ar input[dir="ltr"]{text-align:left}
+.ar input[type="date"]{-webkit-appearance:none;appearance:none;text-align:left}
+.ar input[type="date"]::-webkit-date-and-time-value{text-align:left}
+.ar .bad{margin:0;font-size:12.5px;font-weight:600;color:var(--int-ink)}
+.ar .two{grid-template-columns:1fr 1.35fr}
+.ar .two.one{grid-template-columns:1fr}
+.prog{display:grid;gap:6px}
+.prog p{margin:0;display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:var(--muted)}
+.ar-sec{display:grid;gap:12px;border-top:1px solid var(--rule);padding-top:16px}
+.ar-sec.first{border-top:0;padding-top:0}
+.seg.dark label{min-height:44px;text-align:center}
+.seg.dark input:checked + label{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.tick{all:unset;display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;cursor:pointer}
+.tick i{width:24px;height:24px;box-sizing:border-box;border:1.5px solid var(--ink);border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:15px;line-height:1;color:var(--sheet)}
+.tick[aria-checked="true"] i{background:var(--ink)}
+.big{display:flex;gap:10px}
+.big .btn{flex:1 1 0;min-height:48px;font-size:16px}
+.big .btn.primary{flex-grow:2}
+.tv-list{margin:0}
+.tv-list div{display:grid;grid-template-columns:124px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+.tv-list dt{color:var(--muted);font-size:13.5px}
+.tv-list dd{margin:0;font-weight:600;overflow-wrap:anywhere;white-space:pre-line}
+.tv-list dd.none{color:var(--int-ink)}
+.tv-note{margin:0;border-radius:10px;padding:10px 14px;font-weight:600;background:var(--lease-fill);color:var(--lease-ink)}
+.tv-note.past{background:var(--service);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -234,7 +286,7 @@ svg text{pointer-events:none}
 (function () {
   "use strict";
 
-  var VERSION = "1.0.2", TBL = "leasing_records", KIND = "units", TZ = "Asia/Kuwait";
+  var VERSION = "1.1.0", TBL = "leasing_records", KIND = "units", TKIND = "tenants", TZ = "Asia/Kuwait";
 
   /* ---------- Geometry, in cm, oriented as the PDF: Street 35 on the left, Street 20 at the bottom ---------- */
   function R(x0, y0, x1, y1) { return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; }
@@ -301,8 +353,57 @@ svg text{pointer-events:none}
       updated: u.updated || null
     };
   }
-  var state = { units: {} };
-  ORDER.forEach(function (id) { state.units[id] = normUnit(id, null); });
+  var state = { units: {}, tenants: {} };
+  ORDER.forEach(function (id) { state.units[id] = normUnit(id, null); state.tenants[id] = normTenant(null); });
+
+  /* Tenant details: their own row per unit (kind "tenants", same id as the unit): the current details and the past ones.
+     Kept apart from the unit's row so that saving a unit (even from an older open version) never touches them. */
+  var TYPES = { person: "فرد", firm: "مؤسسة فردية", company: "شركة" };
+  var TEXTS = ["name", "nat", "cid", "cr", "sname", "sid", "role", "phone", "email", "act", "date"];
+  function normDetails(d) {
+    if (!d || typeof d !== "object") return null;
+    var o = { type: TYPES[d.type] ? d.type : "person" };
+    TEXTS.forEach(function (k) { o[k] = (d[k] || "").toString(); });
+    o.self = o.type === "person" && d.self !== false;
+    /* keep only what belongs to this type of tenant */
+    if (o.type === "person") o.cr = ""; else { o.nat = ""; o.cid = ""; }
+    if (o.self) { o.sname = ""; o.sid = ""; o.role = ""; }
+    return TEXTS.some(function (k) { return o[k]; }) ? o : null;
+  }
+  function normTenant(t) {
+    t = t || {};
+    return {
+      cur: normDetails(t.cur),
+      past: (Array.isArray(t.past) ? t.past : []).map(function (e) {
+        var d = normDetails(e && e.d);
+        return d && { d: d, at: e.at || null, status: e.status === "interest" ? "interest" : "leased", name: (e.name || "").toString(), rent: num(e.rent) };
+      }).filter(Boolean),
+      updated: t.updated || null
+    };
+  }
+  function civilOk(v) { return /^\d{12}$/.test(v); }
+  function emailOk(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  /* What the contract needs: [Arabic name, English name, filled?] */
+  function checklist(d) {
+    var person = d.type === "person";
+    var items = [["صفة المستأجر", "type", true], ["الاسم", "name", !!d.name]];
+    if (person) items.push(["الجنسية", "nationality", !!d.nat], ["رقم البطاقة المدنية", "civil ID", civilOk(d.cid)]);
+    else items.push(["رقم السجل التجاري", "commercial register no.", !!d.cr]);
+    items.push(["المفوض بالتوقيع", "signatory", d.self || !!(d.sname && civilOk(d.sid) && d.role)],
+      ["الهاتف والبريد الإلكتروني", "phone and email", !!d.phone && emailOk(d.email)],
+      ["النشاط", "activity", !!d.act], ["تاريخ بداية العقد", "start date", !!d.date]);
+    return items;
+  }
+  function progress(d) {
+    var items = checklist(d), miss = items.filter(function (x) { return !x[2]; });
+    return { total: items.length, done: items.length - miss.length, miss: miss };
+  }
+  function missing(id) {
+    if (state.units[id].status === "free") return false;
+    var d = state.tenants[id].cur;
+    return !d || progress(d).miss.length > 0;
+  }
+  function shows(id, f) { return f === "all" || (f === "missing" ? missing(id) : state.units[id].status === f); }
   var S = { sb: null, uid: null };
 
   /* View settings only (floor and filter); no plan data is kept on the device. */
@@ -310,7 +411,7 @@ svg text{pointer-events:none}
   try {
     var saved = JSON.parse(localStorage.getItem("leasing-ui") || "{}");
     if (saved.floor === "basement") ui.floor = "basement";
-    if (STATUS[saved.filter]) ui.filter = saved.filter;
+    if (STATUS[saved.filter] || saved.filter === "missing") ui.filter = saved.filter;
   } catch (e) { /* storage unavailable */ }
   function saveUi() { try { localStorage.setItem("leasing-ui", JSON.stringify({ floor: ui.floor, filter: ui.filter })); } catch (e) { /* ignore */ } }
 
@@ -425,6 +526,7 @@ svg text{pointer-events:none}
           '</div></div>' +
         '<div class="field" id="name-field"><label for="f-name" id="f-name-lbl">Tenant</label>' +
           '<input id="f-name" type="text" dir="auto" autocomplete="off"></div>' +
+        '<button type="button" class="td-row" id="td-row"></button>' +
         '<div class="two">' +
           '<div class="field"><label for="f-rent" id="f-rent-lbl">Rent, KD per month</label>' +
             '<input id="f-rent" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 450.000"></div>' +
@@ -438,10 +540,55 @@ svg text{pointer-events:none}
           '<textarea id="f-notes" dir="auto" rows="2" placeholder="Phone, lease dates, terms"></textarea></div>' +
         '<div class="field"><label for="f-label">Unit label on the plan</label>' +
           '<input id="f-label" type="text" autocomplete="off" maxlength="12"></div>' +
+        '<div class="td-past" id="td-past" hidden></div>' +
         '<div class="sheet-foot"><p class="hint" id="ed-changed"></p><div class="actions">' +
           '<button type="button" class="btn" id="ed-cancel">Cancel</button>' +
           '<button type="submit" class="btn primary" id="ed-save">Save</button></div></div>' +
       '</form>' +
+    '</div>' +
+    '<div class="scrim" id="tn-scrim" hidden>' +
+      '<form class="sheet ar" id="tn-sheet" dir="rtl" lang="ar" role="dialog" aria-modal="true" aria-labelledby="tn-title" autocomplete="off" novalidate>' +
+        '<div class="sheet-head"><div><h2 id="tn-title" tabindex="-1">بيانات المستأجر</h2><p class="tn-unit"></p></div>' +
+          '<button type="button" class="x" id="tn-close" aria-label="إغلاق">×</button></div>' +
+        '<div class="prog"><p><span id="tn-count"></span><span id="tn-miss"></span></p><span class="bar" aria-hidden="true"><i id="tn-bar"></i></span></div>' +
+        '<div class="ar-sec first"><h3>المستأجر</h3>' +
+          '<div class="seg dark" role="radiogroup" aria-label="صفة المستأجر">' +
+            Object.keys(TYPES).map(function (k) { return '<input type="radio" name="tn-type" id="tt-' + k + '" value="' + k + '"><label for="tt-' + k + '">' + TYPES[k] + "</label>"; }).join("") +
+          '</div>' +
+          '<div class="field"><label for="tn-name" id="tn-name-lbl"></label><input id="tn-name" type="text" dir="auto"></div>' +
+          '<div class="two" id="tn-person"><div class="field"><label for="tn-nat">الجنسية</label><input id="tn-nat" type="text" dir="auto"></div>' +
+            '<div class="field"><label for="tn-cid">رقم البطاقة المدنية</label><input id="tn-cid" type="text" inputmode="numeric" dir="ltr"></div></div>' +
+          '<div class="field" id="tn-firm"><label for="tn-cr">رقم السجل التجاري</label><input id="tn-cr" type="text" dir="ltr"></div>' +
+          '<p class="bad" id="tn-cid-bad" hidden>رقم البطاقة المدنية يتكون من 12 رقماً.</p></div>' +
+        '<div class="ar-sec"><h3>المفوض بالتوقيع</h3>' +
+          '<button type="button" class="tick" id="tn-self" role="checkbox"><i aria-hidden="true">✓</i>المستأجر يوقّع بنفسه</button>' +
+          '<div class="field tn-sign"><label for="tn-sname">اسم المفوض</label><input id="tn-sname" type="text" dir="auto"></div>' +
+          '<div class="field tn-sign"><label for="tn-sid">رقم البطاقة المدنية للمفوض</label><input id="tn-sid" type="text" inputmode="numeric" dir="ltr">' +
+            '<p class="bad" id="tn-sid-bad" hidden>رقم البطاقة المدنية يتكون من 12 رقماً.</p></div>' +
+          '<div class="field tn-sign"><span class="lbl">صفته</span><div class="seg dark" role="radiogroup" aria-label="صفة المفوض">' +
+            ["مالك", "مدير", "شريك"].map(function (r, i) { return '<input type="radio" name="tn-role" id="tr-' + i + '" value="' + r + '"><label for="tr-' + i + '">' + r + "</label>"; }).join("") +
+          '</div></div></div>' +
+        '<div class="ar-sec"><h3>التواصل</h3>' +
+          '<div class="field"><label for="tn-phone">رقم الهاتف</label><input id="tn-phone" type="tel" dir="ltr"></div>' +
+          '<div class="field"><label for="tn-email">البريد الإلكتروني</label><input id="tn-email" type="email" dir="ltr" autocapitalize="off" spellcheck="false">' +
+            '<p class="bad" id="tn-email-bad" hidden>تأكد من كتابة البريد الإلكتروني.</p></div></div>' +
+        '<div class="ar-sec"><h3>النشاط والعقد</h3>' +
+          '<div class="field"><label for="tn-act">النشاط بدقة، مطابقاً للرخصة التجارية</label><textarea id="tn-act" dir="auto" rows="2"></textarea></div>' +
+          '<div class="field"><label for="tn-date">تاريخ بداية العقد المطلوب</label><input id="tn-date" type="date"></div></div>' +
+        '<p class="err" id="tn-err" role="alert" hidden></p>' +
+        '<div class="big"><button type="submit" class="btn primary" id="tn-save">حفظ</button><button type="button" class="btn" id="tn-cancel">إلغاء</button></div>' +
+      '</form>' +
+    '</div>' +
+    '<div class="scrim" id="tv-scrim" hidden>' +
+      '<div class="sheet ar" id="tv-sheet" dir="rtl" lang="ar" role="dialog" aria-modal="true" aria-labelledby="tv-title">' +
+        '<div class="sheet-head"><div><h2 id="tv-title" tabindex="-1">بيانات المستأجر</h2><p class="tn-unit"></p></div>' +
+          '<button type="button" class="x" id="tv-close" aria-label="إغلاق">×</button></div>' +
+        '<p class="tv-note" id="tv-note"></p>' +
+        '<dl class="tv-list" id="tv-list"></dl>' +
+        '<p class="err" id="tv-err" role="alert" hidden></p>' +
+        '<div class="big"><button type="button" class="btn primary" id="tv-copy">نسخ للعقد</button><button type="button" class="btn" id="tv-edit">تعديل</button></div>' +
+        '<div class="big" id="tv-pastact"><button type="button" class="btn" id="tv-back">استرجاع</button><button type="button" class="btn danger" id="tv-del">حذف</button></div>' +
+      '</div>' +
     '</div>' +
     '<div class="scrim" id="set-scrim" hidden>' +
       '<div class="sheet" id="set-sheet" role="dialog" aria-modal="true" aria-labelledby="set-title">' +
@@ -485,9 +632,10 @@ svg text{pointer-events:none}
   }
   function renderChips() {
     var s = stats();
-    var defs = [["all", "All", s.total.n], ["free", "Free", s.free.n], ["interest", "Interest", s.interest.n], ["leased", "Leased", s.leased.n]];
+    var defs = [["all", "All", s.total.n], ["free", "Free", s.free.n], ["interest", "Interest", s.interest.n], ["leased", "Leased", s.leased.n],
+      ["missing", "Details missing", ORDER.filter(missing).length]];
     $("#chips").innerHTML = defs.map(function (d) {
-      return '<button class="chip" type="button" data-filter="' + d[0] + '" aria-pressed="' + (ui.filter === d[0]) + '">' + d[1] + " " + d[2] + "</button>";
+      return '<button class="chip' + (d[0] === "missing" ? " warn" : "") + '" type="button" data-filter="' + d[0] + '" aria-pressed="' + (ui.filter === d[0]) + '">' + d[1] + " " + d[2] + "</button>";
     }).join("");
   }
 
@@ -530,7 +678,7 @@ svg text{pointer-events:none}
   }
   function unitSvg(id) {
     var g = GEO[id], u = state.units[id], p = pts(g.pts);
-    var dim = ui.filter !== "all" && u.status !== ui.filter;
+    var dim = !shows(id, ui.filter);
     var aria = u.label + ", " + STATUS[u.status] + (u.name && u.status !== "free" ? ", " + u.name : "") + (u.rent != null ? ", " + kd(u.rent) + " per month" : "");
     return '<g class="u ' + u.status + (dim ? " dim" : "") + '" data-id="' + id + '" tabindex="0" role="button" aria-label="' + esc(aria) + '">' +
       '<polygon class="base" points="' + p + '"/>' +
@@ -587,6 +735,14 @@ svg text{pointer-events:none}
       return state.units[a].label.trim().localeCompare(state.units[b].label.trim(), "en", { numeric: true, sensitivity: "base" }) || ORDER.indexOf(a) - ORDER.indexOf(b);
     });
   }
+  function missText(p) { return p.miss.length === 1 ? "Missing: " + p.miss[0][1] : p.miss.length + " missing"; }
+  function detailsLine(id) {
+    if (state.units[id].status === "free") return "";
+    var d = state.tenants[id].cur;
+    if (!d) return '<span class="rdet">No tenant details yet</span>';
+    var p = progress(d);
+    return p.miss.length ? '<span class="rdet">' + (p.miss.length === 1 ? missText(p) : p.done + " of " + p.total + " details") + "</span>" : '<span class="rdet ok">Details complete</span>';
+  }
   function rowHtml(id) {
     var u = state.units[id], g = GEO[id];
     var nm = u.status === "free" ? "Available" : (u.name || (u.status === "interest" ? "Prospect not named" : "Tenant not named"));
@@ -595,19 +751,19 @@ svg text{pointer-events:none}
       '<span class="stripe ' + u.status + '"></span>' +
       '<span class="rid">' + esc(u.label) + "</span>" +
       '<span class="rmain"><span class="rname' + (u.status === "free" || !u.name ? " none" : "") + '" dir="auto">' + esc(nm) + "</span>" +
-      '<span class="rsub">' + esc(g.where) + (u.area != null ? " · " + NF.format(u.area) + " m²" : "") + "</span></span>" +
+      '<span class="rsub">' + esc(g.where) + (u.area != null ? " · " + NF.format(u.area) + " m²" : "") + "</span>" + detailsLine(id) + "</span>" +
       '<span class="rright"><span class="pill ' + u.status + '">' + STATUS[u.status] + '</span><span class="rrent' + (u.rent == null ? " none" : "") + '">' + rent + "</span></span>" +
       "</button>";
   }
   function renderList() {
     var html = "";
     ["ground", "basement"].forEach(function (f) {
-      var ids = byNumber().filter(function (id) { return GEO[id].floor === f && (ui.filter === "all" || state.units[id].status === ui.filter); });
+      var ids = byNumber().filter(function (id) { return GEO[id].floor === f && shows(id, ui.filter); });
       var all = ORDER.filter(function (id) { return GEO[id].floor === f; });
       var rent = 0;
       all.forEach(function (id) { var u = state.units[id]; if (u.status === "leased" && u.rent != null) rent += u.rent; });
       html += '<div class="group"><h2><b>' + FLOOR[f] + "</b><span>" + (f === "ground" ? plural(all.length, "shop", "shops") : "Single tenant") + " · " + kd(rent) + " / month leased</span></h2>";
-      html += ids.length ? ids.map(rowHtml).join("") : '<p class="empty-note">No ' + STATUS[ui.filter].toLowerCase() + " units on this floor.</p>";
+      html += ids.length ? ids.map(rowHtml).join("") : '<p class="empty-note">' + (ui.filter === "missing" ? "No missing tenant details" : "No " + STATUS[ui.filter].toLowerCase() + " units") + " on this floor.</p>";
       html += "</div>";
     });
     $("#list").innerHTML = html;
@@ -620,6 +776,8 @@ svg text{pointer-events:none}
   function toast(msg, ms) {
     var t = $("#toast");
     t.textContent = msg;
+    t.dir = isRtl(msg) ? "rtl" : "ltr";
+    t.classList.toggle("up", !$("#scrim").hidden);      /* a sheet is open: keep its buttons clear */
     t.hidden = false;
     clearTimeout(toastTimer);
     if (ms !== 0) toastTimer = setTimeout(function () { t.hidden = true; }, ms || 3200);
@@ -652,6 +810,22 @@ svg text{pointer-events:none}
       if (a.ok && a.val) out = "KD " + NF3.format(r.val / a.val) + " per m² · " + out;
     }
     $("#calc").textContent = out;
+    renderDetailsRow();
+  }
+  function renderDetailsRow() {
+    if (!current) return;
+    var t = state.tenants[current], d = t.cur, p = d && progress(d);
+    $("#td-row").hidden = statusVal() === "free";
+    $("#td-row").innerHTML = '<span class="td-top"><span>Tenant details</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3l6 6-6 6"/></svg></span>' +
+      (d ? (d.name ? '<span class="td-who" dir="auto">' + esc(d.name) + "</span>" : "") +
+        '<span class="bar" aria-hidden="true"><i style="width:' + Math.round(p.done / p.total * 100) + '%"></i></span>' +
+        '<span class="td-sub"><span>' + p.done + " of " + p.total + " filled</span><b" + (p.miss.length ? ">" + missText(p) : ' class="ok">Ready for the contract') + "</b></span>"
+        : '<span class="td-sub"><span>Name, ID, signatory, contact, activity, start date</span><b>Not filled</b></span>');
+    $("#td-past").hidden = !t.past.length;
+    $("#td-past").innerHTML = '<span class="lbl">Past tenants</span>' + t.past.map(function (e, i) {
+      return '<button type="button" class="past-row" data-past="' + i + '"><span dir="auto">' + esc(e.d.name || e.name || "No name") + "</span><span>" +
+        (e.status === "interest" ? "Interest" : "Leased") + (e.at ? " until " + fmtDate(e.at) : "") + "</span></button>";
+    }).join("");
   }
   function changedLine(u) { return u.updated ? "Last changed " + fmtDate(u.updated) : "Not changed yet"; }
   function openEditor(id) {
@@ -721,16 +895,22 @@ svg text{pointer-events:none}
     };
     if (JSON.stringify(next) === JSON.stringify(u)) { closeEditor(); return; }
     next.updated = new Date().toISOString();
+    /* A space that becomes free: its tenant details move to Past tenants, in the same write. */
+    var t = state.tenants[id], moved = null;
+    if (st === "free" && t.cur) {
+      moved = { cur: null, past: [{ d: t.cur, at: next.updated, status: u.status === "interest" ? "interest" : "leased", name: u.name, rent: u.rent }].concat(t.past), updated: next.updated };
+    }
     showErr("");
     setSaving(true);
-    S.sb.from(TBL).upsert({ user_id: S.uid, kind: KIND, id: id, data: next, updated_at: next.updated })
+    S.sb.from(TBL).upsert([unitRow(id, next)].concat(moved ? [tenantRow(id, moved)] : []))
       .then(function (res) {
         if (res && res.error) throw res.error;
         setSaving(false);
         state.units[id] = normUnit(id, next);
+        if (moved) state.tenants[id] = normTenant(moved);
         closeEditor();
         renderAll();
-        toast("Saved");
+        toast(moved ? "Saved. Tenant details are kept under Past tenants." : "Saved");
       })
       .catch(function (err) {
         console.error(err);
@@ -738,6 +918,189 @@ svg text{pointer-events:none}
         showErr(navigator.onLine === false ? "No internet connection. Nothing was saved." : "Couldn't save. Check your connection and try again.");
         $("#ed-save").focus();
       });
+  }
+
+  /* ---------- Tenant details: form and saved view (Arabic), opened from the unit sheet ---------- */
+  function unitRow(id, d) { return { user_id: S.uid, kind: KIND, id: id, data: d, updated_at: d.updated }; }
+  function tenantRow(id, d) { return { user_id: S.uid, kind: TKIND, id: id, data: d, updated_at: d.updated }; }
+  var tn = { open: false, base: "", self: true, armed: 0, saving: false, stamp: null };
+  var tv = { open: false, past: -1 };
+  function radio(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; }
+  function unitLine() {
+    var g = GEO[current], h = g.floor === "basement" ? "السرداب" : 'المحل <bdi dir="ltr">' + esc(state.units[current].label) + "</bdi>، الدور الأرضي";
+    document.querySelectorAll(".tn-unit").forEach(function (p) { p.innerHTML = h; });
+  }
+  function readForm() {
+    var v = function (k) { return $("#tn-" + k).value.trim(); };
+    var digits = function (k) { return toLatinDigits(v(k)); };
+    return {
+      type: radio("tn-type") || "person", name: v("name"), nat: v("nat"), cid: digits("cid").replace(/[\s-]/g, ""), cr: digits("cr"),
+      self: tn.self, sname: v("sname"), sid: digits("sid").replace(/[\s-]/g, ""), role: radio("tn-role"),
+      phone: digits("phone"), email: v("email"), act: v("act"), date: v("date")
+    };
+  }
+  /* The checklist looks at what the chosen type needs; what was typed for another type stays in its box until saving. */
+  function syncForm() {
+    var f = readForm(), person = f.type === "person";
+    f.self = person && tn.self;
+    $("#tn-name-lbl").textContent = person ? "الاسم الكامل كما في البطاقة المدنية" : "الاسم كما في السجل التجاري";
+    $("#tn-person").hidden = !person;
+    $("#tn-firm").hidden = person;
+    $("#tn-self").hidden = !person;
+    $("#tn-self").setAttribute("aria-checked", String(tn.self));
+    document.querySelectorAll(".tn-sign").forEach(function (e) { e.hidden = f.self; });
+    var p = progress(f), away = function (k) { return document.activeElement !== $("#tn-" + k); };
+    $("#tn-count").textContent = "مكتمل " + p.done + " من " + p.total;
+    $("#tn-miss").textContent = !p.miss.length ? "جاهز للعقد" : p.miss.length === 1 ? "ناقص: " + p.miss[0][0] : "";
+    $("#tn-bar").style.width = Math.round(p.done / p.total * 100) + "%";
+    $("#tn-cid-bad").hidden = !(person && f.cid && !civilOk(f.cid) && away("cid"));
+    $("#tn-sid-bad").hidden = !(f.sid && !civilOk(f.sid) && away("sid"));
+    $("#tn-email-bad").hidden = !(f.email && !emailOk(f.email) && away("email"));
+  }
+  function openDetails() {
+    var d = state.tenants[current].cur;
+    if (d && !progress(d).miss.length) openView(-1); else openForm();
+  }
+  function openForm() {
+    var d = state.tenants[current].cur || { type: "person", self: true };
+    unitLine();
+    TEXTS.forEach(function (k) { if (k !== "role") $("#tn-" + k).value = d[k] || ""; });
+    $("#tt-" + d.type).checked = true;
+    document.querySelectorAll('input[name="tn-role"]').forEach(function (r) { r.checked = r.value === d.role; });
+    tn.self = d.type === "person" ? d.self !== false : true;
+    /* a new record starts with the name already on the plan */
+    if (!state.tenants[current].cur) $("#tn-name").value = $("#f-name").value.trim();
+    tn.open = true; tn.armed = 0; tn.stamp = state.tenants[current].updated;
+    tnErr("");
+    tnSaving(false);
+    $("#tv-scrim").hidden = true; tv.open = false;
+    $("#tn-scrim").hidden = false;
+    $("#tn-sheet").scrollTop = 0;
+    $("#tn-title").focus();
+    syncForm();
+    tn.base = JSON.stringify(readForm());
+  }
+  function tnErr(m) { $("#tn-err").textContent = m; $("#tn-err").hidden = !m; }
+  function tnSaving(on) { tn.saving = on; $("#tn-save").disabled = on; $("#tn-cancel").disabled = on; $("#tn-save").textContent = on ? "جارٍ الحفظ…" : "حفظ"; }
+  function backToUnit() { renderDetailsRow(); var b = $("#td-row"); (b.hidden ? $("#ed-title") : b).focus(); }
+  function closeForm(force) {
+    if (tn.saving) return;
+    if (!force && JSON.stringify(readForm()) !== tn.base && Date.now() - tn.armed > 5000) {
+      tn.armed = Date.now();
+      tnErr("لم تُحفظ التغييرات. اضغط مرة أخرى للإغلاق بدون حفظ.");
+      $("#tn-err").scrollIntoView({ block: "nearest" });
+      return;
+    }
+    tn.open = false;
+    $("#tn-scrim").hidden = true;
+    backToUnit();
+  }
+  function writeRows(rows) {
+    return S.sb.from(TBL).upsert(rows).then(function (res) { if (res && res.error) throw res.error; });
+  }
+  function arFail() { return navigator.onLine === false ? "لا يوجد اتصال بالإنترنت. لم يُحفظ شيء." : "تعذّر الحفظ. تأكد من الاتصال وحاول مرة أخرى."; }
+  function saveForm() {
+    if (!current || !tn.open || tn.saving) return;
+    var id = current, u = state.units[id], t = state.tenants[id], d = normDetails(readForm()), now = new Date().toISOString();
+    if (JSON.stringify(d) === JSON.stringify(t.cur)) { closeForm(true); return; }
+    var next = { cur: d, past: t.past, updated: now }, rows = [tenantRow(id, next)], unit = null;
+    /* Details for a space not saved as taken yet, or with no name on the plan: record that together with them. */
+    var short = $("#f-name").value.trim() || (d ? d.name : "");
+    if (d && (u.status === "free" || (!u.name && short))) {
+      unit = normUnit(id, u);
+      if (u.status === "free") unit.status = statusVal();
+      unit.name = short; unit.updated = now;
+      rows.push(unitRow(id, unit));
+    }
+    tnErr("");
+    tnSaving(true);
+    writeRows(rows).then(function () {
+      tnSaving(false);
+      state.tenants[id] = normTenant(next);
+      if (unit) { state.units[id] = unit; openedAt = now; $("#f-name").value = unit.name; $("#ed-changed").textContent = changedLine(unit); }
+      renderAll();
+      closeForm(true);
+      if (d && !progress(d).miss.length) openView(-1);
+      toast("تم الحفظ");
+    }).catch(function (err) { console.error(err); tnSaving(false); tnErr(arFail()); });
+  }
+
+  function arDate(v, zone) {
+    try { return new Intl.DateTimeFormat("ar-KW-u-nu-latn-ca-gregory", { day: "numeric", month: "long", year: "numeric", timeZone: zone }).format(new Date(v)); } catch (e) { return v; }
+  }
+  /* [label, value, left-to-right?] in the order of the contract list */
+  function viewRows(d) {
+    var person = d.type === "person", r = [["صفة المستأجر", TYPES[d.type]], ["الاسم", d.name]];
+    if (person) r.push(["الجنسية", d.nat], ["رقم البطاقة المدنية", d.cid, 1]); else r.push(["رقم السجل التجاري", d.cr, 1]);
+    if (d.self) r.push(["المفوض بالتوقيع", "المستأجر نفسه"]);
+    else r.push(["المفوض بالتوقيع", d.sname], ["رقم بطاقته المدنية", d.sid, 1], ["صفته", d.role]);
+    r.push(["رقم الهاتف", d.phone, 1], ["البريد الإلكتروني", d.email, 1], ["النشاط", d.act], ["بداية العقد المطلوبة", d.date ? arDate(d.date + "T00:00:00Z", "UTC") : ""]);
+    return r;
+  }
+  function viewed() { var t = state.tenants[current]; return tv.past < 0 ? t.cur : (t.past[tv.past] || {}).d; }
+  function openView(i) {
+    tv.past = i;
+    var t = state.tenants[current], d = viewed(), e = t.past[i];
+    if (!d) return;
+    unitLine();
+    $("#tv-title").textContent = i < 0 ? "بيانات المستأجر" : e.status === "interest" ? "مهتم سابق" : "مستأجر سابق";
+    $("#tv-note").className = "tv-note" + (i < 0 ? "" : " past");
+    $("#tv-note").textContent = i < 0 ? "البيانات مكتملة وجاهزة للعقد" : "حتى " + arDate(e.at, TZ);
+    $("#tv-list").innerHTML = viewRows(d).map(function (r) {
+      return "<div><dt>" + r[0] + "</dt><dd" + (r[1] ? ">" + (r[2] ? '<bdi dir="ltr">' + esc(r[1]) + "</bdi>" : esc(r[1])) : ' class="none">غير مسجل') + "</dd></div>";
+    }).join("");
+    $("#tv-edit").hidden = i >= 0;
+    $("#tv-pastact").hidden = i < 0;
+    $("#tv-back").hidden = !!t.cur;      /* never over someone else's details */
+    $("#tv-err").hidden = true;
+    armDel(false);
+    busyView(false);
+    tv.open = true;
+    $("#tv-scrim").hidden = false;
+    $("#tv-sheet").scrollTop = 0;
+    $("#tv-title").focus();
+  }
+  function closeView() { tv.open = false; $("#tv-scrim").hidden = true; backToUnit(); }
+  function busyView(on) { $("#tv-back").disabled = on; $("#tv-del").disabled = on; }
+  var delTimer = null;
+  function armDel(on) {
+    var b = $("#tv-del");
+    b.dataset.armed = on ? "1" : "";
+    b.textContent = on ? "اضغط مرة أخرى للحذف" : "حذف";
+    clearTimeout(delTimer);
+    if (on) delTimer = setTimeout(function () { armDel(false); }, 4000);
+  }
+  function changePast(restore) {
+    var id = current, t = state.tenants[id], u = state.units[id], e = t.past[tv.past], now = new Date().toISOString(), unit = null;
+    if (!e || (restore && t.cur)) return;
+    var next = { cur: restore ? e.d : t.cur, past: t.past.filter(function (x) { return x !== e; }), updated: now }, rows = [tenantRow(id, next)];
+    if (restore && u.status === "free") {      /* the whole space goes back to how it was */
+      unit = normUnit(id, u);
+      unit.status = e.status; unit.name = e.name || e.d.name; unit.updated = now;
+      if (e.rent != null) unit.rent = e.rent;
+      rows.push(unitRow(id, unit));
+    }
+    busyView(true);
+    writeRows(rows).then(function () {
+      state.tenants[id] = normTenant(next);
+      if (unit) { state.units[id] = unit; openEditor(id); }
+      renderAll();
+      closeView();
+      toast(restore ? "تم الاسترجاع" : "تم الحذف");
+    }).catch(function (err) { console.error(err); busyView(false); $("#tv-err").textContent = arFail(); $("#tv-err").hidden = false; });
+  }
+  function copyText(text, done, fail) {
+    var f = function () { if (copyFallback(text)) done(); else fail(); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, f); else f();
+    } catch (e) { f(); }
+  }
+  /* Details of the open unit arrived from another device. */
+  function remoteDetails(id) {
+    if (current !== id) return;
+    if (tn.open && state.tenants[id].updated !== tn.stamp && !tn.saving) tnErr("تغيّرت هذه البيانات على جهاز آخر. الحفظ هنا سيستبدلها.");
+    if (tv.open && !$("#tv-del").disabled) closeView();
+    renderDetailsRow();
   }
 
   /* ---------- Settings ---------- */
@@ -795,6 +1158,20 @@ svg text{pointer-events:none}
       return;
     }
     if (t.closest("#settings")) { openSettings(); return; }
+    if (t.closest("#td-row")) { openDetails(); return; }
+    var past = t.closest(".past-row");
+    if (past) { openView(Number(past.getAttribute("data-past"))); return; }
+    if (t === $("#tn-scrim") || t.closest("#tn-close") || t.closest("#tn-cancel")) { closeForm(); return; }
+    if (t.closest("#tn-self")) { tn.self = !tn.self; syncForm(); return; }
+    if (t === $("#tv-scrim") || t.closest("#tv-close")) { closeView(); return; }
+    if (t.closest("#tv-edit")) { openForm(); return; }
+    if (t.closest("#tv-back")) { changePast(true); return; }
+    if (t.closest("#tv-del")) { if ($("#tv-del").dataset.armed) changePast(false); else armDel(true); return; }
+    if (t.closest("#tv-copy")) {
+      copyText(viewRows(viewed()).filter(function (r) { return r[1]; }).map(function (r) { return r[0] + ": " + r[1]; }).join("\n"),
+        function () { toast("تم النسخ. الصقها في العقد."); }, function () { toast("النسخ غير متاح هنا.", 4000); });
+      return;
+    }
     var unit = t.closest && t.closest("g.u");
     if (unit) { openEditor(unit.getAttribute("data-id")); return; }
     var row = t.closest(".row");
@@ -824,11 +1201,16 @@ svg text{pointer-events:none}
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !$("#set-scrim").hidden) { e.preventDefault(); closeSettings(); return; }
+    if (e.key === "Escape" && tn.open) { e.preventDefault(); closeForm(); return; }
+    if (e.key === "Escape" && tv.open) { e.preventDefault(); closeView(); return; }
     if (e.key === "Escape" && current) { e.preventDefault(); closeEditor(); return; }
     var unit = e.target.closest && e.target.closest("g.u");
     if (unit && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openEditor(unit.getAttribute("data-id")); }
   });
-  app.addEventListener("change", function (e) { if (e.target.name === "status") syncEditor(); });
+  app.addEventListener("change", function (e) { if (e.target.name === "status") syncEditor(); if (e.target.closest("#tn-sheet")) syncForm(); });
+  $("#tn-sheet").addEventListener("input", syncForm);
+  $("#tn-sheet").addEventListener("focusout", function () { setTimeout(function () { if (tn.open) syncForm(); }, 0); });
+  $("#tn-sheet").addEventListener("submit", function (e) { e.preventDefault(); saveForm(); });
   app.addEventListener("input", function (e) {
     if (e.target.id === "f-rent" || e.target.id === "f-area") { $("#err").hidden = true; syncEditor(); }
   });
@@ -837,32 +1219,38 @@ svg text{pointer-events:none}
   $("#ver").textContent = "Shuwaikh Leasing Plan " + VERSION + " · leasing.meshari.app";
 
   /* ---------- Data: read all rows (pages of 1,000), live changes from other devices ---------- */
-  function applyRow(id, data) {
+  function applyRow(id, data, kind) {
     if (!GEO[id]) return;
+    if (kind === TKIND) { state.tenants[id] = normTenant(data); remoteDetails(id); return; }
     state.units[id] = normUnit(id, data);
     remoteTouched(id);
   }
   function loadAll() {
     var rows = [];
     function page(from) {
-      return S.sb.from(TBL).select("id,data").eq("kind", KIND).order("id").range(from, from + 999).then(function (res) {
+      return S.sb.from(TBL).select("kind,id,data").in("kind", [KIND, TKIND]).order("kind").order("id").range(from, from + 999).then(function (res) {
         if (res.error) throw res.error;
         rows = rows.concat(res.data || []);
         if ((res.data || []).length === 1000) return page(from + 1000);
       });
     }
     return page(0).then(function () {
-      var fresh = {};
-      ORDER.forEach(function (id) { fresh[id] = normUnit(id, null); });
-      rows.forEach(function (r) { if (GEO[r.id]) fresh[r.id] = normUnit(r.id, r.data); });
+      var fresh = {}, people = {};
+      ORDER.forEach(function (id) { fresh[id] = normUnit(id, null); people[id] = normTenant(null); });
+      rows.forEach(function (r) {
+        if (!GEO[r.id]) return;
+        if (r.kind === TKIND) people[r.id] = normTenant(r.data); else fresh[r.id] = normUnit(r.id, r.data);
+      });
+      var before = current && state.tenants[current].updated;
       state.units = fresh;
-      if (current) remoteTouched(current);
+      state.tenants = people;
+      if (current) { remoteTouched(current); if (people[current].updated !== before) remoteDetails(current); }
       renderAll();
     });
   }
   function subscribe() {
-    var up = function (p) { var n = p.new || {}; if (n.user_id === S.uid && n.kind === KIND && n.id) { applyRow(n.id, n.data); renderAll(); } };
-    var del = function (p) { var o = p.old || {}; if ((!o.user_id || o.user_id === S.uid) && o.kind === KIND && o.id) { applyRow(o.id, null); renderAll(); } };
+    var up = function (p) { var n = p.new || {}; if (n.user_id === S.uid && (n.kind === KIND || n.kind === TKIND) && n.id) { applyRow(n.id, n.data, n.kind); renderAll(); } };
+    var del = function (p) { var o = p.old || {}; if ((!o.user_id || o.user_id === S.uid) && (o.kind === KIND || o.kind === TKIND) && o.id) { applyRow(o.id, null, o.kind); renderAll(); } };
     S.sb.channel("leasing-" + S.uid)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: TBL, filter: "user_id=eq." + S.uid }, up)
       .on("postgres_changes", { event: "UPDATE", schema: "public", table: TBL, filter: "user_id=eq." + S.uid }, up)
