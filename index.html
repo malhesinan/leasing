@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DzeZ2AiuD7Zm+5pv1SKJCZs7XOSaz3K64zXxbfjOxnQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://owrcahkigdriklkgvqha.supabase.co wss://owrcahkigdriklkgvqha.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Wd4sWCnE0HHURluX3WYka7Oxa07/ooPgxArRlxemomg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://owrcahkigdriklkgvqha.supabase.co wss://owrcahkigdriklkgvqha.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shuwaikh Leasing Plan</title>
 <meta name="robots" content="noindex, nofollow">
@@ -254,6 +254,7 @@ svg text{pointer-events:none}
 .prog p{margin:0;display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:var(--muted)}
 .ar-sec{display:grid;gap:12px;border-top:1px solid var(--rule);padding-top:16px}
 .ar-sec.first{border-top:0;padding-top:0}
+.seg.four{grid-template-columns:repeat(4,1fr)}
 .seg.dark label{min-height:44px;text-align:center}
 .seg.dark input:checked + label{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
 .tick{all:unset;display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;cursor:pointer}
@@ -286,7 +287,7 @@ svg text{pointer-events:none}
 (function () {
   "use strict";
 
-  var VERSION = "1.1.0", TBL = "leasing_records", KIND = "units", TKIND = "tenants", TZ = "Asia/Kuwait";
+  var VERSION = "1.1.1", TBL = "leasing_records", KIND = "units", TKIND = "tenants", TZ = "Asia/Kuwait";
 
   /* ---------- Geometry, in cm, oriented as the PDF: Street 35 on the left, Street 20 at the bottom ---------- */
   function R(x0, y0, x1, y1) { return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; }
@@ -382,6 +383,8 @@ svg text{pointer-events:none}
     };
   }
   function civilOk(v) { return /^\d{12}$/.test(v); }
+  /* Kuwait numbers: 8 digits, with or without +965 / 00965, spaces or dashes */
+  function phoneOk(v) { return /^\d{8}$/.test(v.replace(/[\s-]/g, "").replace(/^(\+|00)965/, "")); }
   function emailOk(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
   /* What the contract needs: [Arabic name, English name, filled?] */
   function checklist(d) {
@@ -390,7 +393,7 @@ svg text{pointer-events:none}
     if (person) items.push(["الجنسية", "nationality", !!d.nat], ["رقم البطاقة المدنية", "civil ID", civilOk(d.cid)]);
     else items.push(["رقم السجل التجاري", "commercial register no.", !!d.cr]);
     items.push(["المفوض بالتوقيع", "signatory", d.self || !!(d.sname && civilOk(d.sid) && d.role)],
-      ["الهاتف والبريد الإلكتروني", "phone and email", !!d.phone && emailOk(d.email)],
+      ["الهاتف والبريد الإلكتروني", "phone and email", phoneOk(d.phone) && emailOk(d.email)],
       ["النشاط", "activity", !!d.act], ["تاريخ بداية العقد", "start date", !!d.date]);
     return items;
   }
@@ -565,11 +568,12 @@ svg text{pointer-events:none}
           '<div class="field tn-sign"><label for="tn-sname">اسم المفوض</label><input id="tn-sname" type="text" dir="auto"></div>' +
           '<div class="field tn-sign"><label for="tn-sid">رقم البطاقة المدنية للمفوض</label><input id="tn-sid" type="text" inputmode="numeric" dir="ltr">' +
             '<p class="bad" id="tn-sid-bad" hidden>رقم البطاقة المدنية يتكون من 12 رقماً.</p></div>' +
-          '<div class="field tn-sign"><span class="lbl">صفته</span><div class="seg dark" role="radiogroup" aria-label="صفة المفوض">' +
-            ["مالك", "مدير", "شريك"].map(function (r, i) { return '<input type="radio" name="tn-role" id="tr-' + i + '" value="' + r + '"><label for="tr-' + i + '">' + r + "</label>"; }).join("") +
+          '<div class="field tn-sign"><span class="lbl">صفته</span><div class="seg dark four" role="radiogroup" aria-label="صفة المفوض">' +
+            ["مالك", "مدير", "شريك", "وكيل"].map(function (r, i) { return '<input type="radio" name="tn-role" id="tr-' + i + '" value="' + r + '"><label for="tr-' + i + '">' + r + "</label>"; }).join("") +
           '</div></div></div>' +
         '<div class="ar-sec"><h3>التواصل</h3>' +
-          '<div class="field"><label for="tn-phone">رقم الهاتف</label><input id="tn-phone" type="tel" dir="ltr"></div>' +
+          '<div class="field"><label for="tn-phone">رقم الهاتف</label><input id="tn-phone" type="tel" dir="ltr">' +
+            '<p class="bad" id="tn-phone-bad" hidden>رقم الهاتف يتكون من 8 أرقام.</p></div>' +
           '<div class="field"><label for="tn-email">البريد الإلكتروني</label><input id="tn-email" type="email" dir="ltr" autocapitalize="off" spellcheck="false">' +
             '<p class="bad" id="tn-email-bad" hidden>تأكد من كتابة البريد الإلكتروني.</p></div></div>' +
         '<div class="ar-sec"><h3>النشاط والعقد</h3>' +
@@ -955,6 +959,7 @@ svg text{pointer-events:none}
     $("#tn-bar").style.width = Math.round(p.done / p.total * 100) + "%";
     $("#tn-cid-bad").hidden = !(person && f.cid && !civilOk(f.cid) && away("cid"));
     $("#tn-sid-bad").hidden = !(f.sid && !civilOk(f.sid) && away("sid"));
+    $("#tn-phone-bad").hidden = !(f.phone && !phoneOk(f.phone) && away("phone"));
     $("#tn-email-bad").hidden = !(f.email && !emailOk(f.email) && away("email"));
   }
   function openDetails() {
