@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Wd4sWCnE0HHURluX3WYka7Oxa07/ooPgxArRlxemomg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://owrcahkigdriklkgvqha.supabase.co wss://owrcahkigdriklkgvqha.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-I3FAgUsOq1MJWgBbPJxhHKQNn1G8BjSIWe9ry6TCD78='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://owrcahkigdriklkgvqha.supabase.co wss://owrcahkigdriklkgvqha.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shuwaikh Leasing Plan</title>
 <meta name="robots" content="noindex, nofollow">
@@ -255,6 +255,7 @@ svg text{pointer-events:none}
 .ar-sec{display:grid;gap:12px;border-top:1px solid var(--rule);padding-top:16px}
 .ar-sec.first{border-top:0;padding-top:0}
 .seg.four{grid-template-columns:repeat(4,1fr)}
+.seg.two-seg{grid-template-columns:1fr 1fr}
 .seg.dark label{min-height:44px;text-align:center}
 .seg.dark input:checked + label{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
 .tick{all:unset;display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;cursor:pointer}
@@ -270,6 +271,61 @@ svg text{pointer-events:none}
 .tv-list dd.none{color:var(--int-ink)}
 .tv-note{margin:0;border-radius:10px;padding:10px 14px;font-weight:600;background:var(--lease-fill);color:var(--lease-ink)}
 .tv-note.past{background:var(--service);color:var(--ink)}
+/* ---- documents, contracts and archive (1.2.0) ---- */
+.lx .sheet-head h2{line-height:1.1}
+.lx .ar .sheet-head h2,.lx .sheet.ar .sheet-head h2{line-height:1.3}
+.seg button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px;text-align:center;border:1px solid transparent}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+.seg button:focus-visible,.lx-doc.add:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.seg button[disabled]{cursor:default;opacity:.6}
+.seg.n2{grid-template-columns:1fr 1fr}.seg.n4{grid-template-columns:repeat(4,1fr)}
+.seg.n2 button[aria-pressed="true"],.seg.n4 button[aria-pressed="true"]{background:var(--sheet);color:var(--ink);border-color:var(--ink)}
+.lx-doc{all:unset;box-sizing:border-box;width:100%;min-height:68px;display:flex;align-items:center;gap:12px;border:1px solid var(--rule);border-radius:12px;padding:11px 14px}
+.lx-doc.add{border:1.5px dashed var(--muted);cursor:pointer}
+.lx-doc.add:hover{background:var(--paper)}
+.lx-doc[disabled]{cursor:default}
+.lx-doc svg,.lx-tpl svg{flex:none}
+.lx-doc>div{flex:1;min-width:0;display:grid}
+.lx-doc span,.lx-tpl span{font-size:13px;color:var(--muted)}
+.lx-doc span.ok{color:var(--lease-ink);font-weight:500}
+.lx-doc em{font-style:normal;font-weight:600;font-size:14px;color:var(--accent)}
+.big.col{flex-direction:column}
+.big.col>.btn{flex:none}
+.lx-pages{display:grid;gap:10px;background:var(--paper);border-radius:10px;padding:8px;min-height:180px;align-content:start}
+.lx-pages canvas{display:block;width:100%;height:auto;border-radius:4px}
+.lx-src{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lx-src>span:last-child{font-size:12px;color:var(--muted)}
+.field.warn input{border:2px solid var(--int-hatch)}
+.lx-tpl{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:12px;padding:12px 14px}
+.lx-tpl div{display:grid}
+.lx-miss{margin:0;display:grid;gap:9px;background:var(--int-fill);color:var(--int-ink);border-radius:12px;padding:13px 14px;font-size:14.5px}
+.lx-miss p{margin:0;font-size:14px}
+.lx-end{min-height:46px;display:flex;align-items:center;font-size:16px}
+.tv-list dd small{display:block;font-weight:400;font-size:13.5px}
+.tv-list dd em{font-style:normal;font-size:12.5px;color:var(--int-ink)}
+.lx-card{border:1px solid var(--rule);border-radius:12px;padding:13px 14px;display:grid;gap:9px}
+.lx-card p{margin:0;font-size:13.5px;color:var(--muted)}
+.lx-card>p{color:var(--ink);font-size:14.5px}
+.lx-card b[dir="auto"],.lx-who span[dir="auto"]{display:block;text-align:left}
+.lx-chips{display:flex;flex-wrap:wrap;gap:8px}
+.lx-chips .btn{min-height:44px;padding:8px 12px}
+.btn.dash{border-style:dashed;border-color:var(--muted);color:var(--accent)}
+.lx-acts{display:flex;flex-wrap:wrap;gap:4px 14px;border-top:1px solid var(--rule);padding-top:4px}
+.btn.link{border:0;background:none;padding:10px 2px;min-height:44px;color:var(--accent)}
+.btn.link.danger{color:var(--danger)}
+.lx-list{display:grid;gap:12px}
+.lx-unit{display:grid;gap:9px;border-top:1px solid var(--rule);padding-top:12px}
+.lx-who{display:flex;gap:12px;align-items:baseline}
+.lx-who>b{font-family:var(--display);font-size:20px;min-width:36px}
+.lx-who>div{min-width:0;display:grid}
+.lx-who span{font-weight:600;overflow-wrap:anywhere}
+.lx-who small{font-size:13px;font-weight:500;color:var(--int-ink)}
+.lx-who small.ok{color:var(--lease-ink)}
+.lx-paper{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:20px 16px;min-height:200px;overflow:hidden}
+.lx-paper .lc{font-size:14px}
+.lx mark{background:#d8e6fa;color:#000;border-radius:3px;padding:0 2px}
+.sheet input[type="search"]{-webkit-appearance:none;appearance:none}
+@media (min-width:900px){#lx-con .sheet,#lx-pre .sheet,#lx-view .sheet{max-width:640px}#lx-pre .lx-paper{padding:44px 52px}#lx-pre .lx-paper .lc{font-size:16px}}
 </style>
 </head>
 <body>
@@ -283,11 +339,12 @@ svg text{pointer-events:none}
   </div>
 </div>
 <script src="meshari-auth.js"></script>
+<script src="leasing-extra.js?v=1.2.0"></script>
 <script>
 (function () {
   "use strict";
 
-  var VERSION = "1.1.1", TBL = "leasing_records", KIND = "units", TKIND = "tenants", TZ = "Asia/Kuwait";
+  var VERSION = "1.2.0", TBL = "leasing_records", KIND = "units", TKIND = "tenants", CKIND = "contracts", TZ = "Asia/Kuwait";
 
   /* ---------- Geometry, in cm, oriented as the PDF: Street 35 on the left, Street 20 at the bottom ---------- */
   function R(x0, y0, x1, y1) { return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; }
@@ -354,22 +411,26 @@ svg text{pointer-events:none}
       updated: u.updated || null
     };
   }
-  var state = { units: {}, tenants: {} };
+  var state = { units: {}, tenants: {}, contracts: {} };
   ORDER.forEach(function (id) { state.units[id] = normUnit(id, null); state.tenants[id] = normTenant(null); });
 
   /* Tenant details: their own row per unit (kind "tenants", same id as the unit): the current details and the past ones.
      Kept apart from the unit's row so that saving a unit (even from an older open version) never touches them. */
   var TYPES = { person: "فرد", firm: "مؤسسة فردية", company: "شركة" };
   var TEXTS = ["name", "nat", "cid", "cr", "sname", "sid", "role", "phone", "email", "act", "date"];
+  var SLOTS = ["cid", "cidf", "cidb", "lic", "mgt"];
   function normDetails(d) {
     if (!d || typeof d !== "object") return null;
-    var o = { type: TYPES[d.type] ? d.type : "person" };
+    var o = { type: TYPES[d.type] ? d.type : "person", sex: d.sex === "f" ? "f" : "m", ssex: d.ssex === "f" ? "f" : "m" };
     TEXTS.forEach(function (k) { o[k] = (d[k] || "").toString(); });
     o.self = o.type === "person" && d.self !== false;
     /* keep only what belongs to this type of tenant */
-    if (o.type === "person") o.cr = ""; else { o.nat = ""; o.cid = ""; }
-    if (o.self) { o.sname = ""; o.sid = ""; o.role = ""; }
-    return TEXTS.some(function (k) { return o[k]; }) ? o : null;
+    if (o.type === "person") o.cr = ""; else { o.nat = ""; o.cid = ""; o.sex = "m"; }
+    if (o.self) { o.sname = ""; o.sid = ""; o.role = ""; o.ssex = "m"; }
+    o.tid = (d.tid || "").toString();      /* ties the tenant's contracts to these details, here and in the archive */
+    o.docs = (Array.isArray(d.docs) ? d.docs : []).filter(function (x) { return x && x.id && SLOTS.indexOf(x.slot) >= 0; })
+      .map(function (x) { return { id: String(x.id), slot: x.slot, mime: String(x.mime || ""), size: Number(x.size) || 0, at: x.at || null }; });
+    return o.docs.length || TEXTS.some(function (k) { return o[k]; }) ? o : null;
   }
   function normTenant(t) {
     t = t || {};
@@ -407,7 +468,7 @@ svg text{pointer-events:none}
     return !d || progress(d).miss.length > 0;
   }
   function shows(id, f) { return f === "all" || (f === "missing" ? missing(id) : state.units[id].status === f); }
-  var S = { sb: null, uid: null };
+  var S = { sb: null, uid: null, key: "" }, X = null;
 
   /* View settings only (floor and filter); no plan data is kept on the device. */
   var ui = { floor: "ground", filter: "all", sel: null, zoom: false };
@@ -498,7 +559,7 @@ svg text{pointer-events:none}
         '<p class="eyebrow">Shuwaikh Industrial</p>' +
         '<h1>Shops and basement leasing plan</h1>' +
         '<p class="meta" id="meta"></p>' +
-      '</div><div class="top-actions"><button class="btn" id="copy" type="button">Copy table</button>' +
+      '</div><div class="top-actions"><button class="btn" id="docs" type="button">Documents</button><button class="btn" id="copy" type="button">Copy table</button>' +
         '<button class="btn" id="settings" type="button">Settings</button></div></header>' +
       '<div class="banner" id="banner" hidden></div>' +
       '<section class="kpis" id="kpis" aria-label="Summary"></section>' +
@@ -530,6 +591,7 @@ svg text{pointer-events:none}
         '<div class="field" id="name-field"><label for="f-name" id="f-name-lbl">Tenant</label>' +
           '<input id="f-name" type="text" dir="auto" autocomplete="off"></div>' +
         '<button type="button" class="td-row" id="td-row"></button>' +
+        '<button type="button" class="td-row" id="con-row"></button>' +
         '<div class="two">' +
           '<div class="field"><label for="f-rent" id="f-rent-lbl">Rent, KD per month</label>' +
             '<input id="f-rent" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 450.000"></div>' +
@@ -554,11 +616,14 @@ svg text{pointer-events:none}
         '<div class="sheet-head"><div><h2 id="tn-title" tabindex="-1">بيانات المستأجر</h2><p class="tn-unit"></p></div>' +
           '<button type="button" class="x" id="tn-close" aria-label="إغلاق">×</button></div>' +
         '<div class="prog"><p><span id="tn-count"></span><span id="tn-miss"></span></p><span class="bar" aria-hidden="true"><i id="tn-bar"></i></span></div>' +
+        '<button type="button" class="td-row docs-row" data-docs></button>' +
         '<div class="ar-sec first"><h3>المستأجر</h3>' +
           '<div class="seg dark" role="radiogroup" aria-label="صفة المستأجر">' +
             Object.keys(TYPES).map(function (k) { return '<input type="radio" name="tn-type" id="tt-' + k + '" value="' + k + '"><label for="tt-' + k + '">' + TYPES[k] + "</label>"; }).join("") +
           '</div>' +
           '<div class="field"><label for="tn-name" id="tn-name-lbl"></label><input id="tn-name" type="text" dir="auto"></div>' +
+          '<div class="field" id="tn-sexbox"><span class="lbl">اللقب في العقد</span><div class="seg dark two-seg" role="radiogroup" aria-label="اللقب في العقد">' +
+            '<input type="radio" name="tn-sex" id="tn-sex-m" value="m"><label for="tn-sex-m">السيد</label><input type="radio" name="tn-sex" id="tn-sex-f" value="f"><label for="tn-sex-f">السيدة</label></div></div>' +
           '<div class="two" id="tn-person"><div class="field"><label for="tn-nat">الجنسية</label><input id="tn-nat" type="text" dir="auto"></div>' +
             '<div class="field"><label for="tn-cid">رقم البطاقة المدنية</label><input id="tn-cid" type="text" inputmode="numeric" dir="ltr"></div></div>' +
           '<div class="field" id="tn-firm"><label for="tn-cr">رقم السجل التجاري</label><input id="tn-cr" type="text" dir="ltr"></div>' +
@@ -566,9 +631,11 @@ svg text{pointer-events:none}
         '<div class="ar-sec"><h3>المفوض بالتوقيع</h3>' +
           '<button type="button" class="tick" id="tn-self" role="checkbox"><i aria-hidden="true">✓</i>المستأجر يوقّع بنفسه</button>' +
           '<div class="field tn-sign"><label for="tn-sname">اسم المفوض</label><input id="tn-sname" type="text" dir="auto"></div>' +
+          '<div class="field tn-sign"><span class="lbl">لقب المفوض في العقد</span><div class="seg dark two-seg" role="radiogroup" aria-label="لقب المفوض في العقد">' +
+            '<input type="radio" name="tn-ssex" id="tn-ssex-m" value="m"><label for="tn-ssex-m">السيد</label><input type="radio" name="tn-ssex" id="tn-ssex-f" value="f"><label for="tn-ssex-f">السيدة</label></div></div>' +
           '<div class="field tn-sign"><label for="tn-sid">رقم البطاقة المدنية للمفوض</label><input id="tn-sid" type="text" inputmode="numeric" dir="ltr">' +
             '<p class="bad" id="tn-sid-bad" hidden>رقم البطاقة المدنية يتكون من 12 رقماً.</p></div>' +
-          '<div class="field tn-sign"><span class="lbl">صفته</span><div class="seg dark four" role="radiogroup" aria-label="صفة المفوض">' +
+          '<div class="field tn-sign"><span class="lbl" id="tn-role-lbl">صفته</span><div class="seg dark four" role="radiogroup" aria-label="صفة المفوض">' +
             ["مالك", "مدير", "شريك", "وكيل"].map(function (r, i) { return '<input type="radio" name="tn-role" id="tr-' + i + '" value="' + r + '"><label for="tr-' + i + '">' + r + "</label>"; }).join("") +
           '</div></div></div>' +
         '<div class="ar-sec"><h3>التواصل</h3>' +
@@ -589,8 +656,9 @@ svg text{pointer-events:none}
           '<button type="button" class="x" id="tv-close" aria-label="إغلاق">×</button></div>' +
         '<p class="tv-note" id="tv-note"></p>' +
         '<dl class="tv-list" id="tv-list"></dl>' +
+        '<button type="button" class="td-row docs-row" data-docs></button>' +
         '<p class="err" id="tv-err" role="alert" hidden></p>' +
-        '<div class="big"><button type="button" class="btn primary" id="tv-copy">نسخ للعقد</button><button type="button" class="btn" id="tv-edit">تعديل</button></div>' +
+        '<div class="big"><button type="button" class="btn primary" id="tv-con">العقد</button><button type="button" class="btn" id="tv-edit">تعديل</button><button type="button" class="btn" id="tv-copy">نسخ</button></div>' +
         '<div class="big" id="tv-pastact"><button type="button" class="btn" id="tv-back">استرجاع</button><button type="button" class="btn danger" id="tv-del">حذف</button></div>' +
       '</div>' +
     '</div>' +
@@ -773,7 +841,7 @@ svg text{pointer-events:none}
     $("#list").innerHTML = html;
   }
 
-  function renderAll() { renderMeta(); renderKpis(); renderTabs(); renderPlan(); renderChips(); renderList(); }
+  function renderAll() { renderMeta(); renderKpis(); renderTabs(); renderPlan(); renderChips(); renderList(); if (X) X.refresh(); }
 
   /* ---------- Messages ---------- */
   var toastTimer = null;
@@ -781,7 +849,7 @@ svg text{pointer-events:none}
     var t = $("#toast");
     t.textContent = msg;
     t.dir = isRtl(msg) ? "rtl" : "ltr";
-    t.classList.toggle("up", !$("#scrim").hidden);      /* a sheet is open: keep its buttons clear */
+    t.classList.toggle("up", !!document.querySelector(".scrim:not([hidden])"));      /* a sheet is open: keep its buttons clear */
     t.hidden = false;
     clearTimeout(toastTimer);
     if (ms !== 0) toastTimer = setTimeout(function () { t.hidden = true; }, ms || 3200);
@@ -820,13 +888,18 @@ svg text{pointer-events:none}
     if (!current) return;
     var t = state.tenants[current], d = t.cur, p = d && progress(d);
     $("#td-row").hidden = statusVal() === "free";
-    $("#td-row").innerHTML = '<span class="td-top"><span>Tenant details</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3l6 6-6 6"/></svg></span>' +
+    $("#td-row").innerHTML = '<span class="td-top"><span>Tenant details and documents</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3l6 6-6 6"/></svg></span>' +
       (d ? (d.name ? '<span class="td-who" dir="auto">' + esc(d.name) + "</span>" : "") +
         '<span class="bar" aria-hidden="true"><i style="width:' + Math.round(p.done / p.total * 100) + '%"></i></span>' +
-        '<span class="td-sub"><span>' + p.done + " of " + p.total + " filled</span><b" + (p.miss.length ? ">" + missText(p) : ' class="ok">Ready for the contract') + "</b></span>"
-        : '<span class="td-sub"><span>Name, ID, signatory, contact, activity, start date</span><b>Not filled</b></span>');
+        '<span class="td-sub"><span>' + p.done + " of " + p.total + " filled</span><b" + (p.miss.length ? ">" + missText(p) : ' class="ok">Ready for the contract') + "</b></span>" +
+        '<span class="td-sub"><span>' + (d.docs.length ? plural(d.docs.length, "file", "files") + " saved" : "No documents yet") + "</span></span>"
+        : '<span class="td-sub"><span>Add the Civil ID or licence, or type the details</span><b>Not filled</b></span>');
+    var cons = X ? X.issued(current) : [], mine = cons.filter(function (c) { return d && d.tid && c.tid === d.tid; }).length;
+    $("#con-row").hidden = statusVal() === "free" && !cons.length;
+    $("#con-row").innerHTML = '<span class="td-top"><span>Contract</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3l6 6-6 6"/></svg></span>' +
+      '<span class="td-sub"><span>' + (mine ? plural(mine, "contract", "contracts") + " issued" : statusVal() === "free" ? plural(cons.length, "earlier contract", "earlier contracts") : "None issued yet") + "</span></span>";
     $("#td-past").hidden = !t.past.length;
-    $("#td-past").innerHTML = '<span class="lbl">Past tenants</span>' + t.past.map(function (e, i) {
+    $("#td-past").innerHTML = '<span class="lbl">Archive</span>' + t.past.map(function (e, i) {
       return '<button type="button" class="past-row" data-past="' + i + '"><span dir="auto">' + esc(e.d.name || e.name || "No name") + "</span><span>" +
         (e.status === "interest" ? "Interest" : "Leased") + (e.at ? " until " + fmtDate(e.at) : "") + "</span></button>";
     }).join("");
@@ -899,7 +972,7 @@ svg text{pointer-events:none}
     };
     if (JSON.stringify(next) === JSON.stringify(u)) { closeEditor(); return; }
     next.updated = new Date().toISOString();
-    /* A space that becomes free: its tenant details move to Past tenants, in the same write. */
+    /* A space that becomes free: its tenant (details, documents, contracts) moves to the archive, in the same write. */
     var t = state.tenants[id], moved = null;
     if (st === "free" && t.cur) {
       moved = { cur: null, past: [{ d: t.cur, at: next.updated, status: u.status === "interest" ? "interest" : "leased", name: u.name, rent: u.rent }].concat(t.past), updated: next.updated };
@@ -914,7 +987,7 @@ svg text{pointer-events:none}
         if (moved) state.tenants[id] = normTenant(moved);
         closeEditor();
         renderAll();
-        toast(moved ? "Saved. Tenant details are kept under Past tenants." : "Saved");
+        toast(moved ? "Saved. The tenant is now in the archive." : "Saved");
       })
       .catch(function (err) {
         console.error(err);
@@ -940,16 +1013,19 @@ svg text{pointer-events:none}
     return {
       type: radio("tn-type") || "person", name: v("name"), nat: v("nat"), cid: digits("cid").replace(/[\s-]/g, ""), cr: digits("cr"),
       self: tn.self, sname: v("sname"), sid: digits("sid").replace(/[\s-]/g, ""), role: radio("tn-role"),
-      phone: digits("phone"), email: v("email"), act: v("act"), date: v("date")
+      phone: digits("phone"), email: v("email"), act: v("act"), date: v("date"), sex: radio("tn-sex") || "m", ssex: radio("tn-ssex") || "m"
     };
   }
   /* The checklist looks at what the chosen type needs; what was typed for another type stays in its box until saving. */
   function syncForm() {
     var f = readForm(), person = f.type === "person";
     f.self = person && tn.self;
-    $("#tn-name-lbl").textContent = person ? "الاسم الكامل كما في البطاقة المدنية" : "الاسم كما في السجل التجاري";
+    $("#tn-name-lbl").textContent = person ? "الاسم الكامل كما في البطاقة المدنية" : "الاسم كما في الرخصة التجارية";
     $("#tn-person").hidden = !person;
     $("#tn-firm").hidden = person;
+    $("#tn-sexbox").hidden = !person;
+    $("#tn-role-lbl").textContent = f.ssex === "f" ? "صفتها" : "صفته";
+    ROLES.forEach(function (x, i) { document.querySelector('label[for="tr-' + i + '"]').textContent = f.ssex === "f" ? ROLESF[i] : x; });
     $("#tn-self").hidden = !person;
     $("#tn-self").setAttribute("aria-checked", String(tn.self));
     document.querySelectorAll(".tn-sign").forEach(function (e) { e.hidden = f.self; });
@@ -962,6 +1038,14 @@ svg text{pointer-events:none}
     $("#tn-phone-bad").hidden = !(f.phone && !phoneOk(f.phone) && away("phone"));
     $("#tn-email-bad").hidden = !(f.email && !emailOk(f.email) && away("email"));
   }
+  var ROLES = ["مالك", "مدير", "شريك", "وكيل"], ROLESF = ["مالكة", "مديرة", "شريكة", "وكيلة"];
+  function docsRows() {
+    var d = state.tenants[current].cur, n = d ? d.docs.length : 0, m = X.docsMissing(d, d ? d.type : "person");
+    document.querySelectorAll("[data-docs]").forEach(function (b) {
+      b.innerHTML = '<span class="td-top"><span>المستندات</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3L5 9l6 6"/></svg></span>' +
+        '<span class="td-sub"><span>' + (!n ? "لا توجد مستندات بعد" : m.length ? "ناقص: " + m[0][0] : "المستندات مكتملة") + "</span></span>";
+    });
+  }
   function openDetails() {
     var d = state.tenants[current].cur;
     if (d && !progress(d).miss.length) openView(-1); else openForm();
@@ -972,9 +1056,12 @@ svg text{pointer-events:none}
     TEXTS.forEach(function (k) { if (k !== "role") $("#tn-" + k).value = d[k] || ""; });
     $("#tt-" + d.type).checked = true;
     document.querySelectorAll('input[name="tn-role"]').forEach(function (r) { r.checked = r.value === d.role; });
+    $("#tn-sex-" + (d.sex === "f" ? "f" : "m")).checked = true;
+    $("#tn-ssex-" + (d.ssex === "f" ? "f" : "m")).checked = true;
+    docsRows();
     tn.self = d.type === "person" ? d.self !== false : true;
     /* a new record starts with the name already on the plan */
-    if (!state.tenants[current].cur) $("#tn-name").value = $("#f-name").value.trim();
+    if (!d.name) $("#tn-name").value = $("#f-name").value.trim();
     tn.open = true; tn.armed = 0; tn.stamp = state.tenants[current].updated;
     tnErr("");
     tnSaving(false);
@@ -1004,28 +1091,43 @@ svg text{pointer-events:none}
     return S.sb.from(TBL).upsert(rows).then(function (res) { if (res && res.error) throw res.error; });
   }
   function arFail() { return navigator.onLine === false ? "لا يوجد اتصال بالإنترنت. لم يُحفظ شيء." : "تعذّر الحفظ. تأكد من الاتصال وحاول مرة أخرى."; }
-  function saveForm() {
-    if (!current || !tn.open || tn.saving) return;
-    var id = current, u = state.units[id], t = state.tenants[id], d = normDetails(readForm()), now = new Date().toISOString();
-    if (JSON.stringify(d) === JSON.stringify(t.cur)) { closeForm(true); return; }
-    var next = { cur: d, past: t.past, updated: now }, rows = [tenantRow(id, next)], unit = null;
+  /* Writes the current details of a unit; used by the form, the documents and the reading of them. */
+  function saveDetails(id, details) {
+    var u = state.units[id], t = state.tenants[id], d = normDetails(details), now = new Date().toISOString(), unit = null;
+    if (d && !d.tid) d.tid = "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    if (JSON.stringify(d) === JSON.stringify(t.cur)) return Promise.resolve(d);
+    var next = { cur: d, past: t.past, updated: now }, rows = [tenantRow(id, next)];
     /* Details for a space not saved as taken yet, or with no name on the plan: record that together with them. */
-    var short = $("#f-name").value.trim() || (d ? d.name : "");
+    var open = current === id, short = (open ? $("#f-name").value.trim() : "") || (d ? d.name : "");
     if (d && (u.status === "free" || (!u.name && short))) {
       unit = normUnit(id, u);
-      if (u.status === "free") unit.status = statusVal();
+      if (u.status === "free") unit.status = open && statusVal() !== "free" ? statusVal() : "interest";
       unit.name = short; unit.updated = now;
       rows.push(unitRow(id, unit));
     }
+    return writeRows(rows).then(function () {
+      state.tenants[id] = normTenant(next);
+      if (unit) {
+        state.units[id] = unit;
+        if (current === id) { openedAt = now; $("#f-name").value = unit.name; $("#ed-changed").textContent = changedLine(unit); }
+      }
+      renderAll();
+      if (current === id) renderDetailsRow();
+      return d;
+    });
+  }
+  function saveForm(then) {
+    if (!current || !tn.open || tn.saving) return;
+    var id = current, cur = state.tenants[id].cur, f = readForm();
+    f.docs = cur ? cur.docs : []; f.tid = cur ? cur.tid : "";
+    f.self = f.type === "person" && tn.self;
+    if (JSON.stringify(normDetails(f)) === JSON.stringify(cur)) { closeForm(true); if (then) then(); return; }
     tnErr("");
     tnSaving(true);
-    writeRows(rows).then(function () {
+    saveDetails(id, f).then(function (d) {
       tnSaving(false);
-      state.tenants[id] = normTenant(next);
-      if (unit) { state.units[id] = unit; openedAt = now; $("#f-name").value = unit.name; $("#ed-changed").textContent = changedLine(unit); }
-      renderAll();
       closeForm(true);
-      if (d && !progress(d).miss.length) openView(-1);
+      if (then) then(); else if (d && !progress(d).miss.length) openView(-1);
       toast("تم الحفظ");
     }).catch(function (err) { console.error(err); tnSaving(false); tnErr(arFail()); });
   }
@@ -1035,10 +1137,10 @@ svg text{pointer-events:none}
   }
   /* [label, value, left-to-right?] in the order of the contract list */
   function viewRows(d) {
-    var person = d.type === "person", r = [["صفة المستأجر", TYPES[d.type]], ["الاسم", d.name]];
+    var person = d.type === "person", r = [["صفة المستأجر", TYPES[d.type]], ["الاسم", d.name && (person ? (d.sex === "f" ? "السيدة / " : "السيد / ") : "") + d.name]];
     if (person) r.push(["الجنسية", d.nat], ["رقم البطاقة المدنية", d.cid, 1]); else r.push(["رقم السجل التجاري", d.cr, 1]);
     if (d.self) r.push(["المفوض بالتوقيع", "المستأجر نفسه"]);
-    else r.push(["المفوض بالتوقيع", d.sname], ["رقم بطاقته المدنية", d.sid, 1], ["صفته", d.role]);
+    else r.push(["المفوض بالتوقيع", d.sname && (d.ssex === "f" ? "السيدة / " : "السيد / ") + d.sname], [d.ssex === "f" ? "رقم بطاقتها المدنية" : "رقم بطاقته المدنية", d.sid, 1], [d.ssex === "f" ? "صفتها" : "صفته", d.ssex === "f" ? ROLESF[ROLES.indexOf(d.role)] || d.role : d.role]);
     r.push(["رقم الهاتف", d.phone, 1], ["البريد الإلكتروني", d.email, 1], ["النشاط", d.act], ["بداية العقد المطلوبة", d.date ? arDate(d.date + "T00:00:00Z", "UTC") : ""]);
     return r;
   }
@@ -1048,13 +1150,14 @@ svg text{pointer-events:none}
     var t = state.tenants[current], d = viewed(), e = t.past[i];
     if (!d) return;
     unitLine();
-    $("#tv-title").textContent = i < 0 ? "بيانات المستأجر" : e.status === "interest" ? "مهتم سابق" : "مستأجر سابق";
+    $("#tv-title").textContent = i < 0 ? "بيانات المستأجر" : e.status === "interest" ? "الأرشيف: مهتم سابق" : "الأرشيف: مستأجر سابق";
     $("#tv-note").className = "tv-note" + (i < 0 ? "" : " past");
     $("#tv-note").textContent = i < 0 ? "البيانات مكتملة وجاهزة للعقد" : "حتى " + arDate(e.at, TZ);
     $("#tv-list").innerHTML = viewRows(d).map(function (r) {
       return "<div><dt>" + r[0] + "</dt><dd" + (r[1] ? ">" + (r[2] ? '<bdi dir="ltr">' + esc(r[1]) + "</bdi>" : esc(r[1])) : ' class="none">غير مسجل') + "</dd></div>";
     }).join("");
-    $("#tv-edit").hidden = i >= 0;
+    ["#tv-edit", "#tv-con", "#tv-sheet [data-docs]"].forEach(function (q) { $(q).hidden = i >= 0; });
+    docsRows();
     $("#tv-pastact").hidden = i < 0;
     $("#tv-back").hidden = !!t.cur;      /* never over someone else's details */
     $("#tv-err").hidden = true;
@@ -1071,13 +1174,14 @@ svg text{pointer-events:none}
   function armDel(on) {
     var b = $("#tv-del");
     b.dataset.armed = on ? "1" : "";
-    b.textContent = on ? "اضغط مرة أخرى للحذف" : "حذف";
+    b.textContent = on ? "حذف نهائي مع المستندات والعقود" : "حذف";
     clearTimeout(delTimer);
     if (on) delTimer = setTimeout(function () { armDel(false); }, 4000);
   }
-  function changePast(restore) {
-    var id = current, t = state.tenants[id], u = state.units[id], e = t.past[tv.past], now = new Date().toISOString(), unit = null;
-    if (!e || (restore && t.cur)) return;
+  /* Restores an archived tenant to its unit, or deletes it with its documents and contracts. */
+  function movePast(id, i, restore) {
+    var t = state.tenants[id], u = state.units[id], e = t.past[i], now = new Date().toISOString(), unit = null;
+    if (!e || (restore && t.cur)) return Promise.reject(new Error("not possible now"));
     var next = { cur: restore ? e.d : t.cur, past: t.past.filter(function (x) { return x !== e; }), updated: now }, rows = [tenantRow(id, next)];
     if (restore && u.status === "free") {      /* the whole space goes back to how it was */
       unit = normUnit(id, u);
@@ -1085,14 +1189,18 @@ svg text{pointer-events:none}
       if (e.rent != null) unit.rent = e.rent;
       rows.push(unitRow(id, unit));
     }
-    busyView(true);
-    writeRows(rows).then(function () {
+    /* files and contracts first: if that fails the entry is still there to try again */
+    return (restore ? Promise.resolve() : X.purge(id, e)).then(function () { return writeRows(rows); }).then(function () {
       state.tenants[id] = normTenant(next);
-      if (unit) { state.units[id] = unit; openEditor(id); }
+      if (unit) { state.units[id] = unit; if (current === id) openEditor(id); }
       renderAll();
-      closeView();
-      toast(restore ? "تم الاسترجاع" : "تم الحذف");
-    }).catch(function (err) { console.error(err); busyView(false); $("#tv-err").textContent = arFail(); $("#tv-err").hidden = false; });
+      if (current === id) renderDetailsRow();
+    });
+  }
+  function changePast(restore) {
+    busyView(true);
+    movePast(current, tv.past, restore).then(function () { closeView(); toast(restore ? "تم الاسترجاع" : "تم الحذف"); })
+      .catch(function (err) { console.error(err); busyView(false); $("#tv-err").textContent = arFail(); $("#tv-err").hidden = false; });
   }
   function copyText(text, done, fail) {
     var f = function () { if (copyFallback(text)) done(); else fail(); };
@@ -1163,7 +1271,18 @@ svg text{pointer-events:none}
       return;
     }
     if (t.closest("#settings")) { openSettings(); return; }
-    if (t.closest("#td-row")) { openDetails(); return; }
+    if (t.closest("#docs")) { X.openLib(); return; }
+    if (t.closest("#td-row")) { if (state.tenants[current].cur) openDetails(); else X.openDocs(current); return; }
+    if (t.closest("#con-row") || t.closest("#tv-con")) {
+      var cu = state.units[current], cr = parseAmount($("#f-rent").value), ca = parseAmount($("#f-area").value);
+      if (statusVal() !== cu.status || !cr.ok || cr.val !== cu.rent || !ca.ok || ca.val !== cu.area || $("#f-label").value.trim() !== cu.label) {
+        if (tv.open) closeView();
+        showErr("Save your changes here first, then open the contract."); $("#err").scrollIntoView({ block: "center" }); return;
+      }
+      if (tv.open) closeView();
+      X.openContract(current); return;
+    }
+    if (t.closest("[data-docs]")) { var du = current; if (tn.open) saveForm(function () { X.openDocs(du); }); else { closeView(); X.openDocs(du); } return; }
     var past = t.closest(".past-row");
     if (past) { openView(Number(past.getAttribute("data-past"))); return; }
     if (t === $("#tn-scrim") || t.closest("#tn-close") || t.closest("#tn-cancel")) { closeForm(); return; }
@@ -1225,6 +1344,7 @@ svg text{pointer-events:none}
 
   /* ---------- Data: read all rows (pages of 1,000), live changes from other devices ---------- */
   function applyRow(id, data, kind) {
+    if (kind === CKIND) { if (data && data.d) state.contracts[id] = data; else delete state.contracts[id]; return; }
     if (!GEO[id]) return;
     if (kind === TKIND) { state.tenants[id] = normTenant(data); remoteDetails(id); return; }
     state.units[id] = normUnit(id, data);
@@ -1233,29 +1353,32 @@ svg text{pointer-events:none}
   function loadAll() {
     var rows = [];
     function page(from) {
-      return S.sb.from(TBL).select("kind,id,data").in("kind", [KIND, TKIND]).order("kind").order("id").range(from, from + 999).then(function (res) {
+      return S.sb.from(TBL).select("kind,id,data").in("kind", [KIND, TKIND, CKIND, "settings"]).order("kind").order("id").range(from, from + 999).then(function (res) {
         if (res.error) throw res.error;
         rows = rows.concat(res.data || []);
         if ((res.data || []).length === 1000) return page(from + 1000);
       });
     }
     return page(0).then(function () {
-      var fresh = {}, people = {};
+      var fresh = {}, people = {}, signed = {};
       ORDER.forEach(function (id) { fresh[id] = normUnit(id, null); people[id] = normTenant(null); });
       rows.forEach(function (r) {
+        if (r.kind === "settings") { if (r.id === "contract") S.key = r.data.key; return; }      /* opens the encrypted contract templates */
+        if (r.kind === CKIND) { if (r.data && r.data.d) signed[r.id] = r.data; return; }
         if (!GEO[r.id]) return;
         if (r.kind === TKIND) people[r.id] = normTenant(r.data); else fresh[r.id] = normUnit(r.id, r.data);
       });
       var before = current && state.tenants[current].updated;
       state.units = fresh;
       state.tenants = people;
+      state.contracts = signed;
       if (current) { remoteTouched(current); if (people[current].updated !== before) remoteDetails(current); }
       renderAll();
     });
   }
   function subscribe() {
-    var up = function (p) { var n = p.new || {}; if (n.user_id === S.uid && (n.kind === KIND || n.kind === TKIND) && n.id) { applyRow(n.id, n.data, n.kind); renderAll(); } };
-    var del = function (p) { var o = p.old || {}; if ((!o.user_id || o.user_id === S.uid) && (o.kind === KIND || o.kind === TKIND) && o.id) { applyRow(o.id, null, o.kind); renderAll(); } };
+    var up = function (p) { var n = p.new || {}; if (n.user_id === S.uid && (n.kind === KIND || n.kind === TKIND || n.kind === CKIND) && n.id) { applyRow(n.id, n.data, n.kind); renderAll(); } };
+    var del = function (p) { var o = p.old || {}; if ((!o.user_id || o.user_id === S.uid) && (o.kind === KIND || o.kind === TKIND || o.kind === CKIND) && o.id) { applyRow(o.id, null, o.kind); renderAll(); } };
     S.sb.channel("leasing-" + S.uid)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: TBL, filter: "user_id=eq." + S.uid }, up)
       .on("postgres_changes", { event: "UPDATE", schema: "public", table: TBL, filter: "user_id=eq." + S.uid }, up)
@@ -1271,6 +1394,16 @@ svg text{pointer-events:none}
       }
     });
   }
+
+  /* Documents, contracts and the archive (leasing-extra.js) */
+  X = LeasingExtra({
+    VERSION: VERSION, TBL: TBL, state: state, S: S, GEO: GEO, ORDER: ORDER, TYPES: TYPES, TEXTS: TEXTS, NF: NF, esc: esc, plural: plural, fmtDate: fmtDate, toast: toast, byNumber: byNumber,
+    civilOk: civilOk, phoneOk: phoneOk, emailOk: emailOk, progress: progress, toLatinDigits: toLatinDigits, arFail: arFail, writeRows: writeRows, saveDetails: saveDetails, changePast: movePast,
+    openEditor: openEditor, openDetails: openDetails, openForm: openForm, openView: openView, current: function () { return current; },
+    today: function () { return new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); },
+    blank: function () { var o = { type: "person", sex: "m", ssex: "m", self: true }; TEXTS.forEach(function (k) { o[k] = ""; }); return o; },
+    back: function () { if (current) backToUnit(); }
+  });
 
   MeshariAuth.start({ app: "Shuwaikh Leasing", accent: "#1c5db6" })
     .then(function (r) {
