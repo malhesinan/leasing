@@ -22,10 +22,13 @@ file was copied out byte for byte.
 | `pdfjs-6.5.438/wasm/openjpeg.wasm` | `pdfjs-dist@6.5.438` | `wasm/openjpeg.wasm` | 220,817 | `7ea4b2b04613370ad4e9c1162da750cc88b4b176eac0d0c164b3caff23fc0a46` | see `wasm/LICENSE_*` | PDF.js (scanned PDFs) |
 | `pdfjs-6.5.438/wasm/openjpeg_nowasm_fallback.js` | `pdfjs-dist@6.5.438` | `wasm/openjpeg_nowasm_fallback.js` | 338,458 | `2855f1590e7fd7abbbf204cd13a5c09d30c92fe2c9313fb72b64aa763fe8b4f3` | see `wasm/LICENSE_*` | PDF.js (scanned PDFs) |
 | `pdfjs-6.5.438/wasm/qcms_bg.wasm` | `pdfjs-dist@6.5.438` | `wasm/qcms_bg.wasm` | 96,589 | `663d86126d5f5fcb1c61490f94353e2a8375660b8c5498ab3ebab5a34b08800e` | see `wasm/LICENSE_*` | PDF.js (scanned PDFs) |
-| `amiri-1.002/Amiri-Regular.ttf` | Amiri 1.002 (font) | google/fonts repository, `ofl/amiri/Amiri-Regular.ttf` | 431,116 | `ab391c4147d054c48976e98322ad0eefe1427aa0e0502a12a4c75d80a70cfcd7` | OFL 1.1 (`OFL.txt`), embedding allowed | the contract, in the PDF and inside the Word file |
-| `amiri-1.002/Amiri-Bold.ttf` | Amiri 1.002 (font) | google/fonts repository, `ofl/amiri/Amiri-Bold.ttf` | 413,480 | `cfccb794268e7d573d857e6d6a67f89cf8a053e8ffd85dfa0c8ec1bb36fc4827` | OFL 1.1 (`OFL.txt`), embedding allowed | the contract, in the PDF and inside the Word file |
+| `cairo-3.130/Cairo-Regular.ttf` | Cairo 3.130 (font) | made from google/fonts `ofl/cairo/Cairo[slnt,wght].ttf`, see below | 164,368 | `a02fd1c836bbaf3012cc5f264e3ecc0dd89420bb0968dee0367927dac433d100` | OFL 1.1 (`OFL.txt`), embedding allowed | the contract, in the PDF and inside the Word file |
+| `cairo-3.130/Cairo-Bold.ttf` | Cairo 3.130 (font) | made from google/fonts `ofl/cairo/Cairo[slnt,wght].ttf`, see below | 164,516 | `9f5617d50adb30bb935cb2961a7fa0411e2cdf76ea22aea3b190d0da8c7ea894` | OFL 1.1 (`OFL.txt`), embedding allowed | the contract, in the PDF and inside the Word file |
 
 Added 28 Dec 2026 (1.2.0): everything except supabase-js; installed with npm, which checks the published hash, and copied out byte for byte
+
+The Cairo font is published as one variable file (SHA-256 `667c987182391c91f4e57a2f455b1794fb5e3ee6ca4ef3383e86bb690fa9c964`); the regular (400) and bold (700) files were cut from it with fontTools, because Word
+can only carry fixed weights. The letters are unchanged.
 
 npm's published hash of each package (the `dist.integrity` value):
 

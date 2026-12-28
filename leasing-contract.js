@@ -1,9 +1,9 @@
 /* Shuwaikh Leasing Plan: contracts. Fills the owner's two Word templates and exports Word or PDF, all on the device.
-   The templates are private, so the file beside this one (contract-templates-2.bin) is encrypted (AES-GCM);
+   The templates are private, so the file beside this one (contract-templates-3.bin) is encrypted (AES-GCM);
    its key is a row of the private database. Loaded on first use. */
 (function () {
   "use strict";
-  var TEMPLATE_FILE = "contract-templates-2.bin", W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+  var TEMPLATE_FILE = "contract-templates-3.bin", W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
   var DOTS = "......................", DOTDATE = "....../....../20....";
   var FEM = { "مالك": "مالكة", "مدير": "مديرة", "شريك": "شريكة", "وكيل": "وكيلة" };
 
@@ -52,11 +52,11 @@
   function phone(v) { var n = String(v || "").replace(/[\s-]/g, ""), m = /^(?:(?:\+|00)965)?(\d{8})$/.exec(n); return m ? m[1] : (v || ""); }
   function party(d) {
     var or = function (v) { return v || DOTS; }, p = d.type === "person", he = p ? (d.sex === "f" ? "ويمثلها" : "ويمثله") : "ويمثلها", s;
-    var strong = function (v) { return "\u0001" + or(v) + "\u0002"; };
+    var strong = function (v) { return "\u0001" + or(v) + "\u0002"; }, inBrackets = function (v) { return "\u0001(" + or(v) + ")\u0002"; };
     s = "ثانياً: " + (p ? title(d.sex) : "السادة") + " / " + strong(d.name);
-    s += p ? " – الجنسية " + or(d.nat) + " – بطاقة مدنية رقم (" + or(d.cid) + ")" : " – سجل تجاري رقم (" + or(d.cr) + ")";
-    if (!d.self) s += " – " + he + " في التوقيع " + title(d.ssex) + " / " + strong(d.sname) + (d.ssex === "f" ? " بصفتها " : " بصفته ") + or(role(d.role, d.ssex));
-    return s + " – هاتف (" + or(phone(d.phone)) + ") – بريد إلكتروني (" + or(d.email) + ")";
+    s += p ? " – الجنسية " + strong(d.nat) + " – بطاقة مدنية رقم " + inBrackets(d.cid) : " – سجل تجاري رقم " + inBrackets(d.cr);
+    if (!d.self) s += " – " + he + " في التوقيع " + title(d.ssex) + " / " + strong(d.sname) + (d.ssex === "f" ? " بصفتها " : " بصفته ") + strong(role(d.role, d.ssex));
+    return s + " – هاتف " + inBrackets(phone(d.phone)) + " – بريد إلكتروني " + inBrackets(d.email);
   }
   /* c: the contract as issued: { tpl, no, made, start, end, rent, area, d } */
   function values(c) {
@@ -154,13 +154,13 @@
   }
   /* sizes in em of the text size, so the preview can be a little smaller on a phone */
   /* (the space has its own face so that each word is shaped alone, the same way on the page and on the canvas) */
-  var CSS = "@font-face{font-family:LeaseAmiri;font-weight:400;src:url(vendor/amiri-1.002/Amiri-Regular.ttf);unicode-range:U+21-10FFFF}@font-face{font-family:LeaseSpace;src:url(vendor/amiri-1.002/Amiri-Regular.ttf);unicode-range:U+20}@font-face{font-family:LeaseAmiri;font-weight:700;src:url(vendor/amiri-1.002/Amiri-Bold.ttf);unicode-range:U+21-10FFFF}" +
-    ".lc{direction:rtl;text-align:right;color:#111;font-family:LeaseAmiri,LeaseSpace,'Geeza Pro',serif;font-size:18.67px;line-height:1.52}.lc p{margin:0}.lc b{font-weight:700}" +
+  var CSS = "@font-face{font-family:LeaseText;font-weight:400;src:url(vendor/cairo-3.130/Cairo-Regular.ttf);unicode-range:U+21-10FFFF}@font-face{font-family:LeaseSpace;src:url(vendor/cairo-3.130/Cairo-Regular.ttf);unicode-range:U+20}@font-face{font-family:LeaseText;font-weight:700;src:url(vendor/cairo-3.130/Cairo-Bold.ttf);unicode-range:U+21-10FFFF}" +
+    ".lc{direction:rtl;text-align:right;color:#111;font-family:LeaseText,LeaseSpace,'Geeza Pro',serif;font-size:15.33px;line-height:1.78}.lc p{margin:0}.lc b{font-weight:700}" +
     ".lc .ttl{font-size:1.93em;font-weight:700;line-height:1.35;text-align:center;padding-bottom:.28em;border-bottom:4px double #111;margin-bottom:.5em}.lc .in{margin-bottom:.55em}" +
-    ".lc .party{display:grid;grid-template-columns:5.4em minmax(0,1fr);border:1px solid #111}.lc .party.two{border-top:0}.lc .role{display:flex;align-items:center;justify-content:center;border-left:1px solid #111;font-weight:700}.lc .party>p{padding:.35em .75em;overflow-wrap:anywhere}" +
-    ".lc .ag{padding-top:.8em}.lc .pre{font-size:1.29em;font-weight:700;text-align:center;line-height:1.5;padding-top:.25em}.lc .bd,.lc .cl{text-align:justify}.lc .cl{position:relative;padding-top:.4em;padding-right:2.2em}.lc .num{position:absolute;right:0;top:.4em;font-weight:700}" +
+    ".lc .party{display:grid;grid-template-columns:6.5em minmax(0,1fr);border:1px solid #111}.lc .party.two{border-top:0}.lc .role{display:flex;align-items:center;justify-content:center;border-left:1px solid #111;font-weight:700}.lc .party>p{padding:.35em .75em;overflow-wrap:anywhere}" +
+    ".lc .ag{padding-top:.8em}.lc .pre{font-size:1.29em;font-weight:700;text-align:center;line-height:1.5;padding-top:.25em}.lc .bd,.lc .cl{text-align:justify}.lc .cl{position:relative;padding-top:.4em;padding-right:2.6em}.lc .num{position:absolute;right:0;top:.4em;font-weight:700}" +
     ".lc .sign{display:grid;grid-template-columns:1fr 1fr;gap:2.4em;padding-top:1.5em}.lc .sign>div{border:1px solid #111;text-align:center;padding-bottom:.45em;min-width:0}.lc .who{font-size:1.14em;font-weight:700;border-bottom:1px solid #111;margin-bottom:.35em}" +
-    ".lc .box{width:86%;height:4.9em;box-sizing:border-box;border:1px dotted #555;margin:.2em auto .5em}.lc mark{background:#d8e6fa;color:#111;border-radius:3px}";
+    ".lc .box{width:86%;height:6em;box-sizing:border-box;border:1px dotted #555;margin:.2em auto .5em}.lc mark{background:#d8e6fa;color:#111;border-radius:3px}";
   function css() { if (document.getElementById("lc-css")) return; var s = document.createElement("style"); s.id = "lc-css"; s.textContent = CSS; document.head.appendChild(s); }
 
   function preview(c, key, el) {
@@ -223,8 +223,8 @@
     g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.scale(k, k);
     g.fillStyle = g.strokeStyle = "#111"; g.textBaseline = "alphabetic";
     var put = function (t, x, mid, size, weight, dir, align, wide) {
-      g.font = weight + " " + size + "px LeaseAmiri"; g.direction = dir; g.textAlign = align;
-      var y = mid + size * (1.124 - .634) / 2, own = wide && !/[\u0621-\u064A]/.test(t) ? g.measureText(t).width : 0;      /* the font's own height above and below the line */
+      g.font = weight + " " + size + "px LeaseText"; g.direction = dir; g.textAlign = align;
+      var y = mid + size * (1.303 - .571) / 2, own = wide && !/[\u0621-\u064A]/.test(t) ? g.measureText(t).width : 0;      /* the font's own height above and below the line */
       /* dots and digits take the width the page gave them */
       if (own && Math.abs(own - wide) > .3) { g.save(); g.translate(x, y); g.scale(wide / own, 1); g.fillText(t, 0, 0); g.restore(); } else g.fillText(t, x, y);
     };
@@ -233,13 +233,13 @@
       if ((r[1] + r[3]) / 2 < y0 || (r[1] + r[3]) / 2 > y1) return;
       g.lineWidth = r[4]; g.setLineDash(r[5] || []); g.beginPath(); g.moveTo(X + r[0], Y + r[1] - y0); g.lineTo(X + r[2], Y + r[3] - y0); g.stroke();
     });
-    put(foot, 397, 1123 - 36, 13.3, 400, "rtl", "center");
+    put(foot, 397, 1123 - 36, 12, 400, "rtl", "center");
     return cv;
   }
   function pdf(c, key, name, progress) {
     var host;
     css();
-    return Promise.all([load(key), document.fonts.load("400 18px LeaseAmiri", "عقد 1"), document.fonts.load("700 18px LeaseAmiri", "عقد 1"), document.fonts.load("400 18px LeaseSpace", " ")]).then(function (a) {
+    return Promise.all([load(key), document.fonts.load("400 18px LeaseText", "عقد 1"), document.fonts.load("700 18px LeaseText", "عقد 1"), document.fonts.load("400 18px LeaseSpace", " ")]).then(function (a) {
       if (!a[1].length || !a[2].length) throw new Error("font");
       host = document.createElement("div");
       host.style.cssText = "position:absolute;left:-12000px;top:0;width:650px;background:#fff";
