@@ -1,21 +1,24 @@
-/* Shuwaikh Leasing Plan: tenant documents, contracts and the archive (1.2.0). Screens only: the contract itself is made in
+/* Shuwaikh Leasing Plan: tenant documents, contracts and the archive. Screens only: the contract itself is made in
    leasing-contract.js and documents are read in leasing-read.js, both loaded on first use.
    Documents are kept in the private table leasing_files (one row per file); the tenant's details list them (docs).
-   A contract is kept as it was issued: a row of kind "contracts" with every value it was made from. */
+   A contract is kept as it was issued: a row of kind "contracts" with every value it was made from. What happens to it later is
+   beside those values: stage (sent | signed), sentAt, signed (the day), file (the signed copy, in leasing_files). */
 window.LeasingExtra = function (A) {
   "use strict";
   var FILES = "leasing_files", CKIND = "contracts";
   var esc = A.esc, state = A.state, S = A.S;
   var $ = function (q) { return document.querySelector(q); };
   var lt = function (s) { return '<bdi dir="ltr">' + esc(s) + "</bdi>"; };
-  var SLOT = { cid: ["البطاقة المدنية، الوجهان", "Civil ID"], cidf: ["الوجه الأمامي", "Civil ID front"], cidb: ["الوجه الخلفي", "Civil ID back"], lic: ["الرخصة التجارية", "Commercial licence"], mgt: ["مستند الإدارة", "Management"] };
+  var SLOT = { cid: ["البطاقة المدنية، الوجهان", "Civil ID"], cidf: ["الوجه الأمامي", "Civil ID front"], cidb: ["الوجه الخلفي", "Civil ID back"], lic: ["الرخصة التجارية", "Commercial licence"], mgt: ["مستند الإدارة", "Management"], sig: ["العقد الموقّع", "Signed contract"] };
+  var Rent = A.rent;
   var CARD = '<svg width="30" height="22" viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1" y="1" width="28" height="20" rx="3"/><circle cx="9" cy="9" r="3"/><path d="M4.5 17c1-3 8-3 9 0M18 8h7M18 13h7"/></svg>';
   var PAPER = '<svg width="22" height="26" viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 2h12l6 6v16H2z"/><path d="M14 2v6h6"/></svg>';
-  var newId = function (p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
+  var newId = A.newId, dmy = function (iso) { return iso ? lt(iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4)) : ""; };
 
   /* ---------- sheets ---------- */
   var stack = [];
   function open(id, ar, html, onClose) {
+    html = html.replace(/(<p class="err"[^>]*>[^<]*<\/p>)?(<div class="big">(?:(?!<\/?div).)*<\/div>)$/, '<div class="stick">$1$2</div>');      /* the last buttons stay in view */
     var el = document.getElementById(id), again = !!el, top = again ? el.firstChild.scrollTop : 0;
     if (!el) { el = document.createElement("div"); el.className = "scrim lx"; el.id = id; el.style.zIndex = 44 + stack.length; $("#app").appendChild(el); stack.push({ id: id, close: onClose, focus: document.activeElement }); }
     el.innerHTML = '<div class="sheet' + (ar ? ' ar" dir="rtl" lang="ar"' : '"') + ' role="dialog" aria-modal="true" aria-labelledby="' + id + '-t">' + html + "</div>";
@@ -73,7 +76,8 @@ window.LeasingExtra = function (A) {
   }
   function dropContracts(ids) {
     if (!ids.length) return Promise.resolve();
-    return S.sb.from(A.TBL).delete().eq("user_id", S.uid).eq("kind", CKIND).in("id", ids).then(function (r) { if (r.error) throw r.error; ids.forEach(function (i) { delete state.contracts[i]; }); });
+    var fs = ids.map(function (i) { return state.contracts[i] && state.contracts[i].file; }).filter(Boolean).map(function (f) { return f.id; });
+    return dropFiles(fs).then(function () { return S.sb.from(A.TBL).delete().eq("user_id", S.uid).eq("kind", CKIND).in("id", ids); }).then(function (r) { if (r.error) throw r.error; ids.forEach(function (i) { delete state.contracts[i]; }); });
   }
   function docsOf(d) { return d && d.docs || []; }
   function docIn(d, slot) { return docsOf(d).find(function (x) { return x.slot === slot; }); }
@@ -112,15 +116,41 @@ window.LeasingExtra = function (A) {
     ["cidf", "cidb"].forEach(function (s) { if (showTwo || docIn(d, s)) h += docRow(d, s, CARD, "صورة أو ملف PDF"); });
     if (!person || docIn(d, "lic") || docIn(d, "mgt")) h += "<h3>المستندات الرسمية للشركة</h3>" + docRow(d, "lic", PAPER, "فيها الاسم الرسمي ورقم السجل والنشاط") + docRow(d, "mgt", PAPER, "يبيّن مدير الشركة أو المفوض", 1);
     h += '<p class="hint">المستندات خاصة بك، ولا تُفتح إلا من أجهزتك الموثوقة.</p><p class="err" role="alert"' + (D.err ? "" : " hidden") + ">" + esc(D.err) + "</p>";
+    if (!any && !fixedType(d) && sources(D.id).length) h += btn("copyfrom", "نسخ بيانات مستأجر من وحدة أخرى", "dash", D.busy ? " disabled" : "");
     if (D.note) h += '<p class="tv-note past" role="status">' + esc(D.note) + "</p>";
     h += '<div class="big col">' + (any ? btn("read", D.busy === "read" ? "جارٍ القراءة…" : "قراءة البيانات من المستندات", "primary", D.busy ? " disabled" : "") : "") +
       btn("details", fixedType(d) ? "بيانات المستأجر" : "إدخال البيانات يدوياً", "", D.busy ? " disabled" : "") + "</div>";
     open("lx-docs", 1, h, function () { D = null; A.back(); });
   }
+  /* the same tenant in a second unit: [unit, details] of every other tenant, current ones first */
+  function sources(id) {
+    var a = [], b = [];
+    A.byNumber().forEach(function (k) { var t = state.tenants[k]; if (k !== id && t.cur && t.cur.name) a.push([k, t.cur, 0]); t.past.forEach(function (e) { if (e.d.name) b.push([k, e.d, 1]); }); });
+    return a.concat(b);
+  }
+  function drawCopy(id) {
+    open("lx-copy", 1, head("lx-copy", "نسخ بيانات مستأجر", "إلى " + place(id), 1) + '<p class="sheet-sub">تُنسخ البيانات والمستندات. اكتب تاريخ بداية العقد لهذه الوحدة بعدها.</p><div class="lx-list">' + sources(id).map(function (x, i) {
+      return '<button type="button" class="lx-doc add solid" data-lx="copythis" data-i="' + i + '"><div><b>' + esc(x[1].name) + "</b><span>" + place(x[0]) + (x[2] ? "، من الأرشيف" : "") + "، " + (docsOf(x[1]).length ? "مع المستندات" : "بدون مستندات") + "</span></div><em>نسخ</em></button>";
+    }).join("") + '</div><p class="err" role="alert" hidden></p>');
+  }
+  function copyFrom(id, i, b) {
+    var d = sources(id)[i][1], made = [];
+    b.disabled = true; b.querySelector("em").textContent = "جارٍ النسخ…";
+    docsOf(d).reduce(function (q, doc) {
+      return q.then(function () { return S.sb.from(FILES).select("mime,data").eq("user_id", S.uid).eq("id", doc.id); }).then(function (r) {
+        if (r.error) throw r.error;
+        if (!r.data || !r.data[0]) throw new Error("file not found");
+        var row = Object.assign({}, doc, { id: newId("f"), at: new Date().toISOString() });
+        return S.sb.from(FILES).insert({ user_id: S.uid, id: row.id, mime: r.data[0].mime, size: row.size, data: r.data[0].data }).then(function (w) { if (w.error) throw w.error; made.push(row); });
+      });
+    }, Promise.resolve()).then(function () { return A.saveDetails(id, Object.assign({}, d, { tid: "", date: "", docs: made })); })
+      .then(function () { shut(); A.openForm(); A.toast("تم نسخ البيانات"); })
+      .catch(function (e) { dropFiles(made.map(function (x) { return x.id; })).catch(function () { }); b.disabled = false; b.querySelector("em").textContent = "نسخ"; var m = $("#lx-copy .err"); if (m) { m.textContent = offline(e) ? "لا يوجد اتصال بالإنترنت. لم يُنسخ شيء." : "تعذّر النسخ. حاول مرة أخرى."; m.hidden = false; } });
+  }
   var picker = document.createElement("input");
   picker.type = "file"; picker.accept = "image/*,application/pdf"; picker.hidden = true; picker.id = "lx-file";
   $("#app").appendChild(picker);
-  picker.addEventListener("change", function () { var f = picker.files[0]; picker.value = ""; if (f && D) upload(f); });
+  picker.addEventListener("change", function () { var f = picker.files[0]; picker.value = ""; if (!f) return; if (G) signedFile(f); else if (D) upload(f); });
 
   function shrink(file) {
     if (file.type === "application/pdf" || /\.pdf$/i.test(file.name)) {
@@ -264,7 +294,7 @@ window.LeasingExtra = function (A) {
     var u = state.units[C.id], d = state.tenants[C.id].cur || A.blank(), base = A.GEO[C.id].floor === "basement", copy = {};
     Object.keys(d).forEach(function (k) { if (k !== "docs" && k !== "tid") copy[k] = d[k]; });
     copy.date = C.start;
-    return { v: 1, unit: C.id, tid: d.tid || "", tpl: base ? "basement" : "shops", no: base ? "" : LeasingContract.shopNo(u.label), made: C.made, start: C.start, end: LeasingContract.endOf(C.start), rent: u.rent, area: base ? u.area : 50, d: copy };
+    return { v: 1, unit: C.id, tid: d.tid || "", tpl: base ? "basement" : "shops", no: base ? "" : LeasingContract.shopNo(u.label), paci: u.paci, made: C.made, start: C.start, end: LeasingContract.endOf(C.start), rent: u.rent, area: base ? u.area : 50, d: copy };
   }
   /* [label, value (html), what is wrong] */
   function lines(c) {
@@ -276,6 +306,7 @@ window.LeasingExtra = function (A) {
     else { add(person && d.sex !== "f" ? "يمثله" : "يمثلها", d.sname && K.title(d.ssex) + " / " + d.sname); add(d.ssex === "f" ? "صفتها" : "صفته", K.role(d.role, d.ssex)); }
     add("الهاتف", K.phone(d.phone), 1, A.phoneOk(d.phone) ? "" : "8 أرقام"); add("البريد", d.email, 1, A.emailOk(d.email) ? "" : "غير صحيح");
     r.push(["العين", c.tpl === "basement" ? "السرداب" : "محل مع السندرة رقم " + lt(c.no), ""]);
+    add("الرقم الآلي", c.paci, 1);
     add("المساحة", c.area == null ? "" : A.NF.format(c.area) + " متراً مربعاً");
     add("النشاط", d.act);
     r.push(["قيمة الاستغلال", c.rent == null ? "" : lt(K.money(c.rent)) + " د.ك شهرياً<small>فقط " + K.moneyWords(c.rent) + " لا غير</small>", c.rent == null ? miss : ""]);
@@ -288,12 +319,7 @@ window.LeasingExtra = function (A) {
     if (C.list) {
       var cs = issued(C.id), cur = state.tenants[C.id].cur;
       h += (C.done ? '<p class="tv-note">تم تنزيل العقد وحُفظت نسخة منه كما صدر.</p>' : "") + "<h3>العقود الصادرة لهذه الوحدة</h3>";
-      h += cs.map(function (c) {
-        return '<div class="lx-card"><div><b>' + esc(c.d.name || "بدون اسم") + "</b><p>" + (cur && cur.tid === c.tid ? "" : "في الأرشيف، ") + "تاريخ العقد " + lt(LeasingContract.dmy(c.made)) + (c.blanks ? "، فيه فراغات" : "") + "</p></div><p>" +
-          (c.rent == null ? "" : lt(LeasingContract.money(c.rent)) + " د.ك شهرياً") + (c.start ? "، من " + lt(LeasingContract.dmy(c.start)) + " إلى " + lt(LeasingContract.dmy(c.end)) : "") + '</p><div class="big">' +
-          btn("again", C.busy === c.id + "word" ? "…" : "Word", "", ' data-fmt="word" data-c="' + c.id + '"' + (C.busy ? " disabled" : "")) + btn("again", C.busy === c.id + "pdf" ? "…" : "PDF", "", ' data-fmt="pdf" data-c="' + c.id + '"' + (C.busy ? " disabled" : "")) +
-          btn("delcon", "حذف", "danger", ' data-c="' + c.id + '"' + (C.busy ? " disabled" : "")) + "</div></div>";
-      }).join("") || '<p class="sheet-sub">لا توجد عقود.</p>';
+      h += cs.map(function (c) { return card(c, cur, u); }).join("") || '<p class="sheet-sub">لا توجد عقود.</p>';
       h += '<p class="hint">تغيير الإيجار أو بيانات المستأجر لاحقاً لا يغيّر العقود الصادرة.</p><p class="err" role="alert"' + (C.err ? "" : " hidden") + ">" + esc(C.err) + "</p>";
       if (u.status !== "free") h += '<div class="big">' + btn("newcon", "إعداد عقد جديد", "primary") + "</div>";
     } else {
@@ -304,10 +330,90 @@ window.LeasingExtra = function (A) {
       h += '<h3>التواريخ</h3><div class="field"><label for="ct-made">تاريخ العقد</label><input id="ct-made" type="date" value="' + esc(C.made) + '"><p class="hint">تاريخ اليوم تلقائياً، ويمكنك تغييره.</p></div>' +
         '<div class="two"><div class="field"><label for="ct-start">بداية العقد</label><input id="ct-start" type="date" value="' + esc(C.start) + '"></div><div class="field"><span class="lbl">نهاية العقد، سنة واحدة</span><b class="lx-end">' + (c.end ? lt(LeasingContract.dmy(c.end)) : "—") + "</b></div></div>";
       h += "<h3>ما سيُكتب في العقد</h3><dl class=\"tv-list\">" + ls.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd" + (x[1] ? ">" + x[1] + (x[2] ? ' <em>' + x[2] + "</em>" : "") : ' class="none">' + x[2]) + "</dd></div>"; }).join("") + "</dl>";
+      if (c.rent != null) h += '<div class="lx-tpl col"><b>المطلوب عند التوقيع: ' + lt(A.NF3.format(c.rent * 4)) + " د.ك</b><span>تأمين ثلاثة أشهر " + lt(A.NF3.format(c.rent * 3)) + " + أول شهر " + lt(A.NF3.format(c.rent)) + "</span></div>";
       h += '<p class="hint">خانات التوقيع وتاريخ التوقيع تبقى فارغة ليكتبها الموقّعون بأنفسهم.</p><p class="err" role="alert"' + (C.err ? "" : " hidden") + ">" + esc(C.err) + "</p>";
       h += '<div class="big col">' + btn("preview", "معاينة العقد", "", C.busy ? " disabled" : "") + '<div class="big">' + btn("make", C.busy === "word" ? "جارٍ الإعداد…" : "تنزيل Word", "primary", ' data-fmt="word"' + (C.busy ? " disabled" : "")) + btn("make", C.busy === "pdf" ? "جارٍ الإعداد…" : "تنزيل PDF", "primary", ' data-fmt="pdf"' + (C.busy ? " disabled" : "")) + "</div></div>";
     }
     open("lx-con", 1, h, function () { C = null; A.back(); });
+  }
+  function stageTag(c) { return c.stage === "signed" ? '<span class="tag ok">موقّع</span>' : c.stage === "sent" ? '<span class="tag warn">أُرسل للتوقيع</span>' : '<span class="tag">لم يُرسل بعد</span>'; }
+  function terms(c) { return (c.rent == null ? "" : lt(LeasingContract.money(c.rent)) + " د.ك شهرياً") + (c.start ? "، من " + dmy(c.start) + " إلى " + dmy(c.end) : ""); }
+  function mine(c) { var t = state.tenants[c.unit].cur; return state.units[c.unit].status !== "free" && (t ? t.tid : "") === (c.tid || ""); }
+  function card(c, cur, u) {
+    var off = C.busy ? " disabled" : "", k = ' data-c="' + c.id + '"', now = mine(c), h;
+    h = '<div class="lx-card"><div class="lx-cardtop"><b>' + esc(c.d.name || "بدون اسم") + "</b>" + stageTag(c) + "</div><p>" + terms(c) + "</p><p class=\"sub\">" + (now ? "" : "في الأرشيف، ") + "تاريخ العقد " + dmy(c.made) + (c.blanks ? "، فيه فراغات" : "") + (c.stage === "sent" && c.sentAt ? "، أُرسل في " + dmy(c.sentAt) : "") + (c.stage === "signed" ? "، وُقّع في " + dmy(c.signed) : "") + "</p>";
+    h += '<div class="big">' + btn("again", C.busy === c.id + "word" ? "…" : "Word", "", ' data-fmt="word"' + k + off) + btn("again", C.busy === c.id + "pdf" ? "…" : "PDF", "", ' data-fmt="pdf"' + k + off) + (canShare() ? btn("share", C.busy === c.id + "share" ? "…" : shared && shared.k === c.id ? "مشاركة الآن" : "مشاركة", "", k + off) : "") + "</div>";
+    if (now && c.stage !== "signed") h += '<div class="big">' + (c.stage === "sent" ? "" : btn("sent", "تم الإرسال", "", k + off)) + btn("sign", "تم التوقيع", "primary", k + off) + "</div>";
+    if (c.file) h += btn("viewsig", "عرض العقد الموقّع", "", k + off);
+    return h + '<div class="lx-acts">' + (c.stage === "signed" ? btn("sigcopy", c.file ? "استبدال النسخة الموقّعة" : "إضافة النسخة الموقّعة", "link", k + off) + btn("unsign", "إلغاء التوقيع", "link", k + off) : c.stage === "sent" ? btn("unsent", "إلغاء الإرسال", "link", k + off) : "") + btn("delcon", "حذف", "link danger", k + off) + "</div></div>";
+  }
+  function contractRow(k, data) { return { user_id: S.uid, kind: CKIND, id: k, data: data, updated_at: new Date().toISOString() }; }
+  function setStage(k, more, msg) {
+    var data = Object.assign({}, state.contracts[k], more);
+    return A.writeRows([contractRow(k, data)]).then(function () { state.contracts[k] = data; A.renderAll(); if (C && C.list) { C.done = false; drawContract(); } if (msg) A.toast(msg); });
+  }
+  function stageFail(e) { console.error(e); if (C) { C.err = A.arFail(); drawContract(); } }
+
+  /* Sharing opens the phone's own share sheet. It must follow a tap closely; when making the file took too long, the next tap shares it. */
+  var shared = null;
+  function canShare() { try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File([new Blob(["x"])], "a.pdf", { type: "application/pdf" })] })); } catch (e) { return false; } }
+  function share(k) {
+    var me = C, send = function (f) { return navigator.share({ files: [new File([f.blob], f.name, { type: "application/pdf" })], title: f.name.replace(/\.pdf$/, "") }); };
+    if (shared && shared.k === k) { var f = shared.f; shared = null; send(f).catch(function (e) { if (e.name !== "AbortError") { console.error(e); A.toast("تعذّرت المشاركة. نزّل الملف وأرسله.", 4500); } }).then(function () { if (C === me) drawContract(); }); return; }
+    C.busy = k + "share"; C.err = ""; drawContract();
+    build(state.contracts[k], "pdf").then(function (f) {
+      me.busy = "";
+      return send(f).catch(function (e) { if (e.name === "NotAllowedError") { shared = { k: k, f: f }; A.toast("الملف جاهز. اضغط «مشاركة الآن»."); } else if (e.name !== "AbortError") throw e; });
+    }).catch(function (e) { me.busy = ""; me.err = "تعذّرت المشاركة. نزّل الملف وأرسله."; console.error(e); }).then(function () { if (C === me) drawContract(); });
+  }
+
+  /* ---------- a signed contract: its day and copy; the unit becomes leased and the lease starts ---------- */
+  var G = null;      /* { k, copy: only the file, blob, busy } */
+  function drawSign() {
+    var c = state.contracts[G.k], dep = c.rent == null ? null : c.rent * 3;
+    var h = head("lx-sign", G.copy ? "النسخة الموقّعة" : "توقيع العقد", place(c.unit) + "، " + esc(c.d.name || state.units[c.unit].name), 1);
+    if (!G.copy) h += '<div class="field"><label for="sg-date">تاريخ التوقيع</label><input id="sg-date" type="date" value="' + G.date + '"></div>';
+    h += '<button type="button" class="lx-doc add" data-lx="sigpick"' + (G.busy ? " disabled" : "") + ">" + PAPER + "<div><b>العقد الموقّع" + (G.copy ? "" : "، اختياري") + "</b><span>" + (G.blob ? "الملف جاهز للحفظ" : "صورة أو ملف PDF، حتى 6 ميغابايت") + "</span></div><em>" + (G.blob ? "تغيير" : "إضافة") + "</em></button>";
+    if (!G.copy) h += '<div class="lx-tpl col"><b>عند الحفظ:</b><span>تصبح الوحدة مؤجرة بقيمة ' + lt(A.NF3.format(c.rent)) + " د.ك شهرياً من " + dmy(c.start) + ".</span><span>يُطلب تأمين " + lt(A.NF3.format(dep)) + " د.ك. تسجّل استلامه من «الإيجار والتأمين».</span></div>";
+    h += '<p class="err" role="alert"' + (G.err ? "" : " hidden") + ">" + esc(G.err || "") + '</p><div class="big">' + btn("signsave", G.busy ? "جارٍ الحفظ…" : "حفظ", "primary", G.busy ? " disabled" : "") + btn("close", "إلغاء", "", G.busy ? " disabled" : "") + "</div>";
+    open("lx-sign", 1, h, function () { G = null; });
+  }
+  function signedFile(f) {
+    var me = G; keepDate();
+    shrink(f).then(function (b) { me.blob = b; me.err = ""; if (G === me) drawSign(); }, function (e) { me.err = e && e.ar || "تعذّر فتح هذا الملف."; if (G === me) drawSign(); });
+  }
+  function keepDate() { var i = $("#sg-date"); if (i && G) G.date = i.value; }
+  function saveSigned() {
+    keepDate();
+    var me = G, k = G.k, c = state.contracts[k], id = c.unit, u = state.units[id], t = state.tenants[id], now = new Date().toISOString(), row = null, old = c.file;
+    if (!G.copy && (!G.date || G.date > A.today())) { G.err = G.date ? "تاريخ التوقيع في المستقبل." : "اختر تاريخ التوقيع."; drawSign(); return; }
+    if (G.copy && !G.blob) { G.err = "أضف الملف أولاً."; drawSign(); return; }
+    G.busy = true; G.err = ""; drawSign();
+    var data, unit, tenant;
+    (G.blob ? toBase64(G.blob).then(function (b64) {
+      row = { id: newId("f"), slot: "sig", mime: me.blob.type, size: me.blob.size, at: now };
+      return S.sb.from(FILES).insert({ user_id: S.uid, id: row.id, mime: row.mime, size: row.size, data: b64 });
+    }).then(function (r) { if (r.error) { row = null; throw r.error; } cache[row.id] = me.blob; }) : Promise.resolve()).then(function () {
+      data = Object.assign({}, c, row ? { file: row } : {});
+      if (me.copy) return A.writeRows([contractRow(k, data)]);
+      data.stage = "signed"; data.signed = me.date;
+      unit = Object.assign({}, u, { status: "leased", name: c.d.name || u.name, rent: c.rent, updated: now });
+      var l = Rent.leaseOf(id), m = c.start.slice(0, 7);
+      if (l) { l = Rent.real(l); if (Rent.rentAt(l, m) !== c.rent) l = Rent.withRent(l, l.rents.length ? Rent.later(m, l.rents[0].from) : m, c.rent); l = Object.assign({}, l, { start: c.start, end: c.end, notice: "" }); }
+      else l = Rent.fresh(c.start, c.end, c.rent);
+      tenant = { cur: t.cur, past: t.past, lease: l, updated: now };
+      return A.writeRows([contractRow(k, data), A.unitRow(id, unit), A.tenantRow(id, tenant)]);
+    }).then(function () {
+      state.contracts[k] = data;
+      if (unit) { state.units[id] = unit; A.setTenant(id, tenant); if (A.current() === id) A.refill(id); }
+      if (old && row) dropFiles([old.id]).catch(function (e) { console.error(e); });
+      close("lx-sign"); A.renderAll(); if (C) { C.done = false; drawContract(); }
+      A.toast(me.copy ? "تم حفظ النسخة الموقّعة" : "تم الحفظ. الوحدة مؤجرة الآن.");
+    }).catch(function (e) {
+      if (row) dropFiles([row.id]).catch(function () { });
+      me.busy = false; me.err = offline(e) ? "لا يوجد اتصال بالإنترنت. لم يُحفظ شيء." : "تعذّر الحفظ. حاول مرة أخرى.";
+      if (G === me) drawSign();
+    });
   }
   function build(c, fmt) {
     var name = fileName("عقد استغلال " + (c.tpl === "basement" ? "السرداب" : "محل " + c.no) + " - " + (c.d.name || "بدون اسم") + " " + c.made);
@@ -348,10 +454,11 @@ window.LeasingExtra = function (A) {
     LeasingContract.preview(c, S.key, $("#lx-pre .lx-paper")).catch(function (e) { console.error(e); var p = $("#lx-pre .lx-paper"); if (p) p.innerHTML = '<p class="err">تعذّر عرض العقد. حاول مرة أخرى.</p>'; });
   }
 
-  /* ---------- all documents, and the archive (English, like the rest of the app) ---------- */
+  /* ---------- all documents, and the archive ---------- */
   var L = null;      /* { tab: all | missing | archive, q } */
   function openLib(tab) { L = { tab: tab || "all", q: "" }; drawLib(); }
-  function chipDocs(id, d, past) { return docsOf(d).map(function (x) { return btn("view", SLOT[x.slot][1], "", ' data-doc="' + x.id + '" data-unit="' + id + '"' + (past ? ' data-past="1"' : "")); }).join(""); }
+  function chipDocs(id, d, past) { return docsOf(d).map(function (x) { return btn("view", SLOT[x.slot][0], "", ' data-ar="1" data-doc="' + x.id + '" data-unit="' + id + '"' + (past ? ' data-past="1"' : "")); }).join(""); }
+  function taken(id, e) { var t = state.tenants[id]; return !!(t.cur || t.lease || (e.lease && state.units[id].status === "leased")); }
   function drawLib() {
     var q = L.q.trim().toLowerCase(), hit = function () { return !q || Array.prototype.join.call(arguments, " ").toLowerCase().indexOf(q) >= 0; }, h = "";
     if (L.tab === "archive") {
@@ -359,45 +466,64 @@ window.LeasingExtra = function (A) {
       A.ORDER.forEach(function (id) { state.tenants[id].past.forEach(function (e, i) { all.push({ id: id, e: e, i: i }); }); });
       all.sort(function (a, b) { return (a.e.at || "") < (b.e.at || "") ? 1 : -1; });
       h = all.filter(function (x) { return hit(state.units[x.id].label, x.e.d.name, x.e.name); }).map(function (x) {
-        var cs = ofTenant(x.e.d.tid), docs = chipDocs(x.id, x.e.d, 1), at = ' data-unit="' + x.id + '" data-i="' + x.i + '"', taken = !!state.tenants[x.id].cur;
-        return '<div class="lx-card"><div><b dir="auto">' + esc(x.e.d.name || x.e.name || "No name") + "</b><p>" + esc(state.units[x.id].label) + (x.e.status === "interest" ? ", was interested until " : ", left on ") + A.fmtDate(x.e.at) + "</p></div>" +
-          (docs ? '<span class="lbl">Documents</span><div class="lx-chips">' + docs + "</div>" : "") +
-          (cs.length ? '<span class="lbl">Contracts</span><div class="lx-chips">' + cs.map(function (c) { return btn("arcon", "Contract " + A.fmtDate(c.made + "T09:00:00Z"), "", ' data-c="' + c.id + '"'); }).join("") + "</div>" : "") +
-          '<div class="lx-acts">' + btn("ardet", "Details", "link", at) + btn("restore", "Restore", "link", at + (taken ? ' disabled title="This unit has a tenant now"' : "")) + btn("purge", "Delete for good", "link danger", at) + "</div>" +
-          (taken ? '<p class="hint">To restore, ' + esc(state.units[x.id].label) + " must have no tenant details.</p>" : "") + "</div>";
-      }).join("") || '<p class="sheet-sub">' + (q ? "Nothing in the archive matches." : "The archive is empty. Setting a unit to Free moves its tenant here.") + "</p>";
+        var cs = ofTenant(x.e.d.tid), docs = chipDocs(x.id, x.e.d, 1), at = ' data-unit="' + x.id + '" data-i="' + x.i + '"', no = taken(x.id, x.e), l = x.e.lease, left = x.e.at ? A.dayOf(x.e.at) : "";
+        var owe = l ? Rent.owing(l, left.slice(0, 7)).amount : 0, held = l ? Rent.deposit(l).held : 0;
+        return '<div class="lx-card"><div><b>' + esc(x.e.d.name || x.e.name || "بدون اسم") + "</b><p>" + place(x.id) + (x.e.status === "interest" ? "، كان مهتماً حتى " : "، غادر في ") + dmy(left) + "</p></div>" +
+          (owe || held > 0 ? '<p class="lx-miss">' + (owe ? "إيجار متأخر " + lt(A.NF3.format(owe)) + " د.ك" : "") + (owe && held > 0 ? "، " : "") + (held > 0 ? "تأمين لم يُرد " + lt(A.NF3.format(held)) + " د.ك" : "") + "</p>" : "") +
+          (docs ? '<span class="lbl">المستندات</span><div class="lx-chips">' + docs + "</div>" : "") +
+          (cs.length || l ? '<span class="lbl">العقود والحساب</span><div class="lx-chips">' + cs.map(function (c) { return btn("arcon", "عقد " + dmy(c.made), "", ' data-c="' + c.id + '"'); }).join("") + (l ? btn("r-acc", "الإيجار والتأمين", "", ' data-k="' + l.id + '"') : "") + "</div>" : "") +
+          '<div class="lx-acts">' + btn("ardet", "البيانات", "link", at) + btn("restore", "استرجاع", "link", at + (no ? " disabled" : "")) + btn("purge", "حذف نهائي", "link danger", at) + "</div>" +
+          (no ? '<p class="hint">للاسترجاع يجب ألا يكون للوحدة مستأجر حالي.</p>' : "") + "</div>";
+      }).join("") || '<p class="sheet-sub">' + (q ? "لا توجد نتيجة في الأرشيف." : "الأرشيف فارغ. عند تحويل الوحدة إلى Free ينتقل مستأجرها إلى هنا.") + "</p>";
     } else {
       h = A.byNumber().filter(function (id) { return state.units[id].status !== "free"; }).map(function (id) {
         var u = state.units[id], d = state.tenants[id].cur, m = docsMissing(d, d ? d.type : "person"), n = docsOf(d).length;
         if (L.tab === "missing" && !m.length) return "";
         if (!hit(u.label, u.name, d && d.name)) return "";
-        return '<div class="lx-unit"><div class="lx-who"><b>' + esc(u.label) + '</b><div><span dir="auto">' + esc(d && d.name || u.name || "Not named") + '</span><small class="' + (m.length ? "" : "ok") + '">' +
-          (m.length ? "Missing: " + m.map(function (x) { return x[1]; }).join(", ") : "Complete, " + A.plural(n, "file", "files")) + '</small></div></div><div class="lx-chips">' + chipDocs(id, d) + btn("libadd", n ? "Add or read" : "Add documents", "dash", ' data-unit="' + id + '"') + "</div></div>";
-      }).join("") || '<p class="sheet-sub">' + (q ? "No tenant matches." : L.tab === "missing" ? "No missing documents." : "No tenants yet.") + "</p>";
+        return '<div class="lx-unit"><div class="lx-who"><b>' + lt(u.label) + "</b><div><span>" + esc(A.nameOf(id) || "بدون اسم") + '</span><small class="' + (m.length ? "" : "ok") + '">' +
+          (m.length ? "ناقص: " + m.map(function (x) { return x[0]; }).join("، ") : "المستندات مكتملة") + '</small></div></div><div class="lx-chips">' + chipDocs(id, d) + btn("libadd", n ? "إضافة أو قراءة" : "إضافة مستندات", "dash", ' data-unit="' + id + '"') + "</div></div>";
+      }).join("") || '<p class="sheet-sub">' + (q ? "لا يوجد مستأجر بهذا الاسم." : L.tab === "missing" ? "لا توجد مستندات ناقصة." : "لا يوجد مستأجرون بعد.") + "</p>";
     }
     if (isOpen("lx-lib")) { $("#lx-lib .lx-list").innerHTML = h; document.querySelectorAll('#lx-lib [data-lx="tab"]').forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === L.tab)); }); return; }
-    open("lx-lib", 0, head("lx-lib", "Tenant documents", "Every document and past tenant, by unit") + '<div class="field"><label for="lx-q">Search by tenant or unit</label><input id="lx-q" type="search" autocomplete="off" dir="auto"></div>' +
-      '<div class="seg n3" role="group" aria-label="Show">' + [["all", "All"], ["missing", "Missing"], ["archive", "Archive"]].map(function (o) { return '<button type="button" data-lx="tab" data-v="' + o[0] + '" aria-pressed="' + (o[0] === L.tab) + '">' + o[1] + "</button>"; }).join("") + '</div><div class="lx-list">' + h + "</div>", function () { L = null; });
+    open("lx-lib", 1, head("lx-lib", "مستندات المستأجرين", "المستندات والمستأجرون السابقون حسب الوحدة", 1) + '<div class="field"><label for="lx-q">بحث باسم المستأجر أو رقم الوحدة</label><input id="lx-q" type="search" autocomplete="off" dir="auto"></div>' +
+      '<div class="seg n3" role="group" aria-label="العرض">' + [["all", "الكل"], ["missing", "الناقص"], ["archive", "الأرشيف"]].map(function (o) { return '<button type="button" data-lx="tab" data-v="' + o[0] + '" aria-pressed="' + (o[0] === L.tab) + '">' + o[1] + "</button>"; }).join("") + '</div><div class="lx-list">' + h + "</div>", function () { L = null; });
   }
-  /* an archived tenant's files and contracts go with it */
-  function purge(id, e) { return dropFiles(docsOf(e.d).map(function (x) { return x.id; })).then(function () { return dropContracts(ofTenant(e.d.tid).map(function (c) { return c.id; })); }); }
+  /* an archived tenant's files, contracts and payments go with it */
+  function purge(id, e) { return dropFiles(docsOf(e.d).map(function (x) { return x.id; })).then(function () { return dropContracts(ofTenant(e.d.tid).map(function (c) { return c.id; })); }).then(function () { return Rent.dropPays(Rent.ofLease(e.lease)); }); }
   function archivedContract(k) {
     var c = state.contracts[k];
     contractTool().then(function () {
       C = { id: c.unit, busy: "", err: "" };
       open("lx-con", 1, head("lx-con", "عقد الاستغلال", place(c.unit), 1) + '<div class="lx-card"><div><b>' + esc(c.d.name || "بدون اسم") + "</b><p>تاريخ العقد " + lt(LeasingContract.dmy(c.made)) + "</p></div><p>" + (c.rent == null ? "" : lt(LeasingContract.money(c.rent)) + " د.ك شهرياً") +
-        (c.start ? "، من " + lt(LeasingContract.dmy(c.start)) + " إلى " + lt(LeasingContract.dmy(c.end)) : "") + '</p></div><p class="err" role="alert" hidden></p><div class="big">' + btn("arget", "Word", "primary", ' data-fmt="word" data-c="' + k + '"') + btn("arget", "PDF", "primary", ' data-fmt="pdf" data-c="' + k + '"') + "</div>", function () { C = null; });
-    }).catch(function (e) { A.toast(offline(e) ? "No internet connection." : "Couldn't open the contract. Try again.", 4500); });
+        (c.start ? "، من " + lt(LeasingContract.dmy(c.start)) + " إلى " + lt(LeasingContract.dmy(c.end)) : "") + '</p></div><p class="err" role="alert" hidden></p><div class="big">' + btn("arget", "Word", "primary", ' data-fmt="word" data-c="' + k + '"') + btn("arget", "PDF", "primary", ' data-fmt="pdf" data-c="' + k + '"') + "</div>" + (c.file ? btn("viewsig", "عرض العقد الموقّع", "", ' data-c="' + k + '"') : ""), function () { C = null; });
+    }).catch(function (e) { A.toast(offline(e) ? "لا يوجد اتصال بالإنترنت." : "تعذّر فتح العقد. حاول مرة أخرى.", 4500); });
   }
 
   /* ---------- events ---------- */
+  function busy() { return !!(D && D.busy || C && C.busy || G && G.busy || Rent.busy()); }
   function onClick(e) {
     var s = e.target.classList && e.target.classList.contains("lx") ? e.target.id : "";
-    if (s) { if (!(D && D.busy) && !(C && C.busy)) close(s); return; }
+    if (s) { if (!busy()) close(s); return; }
     var b = e.target.closest("[data-lx]");
     if (!b || b.disabled) return;
     var a = b.dataset.lx, box = b.closest(".scrim"), unit = b.dataset.unit;
-    if (a === "close") { if (!(D && D.busy) && !(C && C.busy)) close(box.id); return; }
+    if (a === "close") { if (!busy()) close(box.id); return; }
+    if (a.indexOf("r-") === 0) { Rent.click(a, b); return; }
+    if (a === "copyfrom") { drawCopy(D.id); return; }
+    if (a === "copythis") { copyFrom(D.id, Number(b.dataset.i), b); return; }
+    var ck = b.dataset.c;
+    if (a === "share") { share(ck); return; }
+    if (a === "sent") { b.disabled = true; setStage(ck, { stage: "sent", sentAt: A.today() }, "سُجّل الإرسال").catch(stageFail); return; }
+    if (a === "unsent") { b.disabled = true; setStage(ck, { stage: "", sentAt: "" }, "أُلغي الإرسال").catch(stageFail); return; }
+    if (a === "unsign") { if (armed(b, "اضغط مرة أخرى للإلغاء")) { b.disabled = true; setStage(ck, { stage: "sent", signed: "" }, "أُلغي التوقيع. الوحدة ما زالت مؤجرة.").catch(stageFail); } return; }
+    if (a === "sign" || a === "sigcopy") {
+      var sc = state.contracts[ck];
+      if (a === "sign" && (!sc.start || sc.rent == null)) { C.err = "هذا العقد فيه فراغ في " + (!sc.start ? "تاريخ البداية" : "الإيجار") + ". أعدّ عقداً جديداً كاملاً أولاً."; drawContract(); $("#lx-con .err").scrollIntoView({ block: "center" }); return; }
+      G = { k: ck, copy: a === "sigcopy", date: A.today(), blob: null, busy: false, err: "" }; drawSign(); return;
+    }
+    if (a === "sigpick") { picker.click(); return; }
+    if (a === "signsave") { saveSigned(); return; }
+    if (a === "viewsig") { var vc = state.contracts[ck]; view(vc.unit, vc.file, true, true); return; }
     if (a === "type") { D.type = b.dataset.v; D.err = ""; drawDocs(); return; }
     if (a === "mode") { D.mode = b.dataset.v; drawDocs(); return; }
     if (a === "pick") { D.slot = b.dataset.slot; picker.click(); return; }
@@ -416,8 +542,8 @@ window.LeasingExtra = function (A) {
     if (a === "approve") { approve(b); return; }
     if (a === "newcon") { C.list = false; C.done = false; C.err = ""; drawContract(); $("#lx-con .sheet").scrollTop = 0; return; }
     if (a === "complete") {
-      var un = state.units[C.id], cd = state.tenants[C.id].cur, only = un.rent == null && cd && !A.progress(cd).miss.length;
-      shut(); if (only) $("#f-rent").focus(); else if (cd && fixedType(cd)) A.openForm(); else openDocs(A.current());
+      var un = state.units[C.id], cd = state.tenants[C.id].cur, only = (un.rent == null || !un.paci) && cd && !A.progress(cd).miss.length;
+      shut(); if (only) $(un.rent == null ? "#f-rent" : "#f-paci").focus(); else if (cd && fixedType(cd)) A.openForm(); else openDocs(A.current());
       return;
     }
     if (a === "preview") { preview(); return; }
@@ -430,10 +556,10 @@ window.LeasingExtra = function (A) {
     if (a === "arcon") { archivedContract(b.dataset.c); return; }
     if (a === "ardet") { shut(); A.openEditor(unit); A.openView(Number(b.dataset.i)); return; }
     if (a === "restore" || a === "purge") {
-      if (a === "purge" && !armed(b, "Tap again to delete for good")) return;
+      if (a === "purge" && !armed(b, "اضغط مرة أخرى للحذف النهائي")) return;
       b.disabled = true;
-      A.changePast(unit, Number(b.dataset.i), a === "restore").then(function () { if (L) drawLib(); A.toast(a === "restore" ? "Restored to " + state.units[unit].label : "Deleted for good"); })
-        .catch(function (e) { b.disabled = false; A.toast(offline(e) ? "No internet connection. Nothing was changed." : "Couldn't do that. Try again.", 4500); });
+      A.changePast(unit, Number(b.dataset.i), a === "restore").then(function () { if (L) drawLib(); A.toast(a === "restore" ? "تم الاسترجاع" : "تم الحذف نهائياً"); })
+        .catch(function (e) { b.disabled = false; A.toast(offline(e) ? "لا يوجد اتصال بالإنترنت. لم يتغيّر شيء." : "تعذّر ذلك. حاول مرة أخرى.", 4500); });
     }
   }
   $("#app").addEventListener("click", function (e) { if (e.target.closest(".lx")) { e.stopImmediatePropagation(); onClick(e); } });
@@ -442,15 +568,16 @@ window.LeasingExtra = function (A) {
     if (e.target.id === "ct-made" && C) { C.made = e.target.value || A.today(); drawContract(); }
     if (e.target.id === "ct-start" && C) { C.start = e.target.value; drawContract(); }
   });
+  Rent.kit({ open: open, close: close, isOpen: isOpen, head: head, btn: btn, seg: seg, armed: armed, place: place });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape" || !stack.length) return;
     e.preventDefault(); e.stopImmediatePropagation();
-    if (!(D && D.busy) && !(C && C.busy)) close(stack[stack.length - 1].id);
+    if (!busy()) close(stack[stack.length - 1].id);
   }, true);
 
   return {
     openDocs: openDocs, openContract: openContract, openLib: openLib, purge: purge, issued: issued, docsMissing: docsMissing,
     /* something changed on another device */
-    refresh: function () { if (L && isOpen("lx-lib")) drawLib(); if (D && !D.busy && stack.length === 1) drawDocs(); }
+    refresh: function () { if (L && isOpen("lx-lib")) drawLib(); if (D && !D.busy && stack.length === 1) drawDocs(); Rent.refresh(); }
   };
 };

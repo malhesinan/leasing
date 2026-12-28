@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-F/paHJWF+Y5Rg8hC3gxLw36f5SZSRxYQyiShxCR9oG8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://owrcahkigdriklkgvqha.supabase.co wss://owrcahkigdriklkgvqha.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-xMbKUjEVeDLA9fykg8yS/TKRAZB1faePbxA3UtXgKME='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://owrcahkigdriklkgvqha.supabase.co wss://owrcahkigdriklkgvqha.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shuwaikh Leasing Plan</title>
 <meta name="robots" content="noindex, nofollow">
@@ -57,7 +57,7 @@ button{font:inherit}
 .eyebrow{margin:0;font-family:var(--display);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--accent)}
 h1{margin:2px 0 4px;font-family:var(--display);font-weight:700;font-size:clamp(28px,6vw,40px);line-height:1.02;text-wrap:balance}
 .meta{margin:0;color:var(--muted);font-size:13.5px;max-width:62ch}
-.btn{font-weight:600;font-size:14px;border-radius:10px;padding:10px 14px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);cursor:pointer}
+.btn{font-weight:600;font-size:14px;border-radius:10px;padding:10px 14px;min-height:44px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);cursor:pointer}
 .btn:hover{border-color:var(--muted)}
 .btn.primary{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
 .btn[disabled]{opacity:.55;cursor:default}
@@ -67,10 +67,10 @@ h1{margin:2px 0 4px;font-family:var(--display);font-weight:700;font-size:clamp(2
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media (min-width:760px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .kpi{background:var(--sheet);border:1px solid var(--rule);border-top:4px solid var(--k,var(--rule));border-radius:12px;padding:11px 14px 13px;display:grid;gap:2px;align-content:start}
-.k-l{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600}
+.k-l{font-size:13px;color:var(--muted);font-weight:600}
 .k-v{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.08;font-variant-numeric:tabular-nums}
 .k-v small{font-family:var(--body);font-weight:500;font-size:13px;color:var(--muted)}
-.k-s{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.k-s{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .layout{display:grid;gap:18px}
 @media (min-width:900px){
   .layout{grid-template-columns:minmax(340px,480px) minmax(0,1fr);align-items:start}
@@ -79,7 +79,7 @@ h1{margin:2px 0 4px;font-family:var(--display);font-weight:700;font-size:clamp(2
 .tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:4px;gap:4px}
 .tab{border:0;background:transparent;color:var(--muted);border-radius:9px;padding:7px 10px;cursor:pointer;display:grid;text-align:center}
 .tab b{font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:.01em}
-.tab span{font-size:12px}
+.tab span{font-size:13px}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--sheet)}
 .plan-card{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:8px 4px 4px;margin-top:10px}
 .plan-scroll svg{display:block;width:100%;height:auto;max-height:78vh}
@@ -87,8 +87,8 @@ h1{margin:2px 0 4px;font-family:var(--display);font-weight:700;font-size:clamp(2
 .plan-card.zoom .plan-scroll svg{width:210%;max-height:none}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--muted);margin-top:10px;padding:0 4px}
 .legend .linkbtn{margin-left:auto}
-.linkbtn{border:0;background:none;color:var(--accent);font-weight:600;font-size:13px;cursor:pointer;padding:4px 2px}
-.tip{margin:6px 4px 0;font-size:12.5px;color:var(--muted)}
+.linkbtn{border:0;background:none;color:var(--accent);font-weight:600;font-size:13px;cursor:pointer;padding:4px 2px;min-height:44px}
+.tip{margin:6px 4px 0;font-size:13px;color:var(--muted)}
 .sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:6px;flex:none}
 .sw.free{background:var(--free-fill)}
 .sw.interest{background:repeating-linear-gradient(45deg,var(--int-hatch) 0 2px,var(--int-fill) 2px 6px)}
@@ -135,14 +135,14 @@ svg text{pointer-events:none}
 /* list */
 .list-col{display:grid;gap:12px;align-content:start}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{font-size:13.5px;font-weight:600;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;font-variant-numeric:tabular-nums}
+.chip{font-size:13.5px;font-weight:600;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer;font-variant-numeric:tabular-nums}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
 .list{display:grid;gap:12px}
 .group{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
 .group h2{margin:0;padding:11px 14px 9px;font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:.01em;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--rule)}
 .group h2{flex-wrap:wrap}
 .group h2 b{font-weight:700;white-space:nowrap}
-.group h2 span{font-family:var(--body);font-size:12.5px;font-weight:500;color:var(--muted)}
+.group h2 span{font-family:var(--body);font-size:13px;font-weight:500;color:var(--muted)}
 .row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:4px 44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:10px 14px 10px 0;cursor:pointer;border-top:1px solid var(--rule)}
 .group h2 + .row{border-top:0}
 .row:hover{background:var(--paper)}
@@ -154,9 +154,9 @@ svg text{pointer-events:none}
 .rmain{display:grid;min-width:0}
 .rname{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
 .rname.none{color:var(--muted);font-weight:500}
-.rsub{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rright{display:grid;justify-items:end;gap:3px}
-.pill{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--rule);color:var(--muted);white-space:nowrap}
+.rsub{font-size:13px;color:var(--muted)}
+.rright{display:grid;justify-items:end;gap:3px;align-content:center}
+.pill{font-size:13px;font-weight:600;padding:1px 9px;border-radius:999px;border:1px solid var(--rule);color:var(--muted);white-space:nowrap}
 .pill.interest{background:var(--int-fill);color:var(--int-ink);border-color:transparent}
 .pill.leased{background:var(--lease-fill);color:var(--lease-ink);border-color:transparent}
 .rrent{font-variant-numeric:tabular-nums;font-weight:600;font-size:14px;white-space:nowrap}
@@ -171,21 +171,21 @@ svg text{pointer-events:none}
 .sheet-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .sheet-head h2{margin:0;font-family:var(--display);font-size:30px;font-weight:700;line-height:1;outline:none}
 .sheet-head p{margin:4px 0 0;font-size:13px;color:var(--muted)}
-.x{border:1px solid var(--rule);background:var(--sheet);color:var(--ink);width:36px;height:36px;border-radius:10px;font-size:20px;line-height:1;cursor:pointer;flex:none}
+.x{border:1px solid var(--rule);background:var(--sheet);color:var(--ink);width:44px;height:44px;border-radius:10px;font-size:22px;line-height:1;cursor:pointer;flex:none}
 .field{display:grid;gap:5px;min-width:0}
-.field label,.lbl{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.field label,.lbl{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em}
 .field input,.field textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
 .field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
 .field textarea{min-height:64px;resize:vertical}
 .field[hidden]{display:none}
 .two{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
 .calc{margin:-6px 0 0;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:1.2em}
-.hint{margin:0;font-size:12px;color:var(--muted)}
+.hint{margin:0;font-size:13px;color:var(--muted)}
 .hint[hidden],.err[hidden]{display:none}
 .err{margin:0;font-size:13px;color:#b42318;font-weight:600}
 .seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-radius:11px;padding:3px;gap:3px;background:var(--paper)}
 .seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.seg label{display:flex;align-items:center;justify-content:center;gap:0;padding:9px 6px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);border:1px solid transparent}
+.seg label{display:flex;align-items:center;justify-content:center;gap:0;padding:9px 6px;min-height:44px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);border:1px solid transparent}
 .seg input:focus-visible + label{outline:2px solid var(--accent);outline-offset:1px}
 #st-free:checked + label{background:var(--sheet);border-color:var(--ink)}
 #st-interest:checked + label{background:var(--int-fill);color:var(--int-ink);border-color:var(--int-hatch)}
@@ -214,7 +214,7 @@ svg text{pointer-events:none}
 .set-row{display:flex;gap:10px;flex-wrap:wrap}
 .foot{display:grid;gap:4px;border-top:1px solid var(--rule);padding-top:14px;font-size:13px;color:var(--muted)}
 .foot p{margin:0}
-.foot .ver{font-size:12px}
+.foot .ver{font-size:13px}
 .boot{position:fixed;inset:0;z-index:50;background:var(--paper);display:grid;place-items:center;padding:24px;text-align:center}
 .boot[hidden]{display:none}
 .boot>div{display:grid;gap:12px;justify-items:center;max-width:420px}
@@ -224,7 +224,7 @@ svg text{pointer-events:none}
 .boot .btn[hidden]{display:none}
 /* ---- tenant details (1.1.0): row in the unit sheet, Arabic form and saved view ---- */
 .chip.warn:not([aria-pressed="true"]){color:var(--int-ink)}
-.rdet{font-size:12.5px;font-weight:600;color:var(--int-ink)}
+.rdet{font-size:13px;font-weight:600;color:var(--int-ink)}
 .rdet.ok{color:var(--lease-ink)}
 .td-box{display:grid;gap:10px}
 .td-box[hidden],.td-row[hidden],.td-past[hidden],.sheet [hidden]{display:none}
@@ -241,7 +241,7 @@ svg text{pointer-events:none}
 .bar i{display:block;height:6px;border-radius:3px;background:var(--lease-ink)}
 .past-row{all:unset;box-sizing:border-box;width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 2px;border-top:1px solid var(--rule);cursor:pointer;font-size:14px}
 .past-row span:first-child{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.past-row span:last-child{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.past-row span:last-child{color:var(--muted);font-size:13px;white-space:nowrap}
 #tn-scrim,#tv-scrim{z-index:42}
 .ar{font-family:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;gap:18px;text-align:right}
 .ar .sheet-head h2{font-family:inherit;font-size:24px;line-height:1.25}
@@ -251,7 +251,7 @@ svg text{pointer-events:none}
 .ar input[dir="ltr"]{text-align:left}
 .ar input[type="date"]{-webkit-appearance:none;appearance:none;text-align:left}
 .ar input[type="date"]::-webkit-date-and-time-value{text-align:left}
-.ar .bad{margin:0;font-size:12.5px;font-weight:600;color:var(--int-ink)}
+.ar .bad{margin:0;font-size:13px;font-weight:600;color:var(--int-ink)}
 .ar .two{grid-template-columns:1fr 1.35fr}
 .ar .two.one{grid-template-columns:1fr}
 .prog{display:grid;gap:6px}
@@ -298,7 +298,7 @@ svg text{pointer-events:none}
 .lx-pages{display:grid;gap:10px;background:var(--paper);border-radius:10px;padding:8px;min-height:180px;align-content:start}
 .lx-pages canvas{display:block;width:100%;height:auto;border-radius:4px}
 .lx-src{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.lx-src>span:last-child{font-size:12px;color:var(--muted)}
+.lx-src>span:last-child{font-size:13px;color:var(--muted)}
 .field.warn input{border:2px solid var(--int-hatch)}
 .lx-tpl{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:12px;padding:12px 14px}
 .lx-tpl div{display:grid}
@@ -306,7 +306,7 @@ svg text{pointer-events:none}
 .lx-miss p{margin:0;font-size:14px}
 .lx-end{min-height:46px;display:flex;align-items:center;font-size:16px}
 .tv-list dd small{display:block;font-weight:400;font-size:13.5px}
-.tv-list dd em{font-style:normal;font-size:12.5px;color:var(--int-ink)}
+.tv-list dd em{font-style:normal;font-size:13px;color:var(--int-ink)}
 .lx-card{border:1px solid var(--rule);border-radius:12px;padding:13px 14px;display:grid;gap:9px}
 .lx-card p{margin:0;font-size:13.5px;color:var(--muted)}
 .lx-card>p{color:var(--ink);font-size:14.5px}
@@ -330,6 +330,57 @@ svg text{pointer-events:none}
 .lx mark{background:#d8e6fa;color:#000;border-radius:3px;padding:0 2px}
 .sheet input[type="search"]{-webkit-appearance:none;appearance:none}
 @media (min-width:900px){#lx-con .sheet,#lx-pre .sheet,#lx-view .sheet{max-width:640px}#lx-pre .lx-paper{padding:44px 52px}#lx-pre .lx-paper .lc{font-size:16px}}
+/* ---- 1.3.0: rent and deposits, lease dates, plan or list on a phone, buttons that stay in view ---- */
+.rdet.bad,.td-sub b.bad{color:var(--danger)}
+.views{display:none}
+@media (max-width:899px){
+  .views{display:grid;grid-template-columns:1fr 1fr;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:4px;gap:4px}
+  .layout[data-view="plan"] .list-col,.layout[data-view="list"] .plan-col{display:none}
+}
+.views button{all:unset;box-sizing:border-box;min-height:44px;display:grid;place-items:center;border-radius:9px;font-weight:600;font-size:15px;color:var(--muted);cursor:pointer}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+.views button:focus-visible,.r-open:focus-visible,.r-pay:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stick{position:sticky;bottom:0;z-index:2;display:grid;gap:10px;background:var(--sheet);border-top:1px solid var(--rule);margin:0 -18px;padding:12px 18px calc(14px + env(safe-area-inset-bottom))}
+.sheet:has(>.stick){padding-bottom:0}
+.field select{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;min-height:46px;width:100%;min-width:0}
+.field select:focus{outline:2px solid var(--accent);border-color:transparent}
+.field input[disabled]{color:var(--ink);opacity:1;-webkit-text-fill-color:var(--ink);background:transparent}
+.note{margin:0;border-radius:10px;padding:11px 14px;font-size:14px;background:var(--int-fill);color:var(--int-ink)}
+.ar .two.even{grid-template-columns:1fr 1fr}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.tag{flex:none;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;border:1px solid var(--rule);color:var(--muted);white-space:nowrap}
+.tag.ok{background:var(--lease-fill);color:var(--lease-ink);border-color:transparent}
+.tag.warn{background:var(--int-fill);color:var(--int-ink);border-color:transparent}
+.tag.bad{border-color:var(--danger);color:var(--danger)}
+.lx-cardtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.lx-card>p.sub{font-size:13.5px;color:var(--muted)}
+.lx-tpl.col{display:grid;gap:4px}
+.lx-doc.add.solid{border:1px solid var(--rule)}
+p.lx-miss{display:block}
+p.lx-miss>b,p.lx-miss>span{display:block}
+.lx-miss>span{font-size:14px}
+.r-nav{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;text-align:center}
+.r-nav b{font-size:18px}
+.r-nav .btn{font-size:22px;line-height:1;padding:0}
+.r-fig{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.r-fig div{background:var(--paper);border-radius:10px;padding:9px 10px;display:grid;gap:1px}
+.r-fig dt{font-size:13px;color:var(--muted)}
+.r-fig dd{margin:0;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.r-row{display:grid;gap:8px;border-top:1px solid var(--rule);padding-top:10px}
+.r-open{all:unset;box-sizing:border-box;width:100%;min-height:48px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.r-open>b{font-family:var(--display);font-size:20px;min-width:36px}
+.r-open>span:not(.tag){flex:1;min-width:0;display:grid}
+.r-open strong{font-weight:600;overflow-wrap:anywhere;text-align:right}
+.r-open small{font-size:13.5px;color:var(--muted)}
+.r-open small.bad{color:var(--danger);font-weight:600}
+.r-month{border-top:1px solid var(--rule);padding-top:10px;display:grid;gap:4px}
+.r-month>div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.r-month p{margin:0;font-size:14px;color:var(--muted)}
+.r-pay{all:unset;box-sizing:border-box;width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--paper);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14.5px}
+.r-pay b{font-weight:600;white-space:nowrap}
+.labels{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+details.set-more summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--accent);cursor:pointer}
+@media (min-width:900px){#lx-rent .sheet,#lx-acc .sheet,#lx-lib .sheet{max-width:600px}}
 </style>
 </head>
 <body>
@@ -343,12 +394,13 @@ svg text{pointer-events:none}
   </div>
 </div>
 <script src="meshari-auth.js"></script>
-<script src="leasing-extra.js?v=1.2.2"></script>
+<script src="leasing-rent.js?v=1.3.0"></script>
+<script src="leasing-extra.js?v=1.3.0"></script>
 <script>
 (function () {
   "use strict";
 
-  var VERSION = "1.2.2", TBL = "leasing_records", KIND = "units", TKIND = "tenants", CKIND = "contracts", TZ = "Asia/Kuwait";
+  var VERSION = "1.3.0", TBL = "leasing_records", KIND = "units", TKIND = "tenants", CKIND = "contracts", PKIND = "payments", TZ = "Asia/Kuwait";
 
   /* ---------- Geometry, in cm, oriented as the PDF: Street 35 on the left, Street 20 at the bottom ---------- */
   function R(x0, y0, x1, y1) { return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; }
@@ -411,13 +463,14 @@ svg text{pointer-events:none}
       name: (u.name || "").toString(),
       rent: u.rent === undefined ? null : num(u.rent),
       area: (u.area === undefined) ? GEO[id].area : num(u.area),
+      paci: (u.paci || "").toString(),      /* the unit's own 8-digit PACI number, written in the contract */
       notes: (u.notes || "").toString(),
       updated: u.updated || null
     };
   }
-  var state = { units: {}, tenants: {}, contracts: {} };
-  ORDER.forEach(function (id) { state.units[id] = normUnit(id, null); state.tenants[id] = normTenant(null); });
-
+  var state = { units: {}, tenants: {}, contracts: {}, pays: {}, app: {} };      /* pays: payments; app: settings row "app" { rentFrom } */
+  function newId(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  var RENT = null;
   /* Tenant details: their own row per unit (kind "tenants", same id as the unit): the current details and the past ones.
      Kept apart from the unit's row so that saving a unit (even from an older open version) never touches them. */
   var TYPES = { person: "فرد", firm: "مؤسسة فردية", company: "شركة" };
@@ -442,8 +495,9 @@ svg text{pointer-events:none}
       cur: normDetails(t.cur),
       past: (Array.isArray(t.past) ? t.past : []).map(function (e) {
         var d = normDetails(e && e.d);
-        return d && { d: d, at: e.at || null, status: e.status === "interest" ? "interest" : "leased", name: (e.name || "").toString(), rent: num(e.rent) };
+        return d && { d: d, at: e.at || null, status: e.status === "interest" ? "interest" : "leased", name: (e.name || "").toString(), rent: num(e.rent), lease: RENT.norm(e.lease) };
       }).filter(Boolean),
+      lease: RENT.norm(t.lease),
       updated: t.updated || null
     };
   }
@@ -471,17 +525,20 @@ svg text{pointer-events:none}
     var d = state.tenants[id].cur;
     return !d || progress(d).miss.length > 0;
   }
-  function shows(id, f) { return f === "all" || (f === "missing" ? missing(id) : state.units[id].status === f); }
+  function shows(id, f) { return f === "all" || (f === "missing" ? missing(id) : f === "ending" ? RENT.ending(id) : f === "late" ? RENT.late(id) > 0 : state.units[id].status === f); }
+  /* the official name from the tenant details, once there is one */
+  function nameOf(id) { var u = state.units[id], d = state.tenants[id].cur; return u.status === "free" ? "" : d && d.name || u.name; }
   var S = { sb: null, uid: null, key: "" }, X = null;
 
   /* View settings only (floor and filter); no plan data is kept on the device. */
-  var ui = { floor: "ground", filter: "all", sel: null, zoom: false };
+  var ui = { floor: "ground", filter: "all", view: "plan", sel: null, zoom: false };
   try {
     var saved = JSON.parse(localStorage.getItem("leasing-ui") || "{}");
     if (saved.floor === "basement") ui.floor = "basement";
     if (STATUS[saved.filter] || saved.filter === "missing") ui.filter = saved.filter;
+    if (saved.view === "list") ui.view = "list";
   } catch (e) { /* storage unavailable */ }
-  function saveUi() { try { localStorage.setItem("leasing-ui", JSON.stringify({ floor: ui.floor, filter: ui.filter })); } catch (e) { /* ignore */ } }
+  function saveUi() { try { localStorage.setItem("leasing-ui", JSON.stringify({ floor: ui.floor, filter: ui.filter, view: ui.view })); } catch (e) { /* ignore */ } }
 
   /* ---------- Helpers ---------- */
   var NF = new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 });
@@ -563,17 +620,18 @@ svg text{pointer-events:none}
         '<p class="eyebrow">Shuwaikh Industrial</p>' +
         '<h1>Shops and basement leasing plan</h1>' +
         '<p class="meta" id="meta"></p>' +
-      '</div><div class="top-actions"><button class="btn" id="docs" type="button">Documents</button><button class="btn" id="copy" type="button">Copy table</button></div>' +
+      '</div><div class="top-actions"><button class="btn" id="rent" type="button">Rent</button><button class="btn" id="docs" type="button">Documents</button><button class="btn" id="copy" type="button">Copy table</button></div>' +
         '<button class="btn gear" id="settings" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9.6 5L9.9 2.2L14.1 2.2L14.4 5L15.3 5.4L17.4 3.6L20.4 6.6L18.6 8.7L19 9.6L21.8 9.9L21.8 14.1L19 14.4L18.6 15.3L20.4 17.4L17.4 20.4L15.3 18.6L14.4 19L14.1 21.8L9.9 21.8L9.6 19L8.7 18.6L6.6 20.4L3.6 17.4L5.4 15.3L5 14.4L2.2 14.1L2.2 9.9L5 9.6L5.4 8.7L3.6 6.6L6.6 3.6L8.7 5.4Z"/><circle cx="12" cy="12" r="3.1"/></svg></button></header>' +
       '<div class="banner" id="banner" hidden></div>' +
       '<section class="kpis" id="kpis" aria-label="Summary"></section>' +
-      '<div class="layout">' +
+      '<div class="views" role="group" aria-label="Show"><button type="button" data-view="plan">Plan</button><button type="button" data-view="list">List</button></div>' +
+      '<div class="layout" id="layout">' +
         '<section class="plan-col" aria-label="Floor plan">' +
           '<div class="tabs" role="tablist" id="tabs" aria-label="Floor"></div>' +
           '<div class="plan-card" id="plan-card"><div class="plan-scroll" id="plan"></div></div>' +
           '<div class="legend"><span><i class="sw free"></i>Free</span><span><i class="sw interest"></i>Interest</span><span><i class="sw leased"></i>Leased</span>' +
           '<button class="linkbtn" id="zoom" type="button" aria-pressed="false">Enlarge plan</button></div>' +
-          '<p class="tip">Tap a unit on the plan or in the list to update it.</p>' +
+          '<p class="tip">Tap a unit to update it.</p>' +
         '</section>' +
         '<section class="list-col" aria-label="Units">' +
           '<div class="chips" id="chips" role="group" aria-label="Filter by availability"></div>' +
@@ -593,9 +651,10 @@ svg text{pointer-events:none}
             '<input type="radio" name="status" id="st-leased" value="leased"><label for="st-leased">Leased</label>' +
           '</div></div>' +
         '<div class="field" id="name-field"><label for="f-name" id="f-name-lbl">Tenant</label>' +
-          '<input id="f-name" type="text" dir="auto" autocomplete="off"></div>' +
+          '<input id="f-name" type="text" dir="auto" autocomplete="off"><p class="hint" id="name-hint" hidden>Official name, from the tenant details.</p></div>' +
         '<button type="button" class="td-row" id="td-row"></button>' +
         '<button type="button" class="td-row" id="con-row"></button>' +
+        '<button type="button" class="td-row" id="rent-row"></button>' +
         '<div class="two">' +
           '<div class="field"><label for="f-rent" id="f-rent-lbl">Rent, KD per month</label>' +
             '<input id="f-rent" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 450.000"></div>' +
@@ -603,16 +662,15 @@ svg text{pointer-events:none}
             '<input id="f-area" type="text" inputmode="decimal" autocomplete="off"></div>' +
         '</div>' +
         '<p class="calc" id="calc"></p>' +
+        '<div class="field" id="from-field" hidden><label for="f-from">New rent starts from</label><select id="f-from"></select></div>' +
         '<p class="hint" id="area-hint" hidden></p>' +
-        '<p class="err" id="err" role="alert" hidden></p>' +
+        '<div class="field"><label for="f-paci">PACI number (<bdi lang="ar">الرقم الآلي</bdi>)</label><input id="f-paci" type="text" inputmode="numeric" autocomplete="off" maxlength="14"><p class="hint">8 digits, from the plate on the unit. It is written in the contract.</p></div>' +
         '<div class="field"><label for="f-notes">Notes</label>' +
-          '<textarea id="f-notes" dir="auto" rows="2" placeholder="Phone, lease dates, terms"></textarea></div>' +
-        '<div class="field"><label for="f-label">Unit label on the plan</label>' +
-          '<input id="f-label" type="text" autocomplete="off" maxlength="12"></div>' +
+          '<textarea id="f-notes" dir="auto" rows="2" placeholder="Anything else to remember"></textarea></div>' +
         '<div class="td-past" id="td-past" hidden></div>' +
-        '<div class="sheet-foot"><p class="hint" id="ed-changed"></p><div class="actions">' +
+        '<div class="stick"><p class="note" id="free-note" hidden></p><p class="err" id="err" role="alert" hidden></p><div class="sheet-foot"><p class="hint" id="ed-changed"></p><div class="actions">' +
           '<button type="button" class="btn" id="ed-cancel">Cancel</button>' +
-          '<button type="submit" class="btn primary" id="ed-save">Save</button></div></div>' +
+          '<button type="submit" class="btn primary" id="ed-save">Save</button></div></div></div>' +
       '</form>' +
     '</div>' +
     '<div class="scrim" id="tn-scrim" hidden>' +
@@ -650,15 +708,15 @@ svg text{pointer-events:none}
         '<div class="ar-sec"><h3>النشاط والعقد</h3>' +
           '<div class="field"><label for="tn-act">النشاط بدقة، مطابقاً للرخصة التجارية</label><textarea id="tn-act" dir="auto" rows="2"></textarea></div>' +
           '<div class="field"><label for="tn-date">تاريخ بداية العقد المطلوب</label><input id="tn-date" type="date"></div></div>' +
-        '<p class="err" id="tn-err" role="alert" hidden></p>' +
-        '<div class="big"><button type="submit" class="btn primary" id="tn-save">حفظ</button><button type="button" class="btn" id="tn-cancel">إلغاء</button></div>' +
+        '<div class="stick"><p class="err" id="tn-err" role="alert" hidden></p>' +
+        '<div class="big"><button type="submit" class="btn primary" id="tn-save">حفظ</button><button type="button" class="btn" id="tn-cancel">إلغاء</button></div></div>' +
       '</form>' +
     '</div>' +
     '<div class="scrim" id="tv-scrim" hidden>' +
       '<div class="sheet ar" id="tv-sheet" dir="rtl" lang="ar" role="dialog" aria-modal="true" aria-labelledby="tv-title">' +
         '<div class="sheet-head"><div><h2 id="tv-title" tabindex="-1">بيانات المستأجر</h2><p class="tn-unit"></p></div>' +
           '<button type="button" class="x" id="tv-close" aria-label="إغلاق">×</button></div>' +
-        '<p class="tv-note" id="tv-note"></p>' +
+        '<p class="tv-note" id="tv-note"></p><div id="tv-call"></div>' +
         '<dl class="tv-list" id="tv-list"></dl>' +
         '<button type="button" class="td-row docs-row" data-docs></button>' +
         '<p class="err" id="tv-err" role="alert" hidden></p>' +
@@ -670,6 +728,9 @@ svg text{pointer-events:none}
       '<div class="sheet" id="set-sheet" role="dialog" aria-modal="true" aria-labelledby="set-title">' +
         '<div class="sheet-head"><div><h2 id="set-title" tabindex="-1">Settings</h2></div>' +
           '<button type="button" class="x" id="set-close" aria-label="Close">×</button></div>' +
+        '<div class="set-sec"><h3>Rent tracking</h3><div class="field"><label for="set-from">First month to track</label><select id="set-from"></select></div></div>' +
+        '<div class="set-sec"><h3>Shop numbers</h3><p class="sheet-sub">The number on the plan and in the contract. G05 is written as 5 in the contract.</p><details class="set-more"><summary>Change numbers</summary><div class="labels" id="set-labels"></div></details></div>' +
+        '<p class="err" id="set-err" role="alert" hidden></p><div class="set-row"><button type="button" class="btn primary" id="set-save">Save settings</button></div>' +
         '<div class="set-sec"><h3>This device</h3>' +
           '<p class="sheet-sub">A new device asks for your email and password once. After that it opens without a password.</p>' +
           '<div class="set-row"><button type="button" class="btn" id="set-devs">Devices</button>' +
@@ -681,15 +742,16 @@ svg text{pointer-events:none}
   /* ---------- Render: summary ---------- */
   function renderMeta() {
     var lc = lastChange();
-    $("#meta").textContent = "14 shops on the ground floor, the basement to a single tenant. " +
+    $("#meta").textContent =
       (lc ? "Last change " + fmtDate(lc) + "." : "No changes saved yet.");
   }
   function renderKpis() {
     var s = stats();
-    var pctArea = s.total.area ? Math.round(s.leased.area / s.total.area * 100) : 0;
+    var full = s.leased.rent + s.interest.rent + s.free.rent, soon = ORDER.filter(RENT.ending).length, owed = 0;
+    ORDER.forEach(function (id) { owed += RENT.late(id); });
     var tiles = [
-      { k: "var(--lease-ink)", l: "Leased", v: s.leased.n + ' <small>of ' + s.total.n + ' spaces</small>', s: pctArea + "% of lettable area" },
-      { k: "var(--accent)", l: "Contract rent", v: "<small>KD</small> " + NF3.format(s.leased.rent), s: "per month \u00b7 " + kd(s.leased.rent * 12) + " a year" },
+      { k: "var(--lease-ink)", l: "Leased", v: s.leased.n + ' <small>of ' + s.total.n + ' spaces</small>', s: soon ? plural(soon, "contract ends", "contracts end") + " soon" : owed ? kd(owed) + " rent late" : "No contract ending soon" },
+      { k: "var(--accent)", l: "Rent per month", v: "<small>KD</small> " + NF3.format(s.leased.rent), s: full ? Math.round(s.leased.rent / full * 100) + "% of " + kd(full) + " if all leased" : "No rents set" },
       { k: "var(--int-hatch)", l: "Interest", v: s.interest.n + ' <small>' + (s.interest.n === 1 ? "space" : "spaces") + '</small>',
         s: s.interest.priced ? kd(s.interest.rent) + " / month proposed" : "No proposed rent yet" },
       { k: "var(--rule)", l: "Free", v: s.free.n + ' <small>' + (s.free.n === 1 ? "space" : "spaces") + '</small>',
@@ -709,9 +771,10 @@ svg text{pointer-events:none}
   function renderChips() {
     var s = stats();
     var defs = [["all", "All", s.total.n], ["free", "Free", s.free.n], ["interest", "Interest", s.interest.n], ["leased", "Leased", s.leased.n],
-      ["missing", "Details missing", ORDER.filter(missing).length]];
+      ["late", "Rent late", ORDER.filter(function (id) { return RENT.late(id) > 0; }).length], ["ending", "Ending soon", ORDER.filter(RENT.ending).length], ["missing", "Details missing", ORDER.filter(missing).length]]
+      .filter(function (d) { return d[2] || d[0] === ui.filter || (d[0] !== "late" && d[0] !== "ending"); });
     $("#chips").innerHTML = defs.map(function (d) {
-      return '<button class="chip' + (d[0] === "missing" ? " warn" : "") + '" type="button" data-filter="' + d[0] + '" aria-pressed="' + (ui.filter === d[0]) + '">' + d[1] + " " + d[2] + "</button>";
+      return '<button class="chip' + (/^(missing|late|ending)$/.test(d[0]) ? " warn" : "") + '" type="button" data-filter="' + d[0] + '" aria-pressed="' + (ui.filter === d[0]) + '">' + d[1] + " " + d[2] + "</button>";
     }).join("");
   }
 
@@ -725,8 +788,8 @@ svg text{pointer-events:none}
   function labelLines(id, w, fi, fs, allowWrap) {
     var u = state.units[id], lines = [{ cls: "t-id", size: fi, text: u.label }];
     var maxc = Math.max(4, Math.floor(w / (fs * 0.56)));
-    if (u.status !== "free" && u.name) {
-      wrapText(u.name, maxc, allowWrap ? 2 : 1).forEach(function (t) { lines.push({ cls: "t-nm", size: fs, text: t }); });
+    if (nameOf(id)) {
+      wrapText(nameOf(id), maxc, allowWrap ? 2 : 1).forEach(function (t) { lines.push({ cls: "t-nm", size: fs, text: t }); });
     }
     if (u.status === "free") lines.push({ cls: "t-rt", size: fs, text: u.rent != null ? "Ask " + kdPlan(u.rent) : "Free" });
     else if (u.rent != null) lines.push({ cls: "t-rt", size: fs, text: kdPlan(u.rent) });
@@ -755,7 +818,7 @@ svg text{pointer-events:none}
   function unitSvg(id) {
     var g = GEO[id], u = state.units[id], p = pts(g.pts);
     var dim = !shows(id, ui.filter);
-    var aria = u.label + ", " + STATUS[u.status] + (u.name && u.status !== "free" ? ", " + u.name : "") + (u.rent != null ? ", " + kd(u.rent) + " per month" : "");
+    var aria = u.label + ", " + STATUS[u.status] + (nameOf(id) ? ", " + nameOf(id) : "") + (u.rent != null ? ", " + kd(u.rent) + " per month" : "");
     return '<g class="u ' + u.status + (dim ? " dim" : "") + '" data-id="' + id + '" tabindex="0" role="button" aria-label="' + esc(aria) + '">' +
       '<polygon class="base" points="' + p + '"/>' +
       (u.status === "interest" ? '<polygon class="hatch" points="' + p + '"/>' : "") +
@@ -819,15 +882,31 @@ svg text{pointer-events:none}
     var p = progress(d);
     return p.miss.length ? '<span class="rdet">' + (p.miss.length === 1 ? missText(p) : p.done + " of " + p.total + " details") + "</span>" : '<span class="rdet ok">Details complete</span>';
   }
+  var SHORT = {}; SHORT[S35] = "Street 35"; SHORT[S20] = "Street 20"; SHORT[INNER] = "Inner row"; SHORT[BACK] = "Back row"; SHORT[GEO.G07.where] = "Corner of 35 and 20"; SHORT[GEO.B01.where] = "Whole basement";
+  /* one line about the lease or the contract, the most urgent first */
+  function leaseLine(id) {
+    var u = state.units[id], out = "";
+    if (u.status === "leased") {
+      var owe = RENT.late(id), t = RENT.term(RENT.leaseOf(id));
+      if (owe) out += '<span class="rdet bad">Rent late: ' + kd(owe) + "</span>";
+      if (t) out += t.st === "leaving" ? '<span class="rdet">Leaving on ' + day(t.end) + "</span>" : t.st === "soon" ? '<span class="rdet">Ends ' + day(t.end) + ", notice by " + day(t.by) + "</span>" : '<span class="rsub">Ends ' + day(t.end) + (t.st === "renews" ? ", then renews" : "") + "</span>";
+    } else if (u.status === "interest") {
+      var d = state.tenants[id].cur, c = d && d.tid && X.issued(id).filter(function (x) { return x.tid === d.tid; })[0];
+      if (c) out = '<span class="rdet ok">' + (c.stage === "signed" ? "Contract signed" : c.stage === "sent" ? "Contract sent " + day(c.sentAt) : "Contract ready to send") + "</span>";
+    }
+    return out;
+  }
+  function day(iso) { return fmtDate(iso + "T09:00:00Z"); }
   function rowHtml(id) {
-    var u = state.units[id], g = GEO[id];
-    var nm = u.status === "free" ? "Available" : (u.name || (u.status === "interest" ? "Prospect not named" : "Tenant not named"));
-    var rent = u.rent != null ? kd(u.rent) + (u.status === "free" ? " ask" : "") : "No rent set";
+    var u = state.units[id], g = GEO[id], free = u.status === "free", at = SHORT[g.where] || g.where, area = u.area != null ? NF.format(u.area) + " m²" : "";
+    var nm = free ? at : nameOf(id) || (u.status === "interest" ? "Prospect not named" : "Tenant not named");
+    var rent = u.rent != null ? kd(u.rent) : "No rent set", line = leaseLine(id), det = detailsLine(id);
+    if (line && / ok"/.test(det)) det = "";
     return '<button class="row" type="button" data-id="' + id + '">' +
       '<span class="stripe ' + u.status + '"></span>' +
       '<span class="rid">' + esc(u.label) + "</span>" +
-      '<span class="rmain"><span class="rname' + (u.status === "free" || !u.name ? " none" : "") + '" dir="auto">' + esc(nm) + "</span>" +
-      '<span class="rsub">' + esc(g.where) + (u.area != null ? " · " + NF.format(u.area) + " m²" : "") + "</span>" + detailsLine(id) + "</span>" +
+      '<span class="rmain"><span class="rname' + (free || !nameOf(id) ? " none" : "") + '" dir="auto">' + esc(nm) + "</span>" +
+      '<span class="rsub">' + esc(free ? area : at + (area ? " · " + area : "")) + "</span>" + line + det + "</span>" +
       '<span class="rright"><span class="pill ' + u.status + '">' + STATUS[u.status] + '</span><span class="rrent' + (u.rent == null ? " none" : "") + '">' + rent + "</span></span>" +
       "</button>";
   }
@@ -839,13 +918,14 @@ svg text{pointer-events:none}
       var rent = 0;
       all.forEach(function (id) { var u = state.units[id]; if (u.status === "leased" && u.rent != null) rent += u.rent; });
       html += '<div class="group"><h2><b>' + FLOOR[f] + "</b><span>" + (f === "ground" ? plural(all.length, "shop", "shops") : "Single tenant") + " · " + kd(rent) + " / month leased</span></h2>";
-      html += ids.length ? ids.map(rowHtml).join("") : '<p class="empty-note">' + (ui.filter === "missing" ? "No missing tenant details" : "No " + STATUS[ui.filter].toLowerCase() + " units") + " on this floor.</p>";
+      html += ids.length ? ids.map(rowHtml).join("") : '<p class="empty-note">' + ({ missing: "No missing tenant details", late: "No late rent", ending: "No contract ending soon" }[ui.filter] || "No " + (STATUS[ui.filter] || "").toLowerCase() + " units") + " on this floor.</p>";
       html += "</div>";
     });
     $("#list").innerHTML = html;
   }
 
-  function renderAll() { renderMeta(); renderKpis(); renderTabs(); renderPlan(); renderChips(); renderList(); if (X) X.refresh(); }
+  function renderView() { $("#layout").dataset.view = ui.view; document.querySelectorAll(".views button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === ui.view)); }); }
+  function renderAll() { renderMeta(); renderView(); renderKpis(); renderTabs(); renderPlan(); renderChips(); renderList(); if (X) X.refresh(); }
 
   /* ---------- Messages ---------- */
   var toastTimer = null;
@@ -886,8 +966,24 @@ svg text{pointer-events:none}
       if (a.ok && a.val) out = "KD " + NF3.format(r.val / a.val) + " per m² · " + out;
     }
     $("#calc").textContent = out;
+    if (!current) return;
+    var u = state.units[current], t = state.tenants[current], l = RENT.leaseOf(current), named = !!(t.cur && t.cur.name);
+    $("#f-name").disabled = named; $("#name-hint").hidden = !named;
+    /* a new rent for a tenant already there: from which month */
+    var ask = !!l && st === "leased" && r.ok && r.val !== u.rent && u.rent != null;
+    if (ask && $("#from-field").hidden) {
+      var a0 = RENT.first(l) || RENT.from(), now = RENT.later(RENT.thisMonth(), a0), o = [], m = a0, top = RENT.addMonths(now, 14);
+      while (m <= top) { o.push(m); m = RENT.addMonths(m, 1); }
+      $("#f-from").innerHTML = o.map(function (q) { return '<option value="' + q + '"' + (q === now ? " selected" : "") + ">" + monthName(q) + "</option>"; }).join("");
+    }
+    $("#from-field").hidden = !ask;
+    var gone = st === "free" && u.status !== "free" && (t.cur || l), owe = l ? RENT.owing(l).amount : 0, held = l ? RENT.deposit(l).held : 0;
+    $("#free-note").hidden = !gone;
+    if (gone) $("#free-note").textContent = "Saving moves " + (nameOf(current) || "this tenant") + " to the archive, with all documents, contracts and payments." + (owe ? " Late rent: " + kd(owe) + "." : "") + (held > 0 ? " Deposit you hold: " + kd(held) + "." : "") + " You can restore it from Documents.";
     renderDetailsRow();
   }
+  function monthName(ym) { return new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(ym + "-01T00:00:00Z")); }
+  var CHEV = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3l6 6-6 6"/></svg>';
   function renderDetailsRow() {
     if (!current) return;
     var t = state.tenants[current], d = t.cur, p = d && progress(d);
@@ -898,10 +994,19 @@ svg text{pointer-events:none}
         '<span class="td-sub"><span>' + p.done + " of " + p.total + " filled</span><b" + (p.miss.length ? ">" + missText(p) : ' class="ok">Ready for the contract') + "</b></span>" +
         '<span class="td-sub"><span>' + (d.docs.length ? plural(d.docs.length, "file", "files") + " saved" : "No documents yet") + "</span></span>"
         : '<span class="td-sub"><span>Add the Civil ID or licence, or type the details</span><b>Not filled</b></span>');
+    var l = RENT.leaseOf(current), lt = l && RENT.term(l);
+    $("#rent-row").hidden = !l || statusVal() !== "leased";
+    if (l) {
+      var mm = RENT.later(RENT.thisMonth(), RENT.from()), q = RENT.month(l, mm), dp = RENT.deposit(l), ow = RENT.owing(l).amount;
+      $("#rent-row").innerHTML = '<span class="td-top"><span>Rent and deposit</span>' + CHEV + "</span>" +
+        '<span class="td-sub"><span>' + (ow ? "Late rent" : monthName(mm)) + "</span><b" + (ow ? ' class="bad">' + kd(ow) : q.st === "paid" ? ' class="ok">Paid' : q.st === "none" ? ">No rent set" : ">" + (q.paid ? "Part paid" : "Not paid yet")) + "</b></span>" +
+        '<span class="td-sub"><span>Deposit</span><b' + (dp.any && !dp.left ? ' class="ok">' : ">") + (dp.any ? kd(dp.held) + (dp.left ? ", short by " + kd(dp.left) : " held") : "Not recorded") + "</b></span>" +
+        (lt ? '<span class="td-sub"><span>' + (lt.st === "leaving" ? "Leaving on" : "Contract ends") + "</span><span>" + day(lt.end) + (lt.st === "leaving" || lt.st === "renews" ? "" : ", notice by " + day(lt.by)) + "</span></span>" : '<span class="td-sub"><span>Contract dates not recorded</span></span>');
+    }
     var cons = X ? X.issued(current) : [], mine = cons.filter(function (c) { return d && d.tid && c.tid === d.tid; }).length;
     $("#con-row").hidden = statusVal() === "free" && !cons.length;
     $("#con-row").innerHTML = '<span class="td-top"><span>Contract</span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3l6 6-6 6"/></svg></span>' +
-      '<span class="td-sub"><span>' + (mine ? plural(mine, "contract", "contracts") + " issued" : statusVal() === "free" ? plural(cons.length, "earlier contract", "earlier contracts") : "None issued yet") + "</span></span>";
+      '<span class="td-sub"><span>' + (mine ? plural(mine, "contract", "contracts") + (cons.some(function (c) { return d && c.tid === d.tid && c.stage === "signed"; }) ? ", signed" : cons.some(function (c) { return d && c.tid === d.tid && c.stage === "sent"; }) ? ", sent" : ", not sent yet") : statusVal() === "free" ? plural(cons.length, "earlier contract", "earlier contracts") : "None issued yet") + "</span></span>";
     $("#td-past").hidden = !t.past.length;
     $("#td-past").innerHTML = '<span class="lbl">Archive</span>' + t.past.map(function (e, i) {
       return '<button type="button" class="past-row" data-past="' + i + '"><span dir="auto">' + esc(e.d.name || e.name || "No name") + "</span><span>" +
@@ -920,11 +1025,13 @@ svg text{pointer-events:none}
     $("#ed-title").textContent = u.label;
     $("#ed-where").textContent = FLOOR[g.floor] + " · " + g.where;
     document.getElementById("st-" + u.status).checked = true;
-    $("#f-name").value = u.name;
+    $("#f-name").value = nameOf(id) || u.name;
+    $("#from-field").hidden = true;
+    edArmed = 0;
     $("#f-rent").value = u.rent == null ? "" : String(u.rent);
     $("#f-area").value = u.area == null ? "" : String(u.area);
+    $("#f-paci").value = u.paci;
     $("#f-notes").value = u.notes;
-    $("#f-label").value = u.label;
     $("#area-hint").hidden = !g.areaHint;
     $("#area-hint").textContent = g.areaHint || "";
     $("#err").hidden = true;
@@ -934,8 +1041,20 @@ svg text{pointer-events:none}
     $("#scrim").hidden = false;
     $("#ed-title").focus();
   }
-  function closeEditor() {
+  /* what the sheet would save; the same object as before when nothing was changed */
+  function edited() {
+    var u = state.units[current], r = parseAmount($("#f-rent").value), a = parseAmount($("#f-area").value), st = statusVal(), pn = toLatinDigits($("#f-paci").value).replace(/[\s-]/g, "");
+    return { ok: r.ok && a.ok && (!pn || /^\d{8}$/.test(pn)), rentOk: r.ok, areaOk: a.ok, unit: {
+      label: u.label, status: st, name: st === "free" ? "" : $("#f-name").disabled ? u.name : $("#f-name").value.trim(),
+      rent: r.val == null ? null : Math.round(r.val * 1000) / 1000, area: a.val, paci: pn, notes: $("#f-notes").value.trim(), updated: u.updated } };
+  }
+  var edArmed = 0;
+  function closeEditor(force) {
     if (saving) return;
+    if (!force && Date.now() - edArmed > 5000) {
+      var e = edited();
+      if (!e.ok || JSON.stringify(e.unit) !== JSON.stringify(state.units[current])) { edArmed = Date.now(); showErr("Your changes are not saved. Close again to discard them."); return; }
+    }
     $("#scrim").hidden = true;
     current = null;
     openedAt = null;
@@ -958,29 +1077,25 @@ svg text{pointer-events:none}
   }
   function saveEditor() {
     if (!current || saving) return;
-    var id = current, u = state.units[id];
-    var r = parseAmount($("#f-rent").value), a = parseAmount($("#f-area").value);
-    if (!r.ok || !a.ok) {
-      showErr(!r.ok ? "Enter the rent as a number, for example 450.000." : "Enter the area as a number, for example 50.");
+    var id = current, u = state.units[id], e = edited(), next = e.unit, st = next.status;
+    if (!e.ok) {
+      showErr(!e.rentOk ? "Enter the rent as a number, for example 450.000." : !e.areaOk ? "Enter the area as a number, for example 50." : "The PACI number has 8 digits. Correct it or leave it empty.");
       return;
     }
-    var st = statusVal();
-    var next = {
-      label: $("#f-label").value.trim() || id,
-      status: st,
-      name: st === "free" ? "" : $("#f-name").value.trim(),
-      rent: r.val == null ? null : Math.round(r.val * 1000) / 1000,
-      area: a.val,
-      notes: $("#f-notes").value.trim(),
-      updated: u.updated
-    };
-    if (JSON.stringify(next) === JSON.stringify(u)) { closeEditor(); return; }
+    if (JSON.stringify(next) === JSON.stringify(u)) { closeEditor(true); return; }
     next.updated = new Date().toISOString();
-    /* A space that becomes free: its tenant (details, documents, contracts) moves to the archive, in the same write. */
-    var t = state.tenants[id], moved = null;
-    if (st === "free" && t.cur) {
-      moved = { cur: null, past: [{ d: t.cur, at: next.updated, status: u.status === "interest" ? "interest" : "leased", name: u.name, rent: u.rent }].concat(t.past), updated: next.updated };
+    /* The lease follows the unit: it starts when the unit becomes leased, keeps old months at the old rent when the rent changes,
+       and goes to the archive with the tenant (details, documents, contracts, payments) when the unit becomes free. All in the same write. */
+    var t = state.tenants[id], was = RENT.leaseOf(id), moved = null, change = null, keep = t.lease && RENT.ofLease(t.lease).length;
+    if (st === "free" && (t.cur || was || keep)) {
+      moved = { cur: null, lease: null, past: [{ d: t.cur || normDetails({ type: "person", name: u.name || "—" }), at: next.updated, status: u.status === "interest" ? "interest" : "leased", name: u.name, rent: u.rent, lease: was ? RENT.real(was) : keep ? t.lease : null }].concat(t.past), updated: next.updated };
+    } else if (st === "leased" && !was) {
+      var start = t.cur && t.cur.date || "";
+      change = keep ? RENT.withRent(t.lease, RENT.thisMonth(), next.rent) : RENT.fresh(start, start ? endOf(start) : "", next.rent);
+    } else if (st === "leased" && next.rent !== u.rent) {
+      change = RENT.withRent(RENT.real(was), u.rent == null || $("#from-field").hidden ? RENT.first(was) || RENT.later(RENT.thisMonth(), RENT.from()) : $("#f-from").value, next.rent);
     }
+    if (change) moved = { cur: t.cur, past: t.past, lease: change, updated: next.updated };
     showErr("");
     setSaving(true);
     S.sb.from(TBL).upsert([unitRow(id, next)].concat(moved ? [tenantRow(id, moved)] : []))
@@ -989,9 +1104,9 @@ svg text{pointer-events:none}
         setSaving(false);
         state.units[id] = normUnit(id, next);
         if (moved) state.tenants[id] = normTenant(moved);
-        closeEditor();
+        closeEditor(true);
         renderAll();
-        toast(moved ? "Saved. The tenant is now in the archive." : "Saved");
+        toast(moved && !change ? "Saved. The tenant is now in the archive." : "Saved");
       })
       .catch(function (err) {
         console.error(err);
@@ -1003,6 +1118,7 @@ svg text{pointer-events:none}
 
   /* ---------- Tenant details: form and saved view (Arabic), opened from the unit sheet ---------- */
   function unitRow(id, d) { return { user_id: S.uid, kind: KIND, id: id, data: d, updated_at: d.updated }; }
+  function endOf(iso) { var e = new Date(Date.UTC(Number(iso.slice(0, 4)) + 1, Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)))); e.setUTCDate(e.getUTCDate() - 1); return e.toISOString().slice(0, 10); }
   function tenantRow(id, d) { return { user_id: S.uid, kind: TKIND, id: id, data: d, updated_at: d.updated }; }
   var tn = { open: false, base: "", self: true, armed: 0, saving: false, stamp: null };
   var tv = { open: false, past: -1 };
@@ -1100,10 +1216,10 @@ svg text{pointer-events:none}
     var u = state.units[id], t = state.tenants[id], d = normDetails(details), now = new Date().toISOString(), unit = null;
     if (d && !d.tid) d.tid = "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     if (JSON.stringify(d) === JSON.stringify(t.cur)) return Promise.resolve(d);
-    var next = { cur: d, past: t.past, updated: now }, rows = [tenantRow(id, next)];
-    /* Details for a space not saved as taken yet, or with no name on the plan: record that together with them. */
-    var open = current === id, short = (open ? $("#f-name").value.trim() : "") || (d ? d.name : "");
-    if (d && (u.status === "free" || (!u.name && short))) {
+    var next = { cur: d, past: t.past, lease: t.lease, updated: now }, rows = [tenantRow(id, next)];
+    /* Details for a space not saved as taken yet, or with another name on the plan: record that together with them. */
+    var open = current === id, short = d && d.name || (open ? $("#f-name").value.trim() : "") || u.name;
+    if (d && (u.status === "free" || (short && u.name !== short))) {
       unit = normUnit(id, u);
       if (u.status === "free") unit.status = open && statusVal() !== "free" ? statusVal() : "interest";
       unit.name = short; unit.updated = now;
@@ -1160,10 +1276,11 @@ svg text{pointer-events:none}
     $("#tv-list").innerHTML = viewRows(d).map(function (r) {
       return "<div><dt>" + r[0] + "</dt><dd" + (r[1] ? ">" + (r[2] ? '<bdi dir="ltr">' + esc(r[1]) + "</bdi>" : esc(r[1])) : ' class="none">غير مسجل') + "</dd></div>";
     }).join("");
+    $("#tv-call").innerHTML = RENT.call(d.phone);
     ["#tv-edit", "#tv-con", "#tv-sheet [data-docs]"].forEach(function (q) { $(q).hidden = i >= 0; });
     docsRows();
     $("#tv-pastact").hidden = i < 0;
-    $("#tv-back").hidden = !!t.cur;      /* never over someone else's details */
+    $("#tv-back").hidden = !!(t.cur || (i >= 0 && e.lease && t.lease));      /* never over someone else's details */
     $("#tv-err").hidden = true;
     armDel(false);
     busyView(false);
@@ -1178,15 +1295,15 @@ svg text{pointer-events:none}
   function armDel(on) {
     var b = $("#tv-del");
     b.dataset.armed = on ? "1" : "";
-    b.textContent = on ? "حذف نهائي مع المستندات والعقود" : "حذف";
+    b.textContent = on ? "حذف نهائي مع العقود والدفعات" : "حذف";
     clearTimeout(delTimer);
     if (on) delTimer = setTimeout(function () { armDel(false); }, 4000);
   }
   /* Restores an archived tenant to its unit, or deletes it with its documents and contracts. */
   function movePast(id, i, restore) {
     var t = state.tenants[id], u = state.units[id], e = t.past[i], now = new Date().toISOString(), unit = null;
-    if (!e || (restore && t.cur)) return Promise.reject(new Error("not possible now"));
-    var next = { cur: restore ? e.d : t.cur, past: t.past.filter(function (x) { return x !== e; }), updated: now }, rows = [tenantRow(id, next)];
+    if (!e || (restore && (t.cur || (e.lease && t.lease)))) return Promise.reject(new Error("not possible now"));
+    var next = { cur: restore ? e.d : t.cur, past: t.past.filter(function (x) { return x !== e; }), lease: restore && e.lease || t.lease, updated: now }, rows = [tenantRow(id, next)];
     if (restore && u.status === "free") {      /* the whole space goes back to how it was */
       unit = normUnit(id, u);
       unit.status = e.status; unit.name = e.name || e.d.name; unit.updated = now;
@@ -1224,11 +1341,40 @@ svg text{pointer-events:none}
   var setFocus = null;
   function openSettings() {
     setFocus = document.activeElement;
-    armOut(false);
+    armOut(false); setArmed = 0;
+    var m = "2026-01", o = "", top = RENT.addMonths(RENT.later(RENT.thisMonth(), RENT.from()), 12);
+    while (m <= top) { o += '<option value="' + m + '"' + (m === RENT.from() ? " selected" : "") + ">" + monthName(m) + "</option>"; m = RENT.addMonths(m, 1); }
+    $("#set-from").innerHTML = o;
+    $("#set-labels").innerHTML = byNumber().map(function (id) { var l = esc(state.units[id].label); return '<div class="field"><label for="sl-' + id + '">Now ' + l + '</label><input id="sl-' + id + '" data-id="' + id + '" type="text" autocomplete="off" maxlength="12" value="' + l + '"></div>'; }).join("");
+    $("#set-err").hidden = true;
     $("#set-scrim").hidden = false;
     $("#set-title").focus();
   }
-  function closeSettings() {
+  var setArmed = 0;
+  function setChanges() {
+    var rows = [], now = new Date().toISOString(), all = {}, bad = "";
+    document.querySelectorAll("#set-labels input").forEach(function (i) {
+      var id = i.dataset.id, v = i.value.trim(), u = state.units[id], key = v.toLowerCase();
+      if (!v) bad = "Every shop needs a number."; else if (all[key]) bad = v + " is used twice. Give each shop its own number.";
+      all[key] = 1;
+      if (v !== u.label) rows.push(unitRow(id, Object.assign({}, u, { label: v, updated: now })));
+    });
+    if ($("#set-from").value !== RENT.from()) rows.push({ user_id: S.uid, kind: "settings", id: "app", data: Object.assign({}, state.app, { rentFrom: $("#set-from").value }), updated_at: now });
+    return { rows: rows, bad: bad };
+  }
+  function setErr(m) { $("#set-err").textContent = m; $("#set-err").hidden = !m; }
+  function saveSettings() {
+    var c = setChanges(), b = $("#set-save");
+    if (c.bad) { setErr(c.bad); return; }
+    if (!c.rows.length) { closeSettings(true); return; }
+    b.disabled = true; setErr("");
+    writeRows(c.rows).then(function () {
+      c.rows.forEach(function (r) { if (r.kind === KIND) state.units[r.id] = normUnit(r.id, r.data); else state.app = r.data; });
+      b.disabled = false; closeSettings(true); renderAll(); toast("Settings saved");
+    }).catch(function (e) { console.error(e); b.disabled = false; setErr(navigator.onLine === false ? "No internet connection. Nothing was saved." : "Couldn't save. Check your connection and try again."); });
+  }
+  function closeSettings(force) {
+    if (!force && Date.now() - setArmed > 5000 && setChanges().rows.length) { setArmed = Date.now(); setErr("Your changes are not saved. Close again to discard them."); return; }
     $("#set-scrim").hidden = true;
     if (setFocus && document.contains(setFocus)) { try { setFocus.focus(); } catch (e) { /* ignore */ } }
   }
@@ -1243,11 +1389,11 @@ svg text{pointer-events:none}
 
   /* ---------- Copy table ---------- */
   function tableText() {
-    var rows = [["Floor", "Unit", "Location", "Availability", "Tenant / prospect", "Rent (KD/month)", "Area (m2)", "KD per m2", "Notes", "Last changed"]];
+    var rows = [["Floor", "Unit", "Location", "Availability", "Tenant / prospect", "Rent (KD/month)", "Area (m2)", "PACI number", "KD per m2", "Contract end", "Late rent (KD)", "Notes", "Last changed"]];
     byNumber().forEach(function (id) {
       var u = state.units[id], g = GEO[id];
-      rows.push([FLOOR[g.floor], u.label, g.where, STATUS[u.status], u.name, u.rent == null ? "" : u.rent.toFixed(3), u.area == null ? "" : u.area,
-        (u.rent != null && u.area) ? (u.rent / u.area).toFixed(3) : "", u.notes.replace(/\s+/g, " "), u.updated ? kuwaitDay(u.updated) : ""]);
+      rows.push([FLOOR[g.floor], u.label, g.where, STATUS[u.status], nameOf(id), u.rent == null ? "" : u.rent.toFixed(3), u.area == null ? "" : u.area, u.paci,
+        (u.rent != null && u.area) ? (u.rent / u.area).toFixed(3) : "", (RENT.term(RENT.leaseOf(id)) || { end: "" }).end, u.status === "leased" ? RENT.late(id).toFixed(3) : "", u.notes.replace(/\s+/g, " "), u.updated ? kuwaitDay(u.updated) : ""]);
     });
     return rows.map(function (r) { return r.map(function (c) { return String(c).replace(/\t/g, " "); }).join("\t"); }).join("\n");
   }
@@ -1265,7 +1411,8 @@ svg text{pointer-events:none}
   app.addEventListener("click", function (e) {
     var t = e.target;
     if (t === $("#set-scrim") || t.closest("#set-close")) { closeSettings(); return; }
-    if (t.closest("#set-devs")) { closeSettings(); MeshariAuth.openDevices(); return; }
+    if (t.closest("#set-save")) { saveSettings(); return; }
+    if (t.closest("#set-devs")) { closeSettings(true); MeshariAuth.openDevices(); return; }
     if (t.closest("#set-out")) {
       var b = $("#set-out");
       if (!b.dataset.armed) { armOut(true); return; }
@@ -1276,12 +1423,16 @@ svg text{pointer-events:none}
     }
     if (t.closest("#settings")) { openSettings(); return; }
     if (t.closest("#docs")) { X.openLib(); return; }
+    if (t.closest("#rent")) { RENT.openRent(); return; }
+    var vw = t.closest(".views button");
+    if (vw) { ui.view = vw.dataset.view; saveUi(); renderView(); return; }
+    if (t.closest("#rent-row")) { if (JSON.stringify(edited().unit) !== JSON.stringify(state.units[current])) { showErr("Save your changes here first, then open rent and deposit."); return; } RENT.openUnit(current); return; }
     if (t.closest("#td-row")) { if (state.tenants[current].cur) openDetails(); else X.openDocs(current); return; }
     if (t.closest("#con-row") || t.closest("#tv-con")) {
       var cu = state.units[current], cr = parseAmount($("#f-rent").value), ca = parseAmount($("#f-area").value);
-      if (statusVal() !== cu.status || !cr.ok || cr.val !== cu.rent || !ca.ok || ca.val !== cu.area || $("#f-label").value.trim() !== cu.label) {
+      if (statusVal() !== cu.status || !cr.ok || cr.val !== cu.rent || !ca.ok || ca.val !== cu.area || edited().unit.paci !== cu.paci) {
         if (tv.open) closeView();
-        showErr("Save your changes here first, then open the contract."); $("#err").scrollIntoView({ block: "center" }); return;
+        showErr("Save your changes here first, then open the contract."); return;
       }
       if (tv.open) closeView();
       X.openContract(current); return;
@@ -1348,6 +1499,8 @@ svg text{pointer-events:none}
 
   /* ---------- Data: read all rows (pages of 1,000), live changes from other devices ---------- */
   function applyRow(id, data, kind) {
+    if (kind === PKIND) { if (data && data.lease) state.pays[id] = data; else delete state.pays[id]; return; }
+    if (kind === "settings") { if (id === "app") state.app = data || {}; return; }
     if (kind === CKIND) { if (data && data.d) state.contracts[id] = data; else delete state.contracts[id]; return; }
     if (!GEO[id]) return;
     if (kind === TKIND) { state.tenants[id] = normTenant(data); remoteDetails(id); return; }
@@ -1357,18 +1510,19 @@ svg text{pointer-events:none}
   function loadAll() {
     var rows = [];
     function page(from) {
-      return S.sb.from(TBL).select("kind,id,data").in("kind", [KIND, TKIND, CKIND, "settings"]).order("kind").order("id").range(from, from + 999).then(function (res) {
+      return S.sb.from(TBL).select("kind,id,data").in("kind", [KIND, TKIND, CKIND, PKIND, "settings"]).order("kind").order("id").range(from, from + 999).then(function (res) {
         if (res.error) throw res.error;
         rows = rows.concat(res.data || []);
         if ((res.data || []).length === 1000) return page(from + 1000);
       });
     }
     return page(0).then(function () {
-      var fresh = {}, people = {}, signed = {};
+      var fresh = {}, people = {}, signed = {}, pays = {}, opts = {};
       ORDER.forEach(function (id) { fresh[id] = normUnit(id, null); people[id] = normTenant(null); });
       rows.forEach(function (r) {
-        if (r.kind === "settings") { if (r.id === "contract") S.key = r.data.key; return; }      /* opens the encrypted contract templates */
+        if (r.kind === "settings") { if (r.id === "contract") S.key = r.data.key; else if (r.id === "app") opts = r.data || {}; return; }      /* opens the encrypted contract templates */
         if (r.kind === CKIND) { if (r.data && r.data.d) signed[r.id] = r.data; return; }
+        if (r.kind === PKIND) { if (r.data && r.data.lease) pays[r.id] = r.data; return; }
         if (!GEO[r.id]) return;
         if (r.kind === TKIND) people[r.id] = normTenant(r.data); else fresh[r.id] = normUnit(r.id, r.data);
       });
@@ -1376,13 +1530,16 @@ svg text{pointer-events:none}
       state.units = fresh;
       state.tenants = people;
       state.contracts = signed;
+      state.pays = pays;
+      state.app = opts;
       if (current) { remoteTouched(current); if (people[current].updated !== before) remoteDetails(current); }
       renderAll();
     });
   }
+  var LIVE = [KIND, TKIND, CKIND, PKIND, "settings"];
   function subscribe() {
-    var up = function (p) { var n = p.new || {}; if (n.user_id === S.uid && (n.kind === KIND || n.kind === TKIND || n.kind === CKIND) && n.id) { applyRow(n.id, n.data, n.kind); renderAll(); } };
-    var del = function (p) { var o = p.old || {}; if ((!o.user_id || o.user_id === S.uid) && (o.kind === KIND || o.kind === TKIND || o.kind === CKIND) && o.id) { applyRow(o.id, null, o.kind); renderAll(); } };
+    var up = function (p) { var n = p.new || {}; if (n.user_id === S.uid && LIVE.indexOf(n.kind) >= 0 && n.id) { applyRow(n.id, n.data, n.kind); renderAll(); } };
+    var del = function (p) { var o = p.old || {}; if ((!o.user_id || o.user_id === S.uid) && LIVE.indexOf(o.kind) >= 0 && o.id) { applyRow(o.id, null, o.kind); renderAll(); } };
     S.sb.channel("leasing-" + S.uid)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: TBL, filter: "user_id=eq." + S.uid }, up)
       .on("postgres_changes", { event: "UPDATE", schema: "public", table: TBL, filter: "user_id=eq." + S.uid }, up)
@@ -1399,12 +1556,20 @@ svg text{pointer-events:none}
     });
   }
 
-  /* Documents, contracts and the archive (leasing-extra.js) */
+  /* Rent, deposits and lease dates (leasing-rent.js); documents, contracts and the archive (leasing-extra.js) */
+  var today = function () { return kuwaitDay(new Date()); };
+  RENT = LeasingRent({
+    TBL: TBL, state: state, S: S, NF3: NF3, esc: esc, toast: toast, byNumber: byNumber, nameOf: nameOf, newId: newId, today: today, dayOf: kuwaitDay, endOf: endOf, phoneOk: phoneOk,
+    parseAmount: parseAmount, arFail: arFail, writeRows: writeRows, tenantRow: tenantRow, renderAll: renderAll, setTenant: function (id, d) { state.tenants[id] = normTenant(d); }, back: function () { if (current) backToUnit(); }
+  });
+  ORDER.forEach(function (id) { state.units[id] = normUnit(id, null); state.tenants[id] = normTenant(null); });
   X = LeasingExtra({
+    rent: RENT, NF3: NF3, nameOf: nameOf, newId: newId, dayOf: kuwaitDay, unitRow: unitRow, tenantRow: tenantRow, renderAll: renderAll, setTenant: function (id, d) { state.tenants[id] = normTenant(d); },
+    refill: function (id) { var f = lastFocus; openEditor(id); lastFocus = f; },
     VERSION: VERSION, TBL: TBL, state: state, S: S, GEO: GEO, ORDER: ORDER, TYPES: TYPES, TEXTS: TEXTS, NF: NF, esc: esc, plural: plural, fmtDate: fmtDate, toast: toast, byNumber: byNumber,
     civilOk: civilOk, phoneOk: phoneOk, emailOk: emailOk, progress: progress, toLatinDigits: toLatinDigits, arFail: arFail, writeRows: writeRows, saveDetails: saveDetails, changePast: movePast,
     openEditor: openEditor, openDetails: openDetails, openForm: openForm, openView: openView, current: function () { return current; },
-    today: function () { return new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); },
+    today: today,
     blank: function () { var o = { type: "person", sex: "m", ssex: "m", self: true }; TEXTS.forEach(function (k) { o[k] = ""; }); return o; },
     back: function () { if (current) backToUnit(); }
   });

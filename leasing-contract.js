@@ -1,9 +1,9 @@
 /* Shuwaikh Leasing Plan: contracts. Fills the owner's two Word templates and exports Word or PDF, all on the device.
-   The templates are private, so the file beside this one (contract-templates-3.bin) is encrypted (AES-GCM);
+   The templates are private, so the file beside this one (contract-templates-4.bin) is encrypted (AES-GCM);
    its key is a row of the private database. Loaded on first use. */
 (function () {
   "use strict";
-  var TEMPLATE_FILE = "contract-templates-3.bin", W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+  var TEMPLATE_FILE = "contract-templates-4.bin", W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
   var DOTS = "......................", DOTDATE = "....../....../20....";
   var FEM = { "مالك": "مالكة", "مدير": "مديرة", "شريك": "شريكة", "وكيل": "وكيلة" };
 
@@ -61,7 +61,7 @@
   /* c: the contract as issued: { tpl, no, made, start, end, rent, area, d } */
   function values(c) {
     return {
-      made: dmy(c.made) || DOTDATE, party: party(c.d), no: c.no || "..........", act: c.d.act || "..................",
+      made: dmy(c.made) || DOTDATE, party: party(c.d), no: c.no || "..........", paci: c.paci || "..................", act: c.d.act || "..................",
       area: c.area == null ? "......" : new Intl.NumberFormat("en-US", { maximumFractionDigits: 3, useGrouping: false }).format(c.area),
       start: dmy(c.start) || DOTDATE, end: dmy(c.end) || DOTDATE,
       rent: c.rent == null ? ".........." : money(c.rent), words: c.rent == null ? ".................... دينار كويتي" : moneyWords(c.rent),
