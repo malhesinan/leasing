@@ -1,9 +1,9 @@
 /* Shuwaikh Leasing Plan: contracts. Fills the owner's two Word templates and exports Word or PDF, all on the device.
-   The templates are private, so the file beside this one (contract-templates-4.bin) is encrypted (AES-GCM);
+   The templates are private, so the file beside this one (contract-templates-5.bin) is encrypted (AES-GCM);
    its key is a row of the private database. Loaded on first use. */
 (function () {
   "use strict";
-  var TEMPLATE_FILE = "contract-templates-4.bin", W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+  var TEMPLATE_FILE = "contract-templates-5.bin", W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
   var DOTS = "......................", DOTDATE = "....../....../20....";
   var FEM = { "مالك": "مالكة", "مدير": "مديرة", "شريك": "شريكة", "وكيل": "وكيلة" };
 
