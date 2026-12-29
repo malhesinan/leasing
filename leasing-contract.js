@@ -5,7 +5,7 @@
   "use strict";
   var TEMPLATE_FILE = "contract-templates-5.bin", W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
   var DOTS = "......................", DOTDATE = "....../....../20....";
-  var FEM = { "مالك": "مالكة", "مدير": "مديرة", "شريك": "شريكة", "وكيل": "وكيلة" };
+  var FEM = { "مالك": "مالكة", "مدير": "مديرة", "شريك": "شريكة", "مفوض": "مفوضة" };
 
   /* ---------- values ---------- */
   function dmy(iso) { return /^\d{4}-\d\d-\d\d$/.test(iso || "") ? iso.slice(8) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) : ""; }

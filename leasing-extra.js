@@ -239,7 +239,7 @@ window.LeasingExtra = function (A) {
       if (D === me) drawDocs();
     });
   }
-  var ROLES = ["مالك", "مدير", "شريك", "وكيل"], ROLESF = ["مالكة", "مديرة", "شريكة", "وكيلة"];
+  var ROLES = ["مالك", "مدير", "شريك", "مفوض"], ROLESF = ["مالكة", "مديرة", "شريكة", "مفوضة"];
   function review(id, type, r) {
     var cur = state.tenants[id].cur || {}, person = type === "person", c = r.cid || {}, l = r.lic || {}, m = r.mgt || {};
     var CID = "من البطاقة المدنية", LIC = "من الرخصة التجارية";
